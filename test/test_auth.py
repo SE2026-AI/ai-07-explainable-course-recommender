@@ -198,3 +198,33 @@ def test_current_user_and_require_admin_dependencies(auth_app, auth_repo):
     r_ad_ok = client.get("/v2/_test/admin-only")
     assert r_ad_ok.status_code == 200
     assert r_ad_ok.json()["admin_id"] == admin["user_id"]
+
+
+def test_create_admin_cli_creates_admin_who_can_login_and_access_admin(auth_app, auth_repo, capsys):
+    from tools.create_admin import main as create_admin_main
+
+    admin_email = f"CLI.Admin.{uuid4().hex[:8]}@HUS.EDU.VN"
+    admin_password = "cli-admin-mat-khau-du-dai"
+    db_url = auth_repo.engine.url.render_as_string(hide_password=False)
+
+    exit_ok = create_admin_main(["--email", f"  {admin_email}  ", "--password", admin_password, "--url", db_url])
+    out_ok = capsys.readouterr()
+    assert exit_ok == 0
+    assert admin_email.lower() in out_ok.out
+    assert admin_password not in out_ok.out
+    assert admin_password not in out_ok.err
+
+    # Trùng email, sai định dạng email hoặc mật khẩu ngắn -> trả về mã lỗi khác 0
+    assert create_admin_main(["--email", admin_email.lower(), "--password", admin_password, "--url", db_url]) == 1
+    assert create_admin_main(["--email", "khong-hop-le", "--password", admin_password, "--url", db_url]) == 1
+    assert create_admin_main(["--email", f"bad.{uuid4().hex[:6]}@hus.edu.vn", "--password", "ngan", "--url", db_url]) == 1
+    capsys.readouterr()
+
+    client = TestClient(auth_app, base_url="https://testserver", raise_server_exceptions=False)
+    r_login = client.post("/v2/auth/login", json={"email": admin_email.lower(), "password": admin_password})
+    assert r_login.status_code == 200
+    assert r_login.json()["user"]["role"] == "admin"
+
+    r_admin = client.get("/v2/_test/admin-only")
+    assert r_admin.status_code == 200
+    assert r_admin.json()["admin_id"] == r_login.json()["user"]["user_id"]
