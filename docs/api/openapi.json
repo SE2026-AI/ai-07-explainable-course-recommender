@@ -2285,9 +2285,9 @@
     }
   },
   "info": {
-    "description": "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. API version: v1. Contract version: 1.0.0.",
+    "description": "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. API version: v1. Contract version: 1.1.0.",
     "title": "AI-07 Explainable Course Recommender API",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "openapi": "3.1.0",
   "paths": {

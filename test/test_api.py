@@ -5,6 +5,7 @@ import ast
 import copy
 import json
 import pathlib
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,6 +13,7 @@ from fastapi.testclient import TestClient
 from src.api.app import create_app
 from src.api.deps import get_repo
 from src.api.routers import transcript as transcript_router
+from src.api.version import CONTRACT_VERSION
 from src.data.repository import Repository
 from src.recommender import ALGORITHM_VERSION
 
@@ -72,12 +74,21 @@ def test_meta(api_client: TestClient):
     r = api_client.get("/v1/meta")
     assert r.status_code == 200
     data = r.json()
-    assert data["api_version"] == "1.0.0"
+    assert data["api_version"] == CONTRACT_VERSION
     assert data["schema_version"] == "3.0.0"
     assert data["algorithm"] == "rule_based_weighted"
     assert data["algorithm_version"] == ALGORITHM_VERSION
     assert data["default_term"] == "20261"
     assert "HUS-7480113QTD-2022" in data["curriculum_codes"]
+
+
+def test_contract_version_matches_doc():
+    """CONTRACT_VERSION trong src/api/version.py phải khớp với phiên bản ghi trong docs/architecture/api-contract.md."""
+    doc_path = PROJECT_ROOT / "docs" / "architecture" / "api-contract.md"
+    content = doc_path.read_text(encoding="utf-8")
+    match = re.search(r"^\|\s*Phiên bản hợp đồng\s*\|\s*([0-9]+\.[0-9]+\.[0-9]+)\s*\|", content, re.MULTILINE)
+    assert match is not None, "Không tìm thấy dòng 'Phiên bản hợp đồng' trong docs/architecture/api-contract.md"
+    assert match.group(1) == CONTRACT_VERSION
 
 
 # =====================================================================

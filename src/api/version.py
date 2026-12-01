@@ -4,5 +4,5 @@
 API_VERSION = "v1"
 
 # Phiên bản hợp đồng – tăng khi thay đổi schema hoặc ngữ nghĩa
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"
 
