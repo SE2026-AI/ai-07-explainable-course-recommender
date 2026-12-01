@@ -11,12 +11,13 @@ from __future__ import annotations
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 from src.api.deps import dispose_repo
 from src.api.errors import register_handlers
 from src.api.routers import catalog, plan_undo, recommendations, students, system, transcript
 from src.api.serialization import CleanJSONResponse
+from src.api.services.auth import verify_v2_csrf
 from src.api.version import API_VERSION, CONTRACT_VERSION
 
 
@@ -50,6 +51,14 @@ def create_app() -> FastAPI:
 
     # Đăng ký exception handler cho tất cả loại lỗi (chuẩn mục 5, không có request_id)
     register_handlers(app)
+
+    # Chống CSRF cho mọi request ghi dưới /v2/* trước bước parse JSON body (hợp đồng v2 mục 2.2)
+    @app.middleware("http")
+    async def v2_csrf_middleware(request: Request, call_next):
+        csrf_error = verify_v2_csrf(request)
+        if csrf_error is not None:
+            return csrf_error
+        return await call_next(request)
 
     # Đăng ký router với tiền tố /v1 (tổng cộng 16 path theo hợp đồng)
     prefix = f"/{API_VERSION}"
