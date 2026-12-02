@@ -64,6 +64,25 @@ def _block_phrase(block_name: str) -> str:
     return f"khối {block_name}"
 
 
+def graduation_condition_text(
+    condition: Mapping, course_names: Mapping[str, str], total_credits: int
+) -> str:
+    """Câu giải thích cho một điều kiện tốt nghiệp độc lập với tổng tín chỉ.
+
+    Tầng API gọi hàm này sau khi luật trả về bốn trường dữ liệu. API v2 §6.9 yêu cầu gắn câu trả lời vào
+    trường `text` của mục điều kiện; `rules.graduation_conditions()` vẫn chỉ trả bốn trường luật.
+    """
+    block = str(condition["block_name"])
+    missing = condition["missing_courses"]
+    if condition["met"]:
+        return (f"Đã hoàn thành điều kiện tốt nghiệp {block}. "
+                f"Khối này không tính vào {total_credits} tín chỉ tốt nghiệp.")
+    labels = [_course_label(str(code), course_names) for code in missing]
+    needed = _join_and(labels)
+    return (f"Chưa hoàn thành điều kiện tốt nghiệp {block}: cần đạt {needed}. "
+            f"Khối này không tính vào {total_credits} tín chỉ tốt nghiệp.")
+
+
 def prerequisite_phrase(groups: Sequence[Sequence[str]], names: Mapping[str, str]) -> str:
     """Các nhóm tiên quyết thành một cụm từ, giữ đúng VÀ/HOẶC của hợp đồng mục 4.2.
 

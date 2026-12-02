@@ -5,7 +5,13 @@ from collections import Counter
 import pandas as pd
 import pytest
 
-from src.rules.status import course_status, course_status_details, elective_credits_passed, fits_in_block
+from src.rules.status import (
+    course_status,
+    course_status_details,
+    elective_credits_passed,
+    fits_in_block,
+    graduation_conditions,
+)
 
 EXPECTED_PATH = "test/fixtures/students/expected_course_status.csv"
 EXPECTED = pd.read_csv(EXPECTED_PATH)
@@ -159,6 +165,52 @@ class _Repo:
 def _course(code, credits=3, block=None, groups=None):
     return {"course_code": code, "credits": credits, "elective_block": block,
             "prerequisite_groups": groups or []}
+
+
+def test_graduation_conditions_are_pure_data_driven_and_sorted_without_affecting_credits():
+    courses = pd.DataFrame([
+        {"course_code": "A1", "block_code": "Z", "course_name": "A one", "credits": 3,
+         "counts_toward_total": 0, "selection_rule": "all"},
+        {"course_code": "A2", "block_code": "Z", "course_name": "A two", "credits": 2,
+         "counts_toward_total": 0, "selection_rule": "all"},
+        {"course_code": "B1", "block_code": "A", "course_name": "B one", "credits": 1,
+         "counts_toward_total": 0, "selection_rule": "all"},
+        {"course_code": "C1", "block_code": "C", "course_name": "C one", "credits": 2,
+         "counts_toward_total": 0, "selection_rule": "choose_credits"},
+        {"course_code": "D1", "block_code": "D", "course_name": "D one", "credits": 1,
+         "counts_toward_total": 1, "selection_rule": "all"},
+    ])
+    blocks = pd.DataFrame([
+        {"block_code": "Z", "block_name": "Last", "selection_rule": "all", "counts_toward_total": 0},
+        {"block_code": "A", "block_name": "First", "selection_rule": "all", "counts_toward_total": 0},
+        {"block_code": "C", "block_name": "Elective", "selection_rule": "choose_credits", "counts_toward_total": 0},
+        {"block_code": "D", "block_name": "Counted", "selection_rule": "all", "counts_toward_total": 1},
+    ])
+
+    expected_codes = ["A", "Z"]
+    assert [c["block_code"] for c in graduation_conditions(blocks, courses, ["A1", "B1"])] == expected_codes
+    result = graduation_conditions(blocks, courses, [])
+    assert result == [
+        {"block_code": "A", "block_name": "First", "met": False, "missing_courses": ["B1"]},
+        {"block_code": "Z", "block_name": "Last", "met": False, "missing_courses": ["A1", "A2"]},
+    ]
+    assert all(set(condition) == {"block_code", "block_name", "met", "missing_courses"}
+               for condition in result)
+    assert graduation_conditions(blocks, courses, ["A1", "A2", "B1"]) == [
+        {"block_code": "A", "block_name": "First", "met": True, "missing_courses": []},
+        {"block_code": "Z", "block_name": "Last", "met": True, "missing_courses": []},
+    ]
+    # No repository is needed: the caller supplies passed_courses, including exempted course codes.
+    exempted = graduation_conditions(blocks, courses, ["A1", "B1"])
+    assert exempted[1]["missing_courses"] == ["A2"]
+
+
+def test_graduation_conditions_accepts_no_repository_argument():
+    import inspect
+
+    assert list(inspect.signature(graduation_conditions).parameters) == [
+        "blocks", "courses", "passed_courses",
+    ]
 
 
 @pytest.mark.parametrize(("earned", "expected"), [(3, "eligible"), (6, "block_complete"), (9, "block_complete")])
