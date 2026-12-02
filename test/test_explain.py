@@ -13,6 +13,7 @@ from src.explain import (
     WARNINGS,
     credit_window_text,
     format_decimal,
+    graduation_condition_text,
     not_selected_text,
     prerequisite_phrase,
     status_text,
@@ -27,6 +28,39 @@ NAMES = {"MAT2323": "Xác suất - Thống kê", "MAT2502": "Giải tích 2", "M
 
 def _course(name, groups=None):
     return {"course_name": name, "prerequisite_groups": groups or []}
+
+
+def test_graduation_condition_text_names_missing_courses_and_uses_curriculum_credits():
+    pending = {"block_name": "Kỹ năng bổ trợ", "met": False, "missing_courses": ["HUS1012"]}
+    assert graduation_condition_text(pending, {"HUS1012": "Kỹ năng bổ trợ"}, 129) == (
+        "Chưa hoàn thành điều kiện tốt nghiệp Kỹ năng bổ trợ: cần đạt Kỹ năng bổ trợ (HUS1012). "
+        "Khối này không tính vào 129 tín chỉ tốt nghiệp."
+    )
+    complete = {"block_name": "Kỹ năng bổ trợ", "met": True, "missing_courses": []}
+    assert graduation_condition_text(complete, {}, 127) == (
+        "Đã hoàn thành điều kiện tốt nghiệp Kỹ năng bổ trợ. "
+        "Khối này không tính vào 127 tín chỉ tốt nghiệp."
+    )
+
+
+def test_multiple_graduation_condition_texts_cover_met_and_only_missing_courses():
+    conditions = [
+        {"block_code": "A", "block_name": "Kỹ năng bổ trợ", "met": False,
+         "missing_courses": ["HUS1012"]},
+        {"block_code": "B", "block_name": "Thể chất", "met": True, "missing_courses": []},
+        {"block_code": "C", "block_name": "Quốc phòng", "met": False,
+         "missing_courses": ["QP1002", "QP1003"]},
+    ]
+    names = {"HUS1012": "Kỹ năng bổ trợ", "QP1002": "Giáo dục quốc phòng 2",
+             "QP1003": "Giáo dục quốc phòng 3"}
+    assert [graduation_condition_text(condition, names, 129) for condition in conditions] == [
+        "Chưa hoàn thành điều kiện tốt nghiệp Kỹ năng bổ trợ: cần đạt Kỹ năng bổ trợ (HUS1012). "
+        "Khối này không tính vào 129 tín chỉ tốt nghiệp.",
+        "Đã hoàn thành điều kiện tốt nghiệp Thể chất. "
+        "Khối này không tính vào 129 tín chỉ tốt nghiệp.",
+        "Chưa hoàn thành điều kiện tốt nghiệp Quốc phòng: cần đạt Giáo dục quốc phòng 2 (QP1002) và "
+        "Giáo dục quốc phòng 3 (QP1003). Khối này không tính vào 129 tín chỉ tốt nghiệp.",
+    ]
 
 
 @pytest.mark.parametrize(("course", "detail", "expected"), [

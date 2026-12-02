@@ -10,6 +10,7 @@ from src.api.schemas.recommendations import PlanViolationOut, RecommendationItem
 from src.api.schemas.students import (
     CourseStatusCode,
     CourseStatusSummaryOut,
+    GraduationConditionOut,
     StatusBlockDetailOut,
     StudentProfileBlockOut,
 )
@@ -134,6 +135,7 @@ class TranscriptOut(BaseModel):
     max_credits_per_term: int
     outstanding_courses: list[str] = Field(default_factory=list)
     blocks: list[StudentProfileBlockOut] = Field(default_factory=list)
+    graduation_conditions: list[GraduationConditionOut] = Field(default_factory=list)
     summary: CourseStatusSummaryOut
     courses: list[TranscriptCourseStatusItemOut]
     warnings: list[TranscriptWarningOut] = Field(default_factory=list)

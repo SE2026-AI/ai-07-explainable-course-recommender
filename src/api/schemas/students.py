@@ -16,6 +16,15 @@ class StudentProfileBlockOut(BaseModel):
     counts_toward_total: bool
 
 
+class GraduationConditionOut(BaseModel):
+    """Một điều kiện tốt nghiệp không tính vào tổng tín chỉ (§6.9 v2)."""
+    block_code: str
+    block_name: str
+    met: bool
+    missing_courses: list[str]
+    text: str
+
+
 class StudentProfileOut(BaseModel):
     """Hồ sơ tiến độ học tập của sinh viên (mục 6.4)."""
     university_code: str
@@ -36,6 +45,7 @@ class StudentProfileOut(BaseModel):
     interests: list[str] = Field(default_factory=list)
     outstanding_courses: list[str] = Field(default_factory=list)
     blocks: list[StudentProfileBlockOut] = Field(default_factory=list)
+    graduation_conditions: list[GraduationConditionOut] = Field(default_factory=list)
 
 
 class LastAttemptOut(BaseModel):

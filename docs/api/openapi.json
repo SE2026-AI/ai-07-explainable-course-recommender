@@ -711,6 +711,43 @@
         "title": "ErrorResponse",
         "type": "object"
       },
+      "GraduationConditionOut": {
+        "description": "Một điều kiện tốt nghiệp không tính vào tổng tín chỉ (§6.9 v2).",
+        "properties": {
+          "block_code": {
+            "title": "Block Code",
+            "type": "string"
+          },
+          "block_name": {
+            "title": "Block Name",
+            "type": "string"
+          },
+          "met": {
+            "title": "Met",
+            "type": "boolean"
+          },
+          "missing_courses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Courses",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "block_code",
+          "block_name",
+          "met",
+          "missing_courses",
+          "text"
+        ],
+        "title": "GraduationConditionOut",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1437,6 +1474,13 @@
             ],
             "title": "Gpa"
           },
+          "graduation_conditions": {
+            "items": {
+              "$ref": "#/components/schemas/GraduationConditionOut"
+            },
+            "title": "Graduation Conditions",
+            "type": "array"
+          },
           "interests": {
             "items": {
               "type": "string"
@@ -1772,6 +1816,13 @@
               }
             ],
             "title": "Gpa"
+          },
+          "graduation_conditions": {
+            "items": {
+              "$ref": "#/components/schemas/GraduationConditionOut"
+            },
+            "title": "Graduation Conditions",
+            "type": "array"
           },
           "max_credits_per_term": {
             "title": "Max Credits Per Term",

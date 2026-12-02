@@ -34,6 +34,7 @@ from src.api.schemas.transcript import (
     TranscriptWarningOut,
 )
 from src.api.services.students import (
+    build_graduation_condition_items,
     calculate_plan_total_credits,
     filter_leaf_blocks,
     summarize_course_status,
@@ -211,6 +212,9 @@ def _run_transcript_pipeline(
         max_credits_per_term=int(curriculum["max_credits_per_term"]),
         outstanding_courses=outstanding_list,
         blocks=_extract_blocks(student),
+        graduation_conditions=build_graduation_condition_items(
+            repo, student, int(curriculum["total_credits"])
+        ),
         summary=summary,
         courses=courses_list,
         warnings=_format_warnings(student.get("warnings"), names),

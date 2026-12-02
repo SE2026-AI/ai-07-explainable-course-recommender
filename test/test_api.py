@@ -8,6 +8,7 @@ import pathlib
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
 from src.api.app import create_app
 from src.api.deps import get_repo
@@ -590,6 +591,90 @@ def test_student_profile_t03(api_client_all: TestClient):
         {"block_code": "V.1", "required_credits": 49, "earned_credits": 6, "counts_toward_total": True},
     ]
     assert data["blocks"] == expected_blocks
+
+
+def test_graduation_conditions_are_exposed_for_database_and_self_entered_transcripts(api_client_all: TestClient):
+    """Điều kiện tốt nghiệp dùng chung qua phản hồi DB-backed và bảng điểm tự nhập."""
+    profile = api_client_all.get("/v1/universities/HUS/students/T03/profile?term=20261")
+    assert profile.status_code == 200
+    profile_data = profile.json()
+    assert profile_data["total_credits"] == 129
+    assert profile_data["graduation_conditions"] == [{
+        "block_code": "I.3",
+        "block_name": "Kỹ năng bổ trợ",
+        "met": False,
+        "missing_courses": ["HUS1012"],
+        "text": "Chưa hoàn thành điều kiện tốt nghiệp Kỹ năng bổ trợ: cần đạt Kỹ năng bổ trợ (HUS1012). "
+                "Khối này không tính vào 129 tín chỉ tốt nghiệp.",
+    }]
+    assert set(profile_data["graduation_conditions"][0]) == {
+        "block_code", "block_name", "met", "missing_courses", "text",
+    }
+
+    transcript = api_client_all.post(
+        "/v1/universities/HUS/curricula/HUS-7480113QTD-2022/transcript",
+        json={"semesters_completed": 1, "results": [{
+            "course_code": "HUS1012", "semester": 1, "exempted": True,
+        }]},
+    )
+    assert transcript.status_code == 200, transcript.text
+    transcript_data = transcript.json()
+    assert transcript_data["graduation_conditions"] == [{
+        "block_code": "I.3",
+        "block_name": "Kỹ năng bổ trợ",
+        "met": True,
+        "missing_courses": [],
+        "text": "Đã hoàn thành điều kiện tốt nghiệp Kỹ năng bổ trợ. "
+                "Khối này không tính vào 129 tín chỉ tốt nghiệp.",
+    }]
+    assert transcript_data["credits_earned"] == 0
+
+
+def test_database_profile_counts_exempted_graduation_course_as_passed(api_client_all: TestClient, repo_all):
+    """The DB latest-result path treats an exempted qualifying course as passed for the profile condition."""
+    result = repo_all._q(
+        """SELECT r.id, r.status, r.score, r.letter_grade, r.grade_point
+           FROM course_results r
+           JOIN students s ON s.id = r.student_id
+           JOIN courses c ON c.id = r.course_id
+           JOIN terms t ON t.id = r.term_id
+           WHERE s.student_code = 'T15' AND c.code = 'HUS1012' AND t.code = '20251'"""
+    ).iloc[0]
+    params = {key: (None if result[key] is None else result[key])
+              for key in ("score", "letter_grade", "grade_point")}
+    params["result_id"] = int(result["id"])
+    try:
+        with repo_all.engine.begin() as conn:
+            conn.execute(
+                text("""UPDATE course_results
+                        SET status = 'exempted', score = NULL, letter_grade = NULL, grade_point = NULL
+                        WHERE id = :result_id"""),
+                {"result_id": params["result_id"]},
+            )
+
+        student = repo_all.student("HUS", "T15", "20261")
+        assert "HUS1012" in student["passed_courses"]
+        assert student["latest_attempts"]["HUS1012"]["status"] == "exempted"
+
+        response = api_client_all.get("/v1/universities/HUS/students/T15/profile?term=20261")
+        assert response.status_code == 200, response.text
+        assert response.json()["graduation_conditions"] == [{
+            "block_code": "I.3",
+            "block_name": "Kỹ năng bổ trợ",
+            "met": True,
+            "missing_courses": [],
+            "text": "Đã hoàn thành điều kiện tốt nghiệp Kỹ năng bổ trợ. "
+                    "Khối này không tính vào 129 tín chỉ tốt nghiệp.",
+        }]
+    finally:
+        with repo_all.engine.begin() as conn:
+            conn.execute(
+                text("""UPDATE course_results
+                        SET status = :status, score = :score, letter_grade = :letter_grade,
+                            grade_point = :grade_point
+                        WHERE id = :result_id"""),
+                {**params, "status": str(result["status"])},
+            )
 
 
 def test_student_profile_target_semester_by_term(api_client_all: TestClient):

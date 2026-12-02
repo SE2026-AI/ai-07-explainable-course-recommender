@@ -16,6 +16,7 @@ from src.api.schemas.students import (
 )
 from src.api.services.students import (
     build_course_status_item,
+    build_graduation_condition_items,
     filter_leaf_blocks,
     load_student,
     summarize_course_status,
@@ -63,6 +64,7 @@ def get_student_profile(
 
     blocks_df = repo.block_progress(int(student["student_id"]), effective_term)
     blocks_data = filter_leaf_blocks(blocks_df)
+    conditions = build_graduation_condition_items(repo, student, int(curriculum["total_credits"]))
 
     gpa_val = float(student["gpa"]) if not pd.isna(student["gpa"]) else None
     if gpa_val is not None:
@@ -95,6 +97,7 @@ def get_student_profile(
         interests=list(interests_list),
         outstanding_courses=list(outstanding_list),
         blocks=blocks_data,
+        graduation_conditions=conditions,
     )
 
 

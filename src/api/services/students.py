@@ -18,6 +18,7 @@ from src.api.schemas.students import (
     StudentProfileBlockOut,
 )
 from src.data.repository import Repository
+from src.rules.status import graduation_conditions as evaluate_graduation_conditions
 
 
 def validate_university(repo: Repository, university_code: str) -> None:
@@ -162,6 +163,32 @@ def build_course_status_item(
     item_kwargs["text"] = explain.status_text(course_obj, detail, names)
 
     return CourseStatusItemOut(**item_kwargs)
+
+
+def build_graduation_condition_items(
+    repo: Repository,
+    student: pd.Series | Mapping[str, Any],
+    total_credits: int,
+) -> list[dict[str, Any]]:
+    """Add contract `text` to the four-field RULES-7 results for API/presentation responses (§6.9 v2)."""
+    curriculum_code = str(student["curriculum_code"])
+    courses = repo.curriculum_courses(curriculum_code)
+    blocks = repo.blocks(curriculum_code)
+    conditions = evaluate_graduation_conditions(
+        blocks,
+        courses,
+        student.get("passed_courses", []) or [],
+    )
+    if not conditions:
+        return []
+    names = dict(zip(courses["course_code"].astype(str), courses["course_name"].astype(str), strict=True))
+    return [
+        {
+            **condition,
+            "text": explain.graduation_condition_text(condition, names, total_credits),
+        }
+        for condition in conditions
+    ]
 
 
 def filter_leaf_blocks(blocks_raw: Any) -> list[StudentProfileBlockOut]:
