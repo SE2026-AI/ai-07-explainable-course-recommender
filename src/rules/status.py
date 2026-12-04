@@ -23,6 +23,36 @@ def fits_in_block(credits: int, taken: int, required: int) -> bool:
     return taken + credits <= required
 
 
+def graduation_conditions(
+    blocks: pd.DataFrame,
+    courses: pd.DataFrame,
+    passed_courses: Iterable[str],
+) -> list[dict[str, Any]]:
+    """Đánh giá các khối `all` không tính tín chỉ như các điều kiện tốt nghiệp riêng.
+
+    Nhận dữ liệu CTĐT và danh sách môn đã đạt từ bên gọi; không đọc repository hay database. Danh sách môn
+    đã đạt gồm cả môn được miễn trong cả luồng dữ liệu DB lẫn bảng điểm tự nhập.
+    """
+    qualifying = blocks
+    # Normalize both SQL integer flags and pandas/numpy booleans without relying on identity checks.
+    qualifying = qualifying[
+        (qualifying["selection_rule"] == "all")
+        & (qualifying["counts_toward_total"].astype(int) == 0)
+    ].sort_values("block_code")
+    passed = set(passed_courses)
+    conditions = []
+    for _, block in qualifying.iterrows():
+        members = courses[courses["block_code"] == block["block_code"]]
+        missing = sorted(str(code) for code in members["course_code"] if code not in passed)
+        conditions.append({
+            "block_code": str(block["block_code"]),
+            "block_name": str(block["block_name"]),
+            "met": not missing,
+            "missing_courses": missing,
+        })
+    return conditions
+
+
 def _status_data(
     repo: Any, student: pd.Series | Mapping[str, Any]
 ) -> tuple[pd.DataFrame, dict[str, str], dict[str, dict[str, Any]]]:
