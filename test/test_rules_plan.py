@@ -1,7 +1,9 @@
 """Tests for validation of proposed study plans."""
 
 import pandas as pd
+import pytest
 
+from src.explain import violation_text
 from src.recommender import recommend
 from src.rules.plan import check_plan, plan_total_credits, term_credits
 
@@ -21,8 +23,7 @@ class _Repo:
         return self.blocks
 
     def curriculum(self, _code):
-        result = {"max_credits_per_term": self.max_credits}
-        return result
+        return {"max_credits_per_term": self.max_credits, "total_credits": 120}
 
 
 def _course(code, credits=3, block=None, groups=None, counts=True):
@@ -66,6 +67,44 @@ def test_explicit_minimum_validates_empty_plan():
     result = check_plan(_Repo([]), _student(), [], min_credits=5)
     assert result == [{"code": "credit_below_minimum", "course_code": None,
                        "data": {"min_credits": 5, "total_credits": 0}}]
+
+
+@pytest.mark.parametrize("remaining,planned,violation_minimum", [
+    (30, 7, 10),
+    (30, 10, None),
+    (7, 7, None),
+    (7, 6, 7),
+    (3, 3, None),
+    (0, 0, None),
+])
+def test_explicit_minimum_is_capped_by_graduation_credits(remaining, planned, violation_minimum):
+    repo = _Repo([_course("A", planned)] if planned else [])
+    student = {**_student(), "credits_earned": 120 - remaining}
+    result = check_plan(repo, student, ["A"] if planned else [], min_credits=10)
+
+    expected = []
+    if violation_minimum is not None:
+        expected.append({"code": "credit_below_minimum", "course_code": None,
+                         "data": {"min_credits": violation_minimum, "total_credits": planned}})
+    assert result == expected
+
+
+def test_final_term_minimum_message_uses_effective_threshold():
+    repo = _Repo([_course("A", 6)])
+    student = {**_student(), "credits_earned": 113}
+    violation, = check_plan(repo, student, ["A"], min_credits=10)
+    assert violation_text(violation, None, {}, requested_min_credits=10) == (
+        "Kế hoạch có 6 tín chỉ, chưa đủ mức tối thiểu 7 tín chỉ còn thiếu để tốt nghiệp: "
+        "cần thêm ít nhất 1 tín chỉ."
+    )
+
+
+def test_final_term_minimum_counts_soft_skills_and_still_checks_prerequisites():
+    repo = _Repo([_course("A", 4, groups=[["P"]]), _course("HUS1012", 3, counts=False)])
+    student = {**_student(), "credits_earned": 113}
+    assert check_plan(repo, student, ["A", "HUS1012"], min_credits=10) == [{
+        "code": "missing_prerequisite", "course_code": "A", "data": {"missing_prerequisites": [["P"]]},
+    }]
 
 
 def test_optional_minimum_configuration_is_unconstrained_and_plan_is_not_mutated():

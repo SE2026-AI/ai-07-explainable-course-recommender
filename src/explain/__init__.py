@@ -134,7 +134,8 @@ def status_text(course: Mapping, detail: Mapping, names: Mapping[str, str]) -> s
     raise ValueError(f"Trạng thái học phần không có trong hợp đồng (mục 4.1): {status!r}")
 
 
-def violation_text(violation: Mapping, course: Mapping | None, names: Mapping[str, str]) -> str:
+def violation_text(violation: Mapping, course: Mapping | None, names: Mapping[str, str], *,
+                   requested_min_credits: int | None = None) -> str:
     """Câu `text` cho một vi phạm của `plan-check` (mục 6.7; mã vi phạm ở mục 4.5).
 
     `violation` có `code`, `course_code` và `data`. `course` là dòng của học phần đó trong khung, hoặc
@@ -151,6 +152,7 @@ def violation_text(violation: Mapping, course: Mapping | None, names: Mapping[st
 
     Ở mục 6.12 sinh viên tự đặt khoảng tín chỉ, nên `credit_limit_exceeded` so với `max_credits` của khoảng đó
     và câu nói "bạn đặt"; `credit_below_minimum` không gắn với môn nào (`course_code` là `None`).
+    `requested_min_credits` giúp nhận biết khi mức sàn trong `data` đã hạ theo số tín chỉ còn thiếu để tốt nghiệp.
 
     `total_credits` của `block_limit_exceeded` là tín chỉ của khối sau khi thêm môn này: đã đạt cộng môn của
     khối đứng trước trong kế hoạch cộng chính nó. Tầng luật chưa gửi `block_name` thì câu gọi khối bằng mã.
@@ -165,8 +167,12 @@ def violation_text(violation: Mapping, course: Mapping | None, names: Mapping[st
         return (f"Kế hoạch có {data['total_credits']} tín chỉ, vượt mức tối đa {limit} {whose}: "
                 f"cần bỏ bớt ít nhất {data['total_credits'] - limit} tín chỉ.")
     if code == "credit_below_minimum":
-        return (f"Kế hoạch có {data['total_credits']} tín chỉ, chưa đủ mức tối thiểu {data['min_credits']} tín chỉ "
-                f"bạn đặt: cần thêm ít nhất {data['min_credits'] - data['total_credits']} tín chỉ.")
+        minimum, total = data["min_credits"], data["total_credits"]
+        reason = "bạn đặt"
+        if requested_min_credits is not None and minimum < requested_min_credits:
+            reason = "còn thiếu để tốt nghiệp"
+        return (f"Kế hoạch có {total} tín chỉ, chưa đủ mức tối thiểu {minimum} tín chỉ {reason}: "
+                f"cần thêm ít nhất {minimum - total} tín chỉ.")
     if code == "missing_prerequisite":
         phrase = prerequisite_phrase(data["missing_prerequisites"], names)
         return f"{name} chưa học được: cần hoàn thành {phrase} trước."

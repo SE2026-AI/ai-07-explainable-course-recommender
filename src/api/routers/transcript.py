@@ -414,7 +414,9 @@ def _run_plan_check_pipeline(
     violations_list: list[PlanViolationOut] = []
     for v in violations_raw:
         c_obj = courses_by_code.get(v.get("course_code"))
-        text_val = v["text"] if v.get("text") is not None else explain.violation_text(v, c_obj, names)
+        text_val = v["text"] if v.get("text") is not None else explain.violation_text(
+            v, c_obj, names, requested_min_credits=body.min_credits,
+        )
         violations_list.append(
             PlanViolationOut(
                 code=str(v["code"]),

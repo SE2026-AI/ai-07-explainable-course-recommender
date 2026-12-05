@@ -258,8 +258,6 @@ def test_a_recommended_list_passes_the_plan_check_credit_rules(repo_all, name, p
     assert total == plan_total_credits(repo_all.curriculum_courses(curriculum_code), codes), "tổng của mục 6.12"
     violations = {v["code"] for v in check_plan(repo_all, row, codes, **_window_kwargs(request))}
     assert "credit_limit_exceeded" not in violations
-    if "credits_to_graduate" in result["credit_window"] and "credit_below_minimum" in violations:
-        pytest.xfail("§6.12 chưa hạ mức sàn kỳ cuối như §6.11: FIX-3b, #63")
     below = "below_min_credits" in {warning["code"] for warning in result["warnings"]}
     assert ("credit_below_minimum" in violations) == below
     # Tầng luật cũng ra đúng tổng đó: khoảng khít bằng tổng của mục 6.11 thì không có vi phạm tín chỉ nào.
