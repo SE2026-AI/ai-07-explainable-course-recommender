@@ -32,9 +32,8 @@ def credits_to_graduate(curriculum: Mapping[str, Any] | pd.Series,
     ``credits_earned``, never below 0. ``None`` when the student row carries no ``credits_earned``.
 
     In a student's last term this can be below ``min_credits``, and then the term cannot (and need
-    not) reach that minimum. Contract 6.11 lowers its credit floor to this number; contract 6.12
-    should use the same function for ``credit_below_minimum``. ``credits_earned`` only counts blocks
-    that count toward the graduation total, exactly like ``total_credits``.
+    not) reach that minimum. Contracts 6.11 and 6.12 use this number to lower the credit floor.
+    ``credits_earned`` only counts blocks that count toward the graduation total, like ``total_credits``.
     """
     earned = _value(student, "credits_earned")
     if earned is None:
@@ -138,8 +137,11 @@ def check_plan(repo: Any, student: Mapping[str, Any] | pd.Series,
     result = [{"code": code, "course_code": course_codes[index] if index >= 0 else None, "data": data}
               for index, code, data in violations]
 
-    # Explicit caller minimum is independent and always appears last.
-    if min_credits is not None and total_credits < min_credits:
-        result.append({"code": "credit_below_minimum", "course_code": None,
-                       "data": {"min_credits": min_credits, "total_credits": total_credits}})
+    # An explicit minimum is capped by the remaining graduation credits. Its violation appears last.
+    if min_credits is not None:
+        remaining = credits_to_graduate(curriculum, student)
+        minimum = min_credits if remaining is None else min(min_credits, remaining)
+        if total_credits < minimum:
+            result.append({"code": "credit_below_minimum", "course_code": None,
+                           "data": {"min_credits": minimum, "total_credits": total_credits}})
     return result

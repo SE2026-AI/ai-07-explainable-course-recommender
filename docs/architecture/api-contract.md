@@ -199,7 +199,7 @@ nằm ở `docs/architecture/ranking.md`. Đổi công thức thì tăng `algori
 | `code` | Nghĩa |
 | --- | --- |
 | `credit_limit_exceeded` | Tổng tín chỉ vượt `max_credits_per_term` của khung; ở mục 6.12 là vượt `max_credits` sinh viên đặt |
-| `credit_below_minimum` | Tổng tín chỉ thấp hơn `min_credits` sinh viên đặt. Chỉ có ở mục 6.12 |
+| `credit_below_minimum` | Tổng tín chỉ thấp hơn mức sàn của mục 6.12. Chỉ có ở mục 6.12 |
 | `missing_prerequisite` | Môn chưa đủ điều kiện tiên quyết |
 | `already_passed` | Môn sinh viên đã đạt |
 | `block_limit_exceeded` | Vượt số tín chỉ cần chọn của một khối tự chọn |
@@ -1006,13 +1006,14 @@ Quy định của endpoint này:
 
 1. Môn đã đạt là môn có kết quả đạt trong `results` (mục 6.10). Như mục 4.2, học phần khác trong cùng kế
    hoạch không được tính là đã đạt khi xét tiên quyết.
-2. `target_semester` = `semesters_completed + 1`. `min_credits`, `max_credits` là khoảng đã dùng, sau khi lấy
+2. `target_semester` = `semesters_completed + 1`. `min_credits`, `max_credits` là khoảng sinh viên đặt, sau khi lấy
    mặc định. `total_credits` và `valid` như mục 6.7.
 3. Vi phạm như mục 6.7, trừ hai mã về tổng tín chỉ:
    - `credit_limit_exceeded` so với `max_credits` thay cho `max_credits_per_term`; `data` có `total_credits`,
      `max_credits`. `course_code` vẫn là môn làm tổng tín chỉ vượt mức, như mục 6.7.
-   - `credit_below_minimum` khi `total_credits < min_credits`; `data` có `total_credits`, `min_credits`. Vi phạm
-     này nói về cả kế hoạch nên không có `course_code` (mục 3.2), và nó đứng cuối `violations`.
+   - `credit_below_minimum` khi `total_credits` thấp hơn mức sàn `min(min_credits, credits_to_graduate)`, như mục
+     6.11, quy định 4. `data` có `total_credits` và `min_credits`, trong đó `min_credits` là mức sàn đã dùng.
+     Vi phạm này nói về cả kế hoạch nên không có `course_code` (mục 3.2), và nó đứng cuối `violations`.
 4. Thiếu tín chỉ ở đây là vi phạm, còn ở mục 6.11 chỉ là cảnh báo `below_min_credits`: ở mục 6.11 hệ thống đã
    xét hết các môn học được mà không vừa thêm môn nào, còn ở đây sinh viên tự chọn và thêm môn được. Vì vậy
    `warnings` chỉ gồm cảnh báo của bảng điểm (mục 6.10), không bao giờ có `below_min_credits`.
@@ -1040,7 +1041,7 @@ Những tính chất sau là phần bắt buộc của hợp đồng, kiểm th�
 | Khoảng tín chỉ | Ở mục 6.11: `total_credits <= max_credits`; `total_credits` thấp hơn mức sàn (`min_credits`, hoặc `credits_to_graduate` khi có) khi và chỉ khi có `below_min_credits` |
 | Không môn học được nào bị bỏ lặng lẽ | Ở mục 6.11: mỗi học phần `retake` hoặc `eligible` ở đúng một trong `items` và `not_selected` |
 | Bảng điểm tự nhập không được lưu | Gọi mục 6.10, 6.11 và 6.12 rồi đếm số dòng của mọi bảng: không bảng nào đổi |
-| Kế hoạch trong khoảng tín chỉ | Ở mục 6.12: có `credit_below_minimum` khi và chỉ khi `total_credits < min_credits`, có `credit_limit_exceeded` khi và chỉ khi `total_credits > max_credits` |
+| Kế hoạch trong khoảng tín chỉ | Ở mục 6.12: có `credit_below_minimum` khi và chỉ khi `total_credits < min(min_credits, credits_to_graduate)`, có `credit_limit_exceeded` khi và chỉ khi `total_credits > max_credits` |
 | Gợi ý khớp kiểm tra kế hoạch | Đưa `items` của mục 6.11 vào `course_codes` của mục 6.12, cùng `results`, `min_credits`, `max_credits`: `total_credits` bằng `credit_window.total_credits`, không có `credit_limit_exceeded`, và có `credit_below_minimum` khi và chỉ khi mục 6.11 có `below_min_credits` |
 | Khối tự chọn hoàn thành đúng | Tín chỉ đã đạt cộng tín chỉ trong `items` của mỗi khối `choose_credits` không vượt `required_credits`, và phần còn thiếu ghép đúng được bằng các môn chưa đạt của khối |
 
@@ -1081,6 +1082,3 @@ viên thật. Đổi ngưỡng là thay đổi hợp đồng.
 
 - Danh sách học phần được mở theo từng học kỳ. Khi có dữ liệu này, `term` sẽ lọc thêm theo khả năng mở lớp,
   và `course-status` có thêm một trạng thái cho học phần đủ điều kiện nhưng kỳ đó không mở.
-- Học kỳ cuối ở mục 6.12. Mục 6.11 đã hạ mức sàn xuống số tín chỉ còn thiếu để tốt nghiệp (quy định 4), nhưng mục
-  6.12 vẫn báo `credit_below_minimum` cho sinh viên còn ít hơn `min_credits` tín chỉ để tốt nghiệp. Mục 6.12 sẽ dùng
-  cùng mức sàn, tính bằng cùng hàm `rules.plan.credits_to_graduate()`.
