@@ -208,3 +208,37 @@ def build_student(curriculum, courses, conversions, semesters_completed, results
                            for key, block in blocks.items()},
         "warnings": warnings,
     }
+
+
+def normalize_transcript(curriculum, courses, conversions, transcript: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate and normalize a §6.10 transcript body using ``build_student`` rules.
+
+    API schema validation (strict JSON types and extra fields) belongs to the API boundary;
+    this pure helper handles the curriculum-dependent rules and retains their field paths.
+    """
+    if not isinstance(transcript, Mapping):
+        raise ValueError("transcript: phải là một đối tượng")
+    semesters_completed = transcript.get("semesters_completed")
+    raw_results = transcript.get("results", [])
+    if isinstance(raw_results, (list, tuple)):
+        results = [
+            {key: value for key, value in result.items()
+             if value is not None and not (key == "exempted" and value is False)}
+            if isinstance(result, Mapping) else result
+            for result in raw_results
+        ]
+    else:
+        results = raw_results
+
+    # Keep build_student as the single source of curriculum-dependent validation.
+    build_student(curriculum, courses, conversions, semesters_completed, results)
+
+    normalized_results: list[dict[str, Any]] = []
+    for result in results:
+        normalized = {"course_code": result["course_code"], "semester": result["semester"]}
+        if "score" in result:
+            normalized["score"] = float(result["score"])
+        elif result.get("exempted") is True:
+            normalized["exempted"] = True
+        normalized_results.append(normalized)
+    return {"semesters_completed": semesters_completed, "results": normalized_results}

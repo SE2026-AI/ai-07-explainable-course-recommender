@@ -30,7 +30,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import DOUBLE_PRECISION, JSONB
 
 FALSE, TRUE = text("false"), text("true")
 
@@ -427,7 +427,7 @@ transcript_results = Table(
     fk("user_id", "users.id", ondelete="CASCADE"),
     Column("course_code", String(20), nullable=False),
     Column("semester", Integer, nullable=False),
-    Column("score", Numeric(4, 2), comment="NULL khi miễn"),
+    Column("score", DOUBLE_PRECISION, comment="NULL khi miễn"),
     Column("exempted", Boolean, nullable=False, server_default=FALSE),
     UniqueConstraint("user_id", "course_code"),
     CheckConstraint("semester BETWEEN 1 AND 12", name="semester"),

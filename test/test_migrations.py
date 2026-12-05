@@ -3,6 +3,7 @@
 `migrations/` theo `schema.py`, nên quên tạo migration sau khi sửa lược đồ thì test đỏ ngay, không đợi tới lúc nâng
 database production.
 """
+import pytest
 from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.runtime.migration import MigrationContext
@@ -13,6 +14,7 @@ from src.data.db.build import build, get_engine, temporary_database
 from src.data.db.migrate import V1_REVISION, alembic_config, current_revision, migrate
 from src.data.db.schema import USER_TABLES, metadata
 from src.data.db.views import VIEWS
+from src.data.user_data import UserDataStore
 from tools import build_db
 
 HEAD = ScriptDirectory.from_config(alembic_config()).get_current_head()
@@ -109,6 +111,44 @@ def test_downgrading_to_v1_removes_only_user_tables():
         tables, views = _tables_and_views(url)
         assert not tables & set(USER_TABLES)
         assert set(metadata.tables) - set(USER_TABLES) <= tables and set(VIEWS) <= views
+
+
+def test_transcript_score_migration_preserves_existing_rows_and_allows_full_float_precision():
+    """Upgrade existing v2 rows from NUMERIC(4, 2) without losing their values, then retain later precision."""
+    with temporary_database() as url:
+        command.upgrade(alembic_config(url), "0002")
+        engine = get_engine(url)
+        with engine.begin() as conn:
+            user_id = conn.execute(
+                text("INSERT INTO users (email, password_hash) VALUES ('precision@hus.edu.vn', 'hash') RETURNING id")
+            ).scalar_one()
+            conn.execute(
+                text("INSERT INTO student_profiles (user_id, university_code, curriculum_code) "
+                     "VALUES (:user_id, 'HUS', 'HUS-7480113QTD-2022')"),
+                {"user_id": user_id},
+            )
+            conn.execute(
+                text("INSERT INTO transcript_results (user_id, course_code, semester, score) "
+                     "VALUES (:user_id, 'HUS1011', 1, 4.99)"),
+                {"user_id": user_id},
+            )
+        command.upgrade(alembic_config(url), "head")
+        with engine.connect() as conn:
+            score, score_type = conn.execute(
+                text("SELECT score, pg_typeof(score)::text FROM transcript_results WHERE user_id = :user_id"),
+                {"user_id": user_id},
+            ).one()
+        assert str(score_type) == "double precision"
+        assert float(score) == 4.99, "legacy two-decimal scores must remain unchanged during type migration"
+
+        store = UserDataStore(engine)
+        store.save_transcript(user_id, 1, [{"course_code": "HUS1011", "semester": 1, "score": 4.999}])
+        assert store.transcript(user_id)["results"][0]["score"] == 4.999
+        with pytest.raises(RuntimeError, match="stored scores have more than two decimal places"):
+            command.downgrade(alembic_config(url), "0002")
+        assert current_revision(url) == HEAD
+        assert store.transcript(user_id)["results"][0]["score"] == 4.999
+        engine.dispose()
 
 
 def test_production_build_migrates_loads_seed_and_never_reloads_silently(capsys):

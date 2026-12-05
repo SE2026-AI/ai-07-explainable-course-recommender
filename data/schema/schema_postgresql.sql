@@ -240,7 +240,7 @@ CREATE TABLE transcript_results (
 	user_id INTEGER NOT NULL, 
 	course_code VARCHAR(20) NOT NULL, 
 	semester INTEGER NOT NULL, 
-	score NUMERIC(4, 2), 
+	score DOUBLE PRECISION, 
 	exempted BOOLEAN DEFAULT false NOT NULL, 
 	CONSTRAINT pk_transcript_results PRIMARY KEY (id), 
 	CONSTRAINT uq_transcript_results_user_id_course_code UNIQUE (user_id, course_code), 
