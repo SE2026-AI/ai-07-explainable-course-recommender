@@ -11,18 +11,20 @@ from __future__ import annotations
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 from src.api.deps import dispose_repo
 from src.api.errors import register_handlers
-from src.api.routers import catalog, plan_undo, recommendations, students, system, transcript
+from src.api.routers import auth, catalog, plan_undo, recommendations, students, system, transcript
 from src.api.serialization import CleanJSONResponse
-from src.api.version import API_VERSION, CONTRACT_VERSION
+from src.api.services.auth import validate_ip_hash_key, verify_v2_csrf
+from src.api.version import API_V2_VERSION, API_VERSION, CONTRACT_VERSION
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
-    """Quản lý vòng đời ứng dụng: giải phóng tài nguyên database khi dừng."""
+    """Quản lý vòng đời ứng dụng: kiểm tra cấu hình bắt buộc lúc khởi động và giải phóng DB khi dừng."""
+    validate_ip_hash_key()
     yield
     dispose_repo()
 
@@ -51,6 +53,14 @@ def create_app() -> FastAPI:
     # Đăng ký exception handler cho tất cả loại lỗi (chuẩn mục 5, không có request_id)
     register_handlers(app)
 
+    # Chống CSRF cho mọi request ghi dưới /v2/* trước bước parse JSON body (hợp đồng v2 mục 2.2)
+    @app.middleware("http")
+    async def v2_csrf_middleware(request: Request, call_next):
+        csrf_error = verify_v2_csrf(request)
+        if csrf_error is not None:
+            return csrf_error
+        return await call_next(request)
+
     # Đăng ký router với tiền tố /v1 (tổng cộng 16 path theo hợp đồng)
     prefix = f"/{API_VERSION}"
     app.include_router(system.router, prefix=prefix)
@@ -59,6 +69,9 @@ def create_app() -> FastAPI:
     app.include_router(recommendations.router, prefix=prefix)
     app.include_router(transcript.router, prefix=prefix)
     app.include_router(plan_undo.router, prefix=prefix)
+
+    # Đăng ký các endpoint v2
+    app.include_router(auth.router, prefix=f"/{API_V2_VERSION}")
 
     return app
 

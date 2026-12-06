@@ -6,6 +6,7 @@
 fastapi>=0.115
 uvicorn>=0.30
 pydantic>=2.8
+argon2-cffi>=23.1        # băm mật khẩu argon2id (hợp đồng v2 mục 2.1)
 
 # Tầng dữ liệu (src/data): PostgreSQL + nạp CSV
 pandas>=2.0

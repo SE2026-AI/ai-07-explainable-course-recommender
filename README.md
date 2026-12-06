@@ -138,6 +138,8 @@ Từ thư mục gốc chạy `powershell -File scripts/live.ps1` (Windows) hoặ
 `bash scripts/live.sh` (Linux/macOS). Script tạo project Docker riêng `ai07-live`,
 nạp dữ liệu bằng `python -m tools.build_db`, rồi chạy API cổng 8000.
 Nếu cổng PostgreSQL 5432 đã dùng, đặt `POSTGRES_PORT=55432` trước khi chạy.
+Script cũng tự đặt biến `IP_HASH_KEY` mẫu (tối thiểu 32 ký tự, **chỉ dùng cho dev local**) nếu chưa khai báo;
+khi chạy `uvicorn` trực tiếp ngoài script, hãy sao chép `.env.example` hoặc đặt biến môi trường `IP_HASH_KEY` riêng.
 Script nạp lại dữ liệu trong database thử nghiệm riêng này; không dùng URL database sản xuất.
 
 Trong terminal khác, vào `src/web`, chạy `npm ci` rồi đặt `VITE_API_MODE=live`

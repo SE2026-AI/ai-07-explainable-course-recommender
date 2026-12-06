@@ -2,12 +2,34 @@
 
 get_repo() trả về một instance Repository dùng chung trong suốt vòng đời ứng dụng.
 Trong test, ghi đè bằng app.dependency_overrides[get_repo] = lambda: repo_fixture.
+Các kho v2 (`AccountStore`, `UserDataStore`) dùng chung `repo.engine`, nên ghi đè `get_repo` trong
+test cũng chuyển tự động toàn bộ tầng xác thực và dữ liệu người dùng sang database kiểm thử.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+from datetime import datetime
 from functools import lru_cache
 
+from fastapi import Cookie, Depends
+
+from src.api.errors import ApiError
+from src.api.services.auth import SESSION_COOKIE_NAME, hash_token
+from src.data.accounts import AccountStore
 from src.data.repository import Repository
+from src.data.user_data import UserDataStore
+
+
+@dataclass(frozen=True)
+class AuthenticatedUser:
+    """Người dùng đã xác thực qua cookie phiên `ai07_session` (AUTH-1, #62)."""
+
+    id: int
+    user_id: str
+    email: str
+    role: str
+    created_at: datetime
+    session_token_hash: str
 
 
 @lru_cache(maxsize=1)
@@ -19,6 +41,59 @@ def _create_repo() -> Repository:
 def get_repo() -> Repository:
     """FastAPI dependency – trả Repository. Test ghi đè bằng dependency_overrides."""
     return _create_repo()
+
+
+def get_account_store(repo: Repository = Depends(get_repo)) -> AccountStore:  # noqa: B008
+    """Trả `AccountStore` dùng chung engine của `Repository`."""
+    return AccountStore(repo.engine)
+
+
+def get_user_store(repo: Repository = Depends(get_repo)) -> UserDataStore:  # noqa: B008
+    """Trả `UserDataStore` dùng chung engine của `Repository`."""
+    return UserDataStore(repo.engine)
+
+
+def current_user(
+    ai07_session: str | None = Cookie(default=None, alias=SESSION_COOKIE_NAME),
+    accounts: AccountStore = Depends(get_account_store),  # noqa: B008
+) -> AuthenticatedUser:
+    """Xác thực phiên từ cookie `ai07_session`. Thiếu hoặc hết hạn -> `401 unauthenticated`."""
+    if not ai07_session:
+        raise ApiError(
+            code="unauthenticated",
+            message="Bạn cần đăng nhập để tiếp tục.",
+            status=401,
+            details={},
+        )
+    token_hash = hash_token(ai07_session)
+    user = accounts.user_by_session_token(token_hash)
+    if user is None:
+        raise ApiError(
+            code="unauthenticated",
+            message="Phiên đăng nhập không hợp lệ hoặc đã hết hạn.",
+            status=401,
+            details={},
+        )
+    return AuthenticatedUser(
+        id=int(user["id"]),
+        user_id=str(user["user_id"]),
+        email=str(user["email"]),
+        role=str(user["role"]),
+        created_at=user["created_at"],
+        session_token_hash=token_hash,
+    )
+
+
+def require_admin(user: AuthenticatedUser = Depends(current_user)) -> AuthenticatedUser:  # noqa: B008
+    """Chỉ cho phép vai trò `admin`; sinh viên gọi -> `403 forbidden`."""
+    if user.role != "admin":
+        raise ApiError(
+            code="forbidden",
+            message="Chỉ quản trị viên mới có quyền thực hiện thao tác này.",
+            status=403,
+            details={},
+        )
+    return user
 
 
 def dispose_repo() -> None:

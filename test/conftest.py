@@ -13,6 +13,9 @@ import pytest
 from src.data.db.build import scratch_build
 from src.data.repository import Repository
 
+# Khóa bí mật cố định CHỈ dùng cho kiểm thử tự động HMAC-SHA-256 băm IP (>= 32 ký tự).
+os.environ["IP_HASH_KEY"] = "test-only-ip-hash-key-for-pytest-min-32-chars"
+
 MAIN = ["data/seed", "data/synthetic"]
 ALL = MAIN + ["test/fixtures/seed_demo", "test/fixtures/students"]
 SERVER = os.environ.get("TEST_DATABASE_URL")          # None -> DATABASE_URL -> mặc định docker-compose
