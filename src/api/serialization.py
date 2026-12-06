@@ -73,6 +73,7 @@ def drop_inapplicable_nulls(obj: Any, is_free_dict: bool = False, in_last_attemp
       * gpa (sinh viên chưa có điểm)
       * parent_block_code (khối gốc)
       * effective_to_cohort (khung còn hiệu lực)
+      * profile (tài khoản v2 chưa chọn khung chương trình, hợp đồng v2 mục 6.4)
       * score, letter_grade chỉ khi nằm trong last_attempt (môn miễn)
     """
     if is_free_dict:
@@ -86,7 +87,7 @@ def drop_inapplicable_nulls(obj: Any, is_free_dict: bool = False, in_last_attemp
         cleaned = {}
         for k, v in obj.items():
             if v is None:
-                if k in ("gpa", "parent_block_code", "effective_to_cohort"):
+                if k in ("gpa", "parent_block_code", "effective_to_cohort", "profile"):
                     cleaned[k] = None
                 elif in_last_attempt and k in ("score", "letter_grade"):
                     cleaned[k] = None
