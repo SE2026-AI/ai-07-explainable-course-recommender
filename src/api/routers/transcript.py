@@ -11,13 +11,11 @@ import pandas as pd
 from fastapi import APIRouter, Depends
 
 import src.recommender
-import src.rules.plan
 import src.rules.status
 from src import explain
 from src.api.deps import get_repo
 from src.api.errors import ApiError
 from src.api.schemas.common import ERROR_RESPONSES
-from src.api.schemas.recommendations import PlanViolationOut
 from src.api.schemas.students import (
     StatusBlockDetailOut,
     StudentProfileBlockOut,
@@ -31,8 +29,8 @@ from src.api.schemas.transcript import (
     TranscriptPlanCheckOut,
     TranscriptRecommendationIn,
     TranscriptRecommendationsOut,
-    TranscriptWarningOut,
 )
+from src.api.services.plan_check import evaluate_plan_check, format_warnings
 from src.api.services.students import (
     filter_leaf_blocks,
     summarize_course_status,
@@ -143,24 +141,6 @@ def _build_transcript_course_status_item(
     return TranscriptCourseStatusItemOut(**item_kwargs)
 
 
-def _format_warnings(raw_warnings: Any, names: Mapping[str, str]) -> list[TranscriptWarningOut]:
-    """Chuyển danh sách cảnh báo từ tầng luật/xếp hạng sang schema đầu ra (gọi `explain.warning_text`)."""
-    warnings_out: list[TranscriptWarningOut] = []
-    for warning in raw_warnings or []:
-        text_val = warning.get("text")
-        if text_val is None and hasattr(explain, "warning_text"):
-            text_val = explain.warning_text(warning, names)
-        warnings_out.append(
-            TranscriptWarningOut(
-                code=str(warning["code"]),  # type: ignore[arg-type]
-                course_code=str(warning["course_code"]) if warning.get("course_code") is not None else None,
-                text=text_val,
-                data=dict(warning.get("data", {})),
-            )
-        )
-    return warnings_out
-
-
 def _extract_blocks(student: Mapping[str, Any]) -> list[StudentProfileBlockOut]:
     """Chuyển `student['blocks']` sang `list[StudentProfileBlockOut]` bằng helper chung (§6.4 và §6.10)."""
     return filter_leaf_blocks(student.get("blocks"))
@@ -212,7 +192,7 @@ def _run_transcript_pipeline(
         blocks=_extract_blocks(student),
         summary=summary,
         courses=courses_list,
-        warnings=_format_warnings(student.get("warnings"), names),
+        warnings=format_warnings(student.get("warnings"), names),
     )
 
 
@@ -333,17 +313,6 @@ def post_curriculum_recommendations(
     return _run_recommendation_pipeline(repo, uni, curriculum_code, curriculum, courses_df, body)
 
 
-def _plan_check_default_max_credits(curriculum: pd.Series, min_credits: int) -> int:
-    """Mặc định `max_credits` của plan-check: `min(max(20, min_credits), max_credits_per_term)`, như §6.11.
-
-    `check_plan()` không tự lấy mặc định nên endpoint phải tính trước khi gọi.
-    """
-    return min(
-        max(src.recommender.DEFAULT_MAX_CREDITS, min_credits),
-        int(curriculum["max_credits_per_term"]),
-    )
-
-
 def _run_plan_check_pipeline(
     repo: Repository,
     uni: str,
@@ -382,22 +351,17 @@ def _run_plan_check_pipeline(
                 }
             },
         )
-    max_credits = (
-        body.max_credits
-        if body.max_credits is not None
-        else _plan_check_default_max_credits(curriculum, body.min_credits)
-    )
-    cap = int(curriculum["max_credits_per_term"])
-    total_credits = src.rules.plan.plan_total_credits(courses_df, body.course_codes)
     student = _build_transcript_student(repo, uni, curriculum_code, curriculum, courses_df, body)
 
     try:
-        violations_raw = src.rules.plan.check_plan(
+        evaluated = evaluate_plan_check(
             repo,
+            curriculum,
+            courses_df,
             student,
             body.course_codes,
             min_credits=body.min_credits,
-            max_credits=max_credits,
+            max_credits=body.max_credits,
         )
     except ValueError as exc:
         api_err = _transcript_value_error(exc)
@@ -405,38 +369,17 @@ def _run_plan_check_pipeline(
             raise
         raise api_err from exc
 
-    courses_by_code: dict[str, dict[str, Any]] = {
-        str(r["course_code"]): {**r.to_dict(), "course_code": str(r["course_code"])}
-        for _, r in courses_df.iterrows()
-    }
-    names = {code: str(c["course_name"]) for code, c in courses_by_code.items()}
-
-    violations_list: list[PlanViolationOut] = []
-    for v in violations_raw:
-        c_obj = courses_by_code.get(v.get("course_code"))
-        text_val = v["text"] if v.get("text") is not None else explain.violation_text(
-            v, c_obj, names, requested_min_credits=body.min_credits,
-        )
-        violations_list.append(
-            PlanViolationOut(
-                code=str(v["code"]),
-                course_code=v.get("course_code"),
-                text=text_val,
-                data=dict(v.get("data", {})),
-            )
-        )
-
     return TranscriptPlanCheckOut(
         university_code=uni,
         curriculum_code=curriculum_code,
         target_semester=int(student.get("target_semester", body.semesters_completed + 1)),
-        min_credits=body.min_credits,
-        max_credits=max_credits,
-        total_credits=total_credits,
-        max_credits_per_term=cap,
-        valid=len(violations_list) == 0,
-        violations=violations_list,
-        warnings=_format_warnings(student.get("warnings"), names),
+        min_credits=evaluated.min_credits,
+        max_credits=evaluated.max_credits,
+        total_credits=evaluated.total_credits,
+        max_credits_per_term=evaluated.max_credits_per_term,
+        valid=evaluated.valid,
+        violations=evaluated.violations,
+        warnings=evaluated.warnings,
     )
 
 

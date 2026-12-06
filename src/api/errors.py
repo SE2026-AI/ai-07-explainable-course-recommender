@@ -19,7 +19,7 @@ Quy định:
 from __future__ import annotations
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -77,6 +77,24 @@ def _format_loc(loc: Sequence[Any]) -> str:
     return path
 
 
+def validation_error(errors: Iterable[Mapping[str, Any]]) -> ApiError:
+    """Chuyển danh sách lỗi Pydantic sang `422 validation_error` với `details.fields` theo đường dẫn trường.
+
+    Handler `RequestValidationError` và các dịch vụ tự validate (ví dụ `PlanUndoV2Service`) cùng gọi hàm này,
+    để mọi lỗi 422 dựng ở một chỗ.
+    """
+    fields_error: dict[str, str] = {}
+    for error in errors:
+        field = _format_loc(error.get("loc", ()))
+        fields_error[field] = error.get("msg", "Dữ liệu không hợp lệ")
+    return ApiError(
+        code="validation_error",
+        message="Dữ liệu gửi lên không hợp lệ.",
+        status=422,
+        details={"fields": fields_error},
+    )
+
+
 def register_handlers(app: FastAPI) -> None:
     """Đăng ký tất cả exception handlers vào ứng dụng FastAPI."""
 
@@ -90,18 +108,10 @@ def register_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
         """Xử lý lỗi validate của Pydantic/FastAPI -> 422 validation_error."""
-        fields_error: dict[str, str] = {}
-        for error in exc.errors():
-            field = _format_loc(error.get("loc", ()))
-            fields_error[field] = error.get("msg", "Dữ liệu không hợp lệ")
-
+        error = validation_error(exc.errors())
         return JSONResponse(
-            status_code=422,
-            content=_format_error_response(
-                code="validation_error",
-                message="Dữ liệu gửi lên không hợp lệ.",
-                details={"fields": fields_error},
-            ),
+            status_code=error.status,
+            content=_format_error_response(error.code, error.message, error.details),
         )
 
     @app.exception_handler(StarletteHTTPException)
