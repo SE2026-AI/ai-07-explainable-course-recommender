@@ -15,6 +15,7 @@ from fastapi import Cookie, Depends
 
 from src.api.errors import ApiError
 from src.api.services.auth import SESSION_COOKIE_NAME, hash_token
+from src.api.services.plan_undo import PlanUndoV2Service
 from src.data.accounts import AccountStore
 from src.data.repository import Repository
 from src.data.user_data import UserDataStore
@@ -51,6 +52,14 @@ def get_account_store(repo: Repository = Depends(get_repo)) -> AccountStore:  # 
 def get_user_store(repo: Repository = Depends(get_repo)) -> UserDataStore:  # noqa: B008
     """Trả `UserDataStore` dùng chung engine của `Repository`."""
     return UserDataStore(repo.engine)
+
+
+def get_plan_undo_service(
+    repo: Repository = Depends(get_repo),  # noqa: B008
+    user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
+) -> PlanUndoV2Service:
+    """Trả `PlanUndoV2Service` dùng chung `Repository` và `UserDataStore`."""
+    return PlanUndoV2Service(repo=repo, user_store=user_store)
 
 
 def current_user(

@@ -3,15 +3,16 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator, model_validator
 from pydantic_core import InitErrorDetails, PydanticCustomError, ValidationError
 
 from src.api.schemas.auth import _to_vn_timezone
 from src.api.schemas.recommendations import PlanViolationOut
-from src.api.schemas.transcript import TranscriptWarningOut
-from src.rules.saved_plan import MAX_REMOVE_COURSES, MIN_REMOVE_COURSES
+from src.api.schemas.transcript import TranscriptWarningOut, _validate_credit_window_order
+from src.recommender import MIN_CREDITS_FLOOR
+from src.rules.saved_plan import MAX_PLAN_COURSES, MAX_REMOVE_COURSES, MIN_REMOVE_COURSES
 
 MIN_COURSE_CODE_LEN = 3
 MAX_COURSE_CODE_LEN = 16
@@ -111,8 +112,8 @@ class PlanCheckDetailV2Out(BaseModel):
     warnings: list[TranscriptWarningOut] = Field(default_factory=list)
 
 
-class PlanDetailV2Out(BaseModel):
-    """Thông tin chi tiết một kế hoạch học kỳ kèm `check` (mục 6.11)."""
+class PlanSummaryV2Out(BaseModel):
+    """Thông tin tóm tắt một kế hoạch học kỳ trong `GET /v2/me/plans` (mục 6.11)."""
 
     semester: int
     editable: bool
@@ -121,12 +122,43 @@ class PlanDetailV2Out(BaseModel):
     min_credits: int | None = None
     max_credits: int | None = None
     updated_at: datetime
-    check: PlanCheckDetailV2Out
 
     @field_validator("updated_at")
     @classmethod
     def _normalize_updated_at(cls, value: datetime) -> datetime:
         return _to_vn_timezone(value)
+
+
+class PlanListV2Out(BaseModel):
+    """Phản hồi cho `GET /v2/me/plans` (mục 6.11)."""
+
+    plans: list[PlanSummaryV2Out] = Field(default_factory=list)
+
+
+class PlanDetailV2Out(PlanSummaryV2Out):
+    """Thông tin chi tiết một kế hoạch học kỳ kèm `check` (mục 6.11)."""
+
+    check: PlanCheckDetailV2Out
+
+
+class PlanUpsertV2In(BaseModel):
+    """Body cho `PUT /v2/me/plans/{semester}` (mục 6.11)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    course_codes: list[Annotated[StrictStr, Field(min_length=1, max_length=32)]] = Field(
+        ...,
+        max_length=MAX_PLAN_COURSES,
+    )
+    min_credits: StrictInt | None = Field(default=None, ge=MIN_CREDITS_FLOOR, le=40)
+    max_credits: StrictInt | None = Field(default=None, ge=MIN_CREDITS_FLOOR, le=40)
+    version: StrictInt | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def _check_credit_window(self) -> PlanUpsertV2In:
+        if self.min_credits is not None and self.max_credits is not None:
+            _validate_credit_window_order(self.__class__.__name__, self.min_credits, self.max_credits)
+        return self
 
 
 class UndoSnapshotV2Out(BaseModel):
