@@ -9,15 +9,7 @@ Tầng này KHÔNG đọc cơ sở dữ liệu, nên `test/test_selection.py` ch
 from collections.abc import Collection
 
 from src.rules.plan import term_credits
-from src.rules.status import fits_in_block
-
-
-def reachable_sums(credits: list[int]) -> set[int]:
-    """Mọi tổng tín chỉ ghép được từ một nhóm học phần, mỗi môn dùng nhiều nhất một lần, kể cả tổng 0."""
-    sums = {0}
-    for value in credits:
-        sums |= {total + value for total in sums}
-    return sums
+from src.rules.status import fits_in_block, reachable_sums
 
 
 def fits_elective_block(credits: int, taken: int, required: int, others: list[int]) -> bool:
