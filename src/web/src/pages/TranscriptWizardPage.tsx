@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { ApiClient } from "../api/client";
+import { CurriculumPicker } from "../components/CurriculumPicker";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { IconArrowRight } from "../components/Icons";
 import { useApi } from "../lib/useApi";
@@ -96,30 +97,8 @@ export function TranscriptWizardPage({ client }: { client: ApiClient }) {
               <p className="muted">Trường này chưa có khung chương trình nào.</p>
             )}
             {curricula.state === "ok" && curricula.data.length > 0 && (
-              <div className="option-cards">
-                {curricula.data.map((c) => (
-                  <label key={c.curriculum_code} className="option-card">
-                    <input
-                      type="radio"
-                      name="curriculum"
-                      value={c.curriculum_code}
-                      checked={c.curriculum_code === curriculum}
-                      onChange={() => update({ uni, curriculum: c.curriculum_code, semesters })}
-                    />
-                    <span className="option-body">
-                      <strong>{c.major_name}</strong>
-                      <span className="muted">
-                        {c.name} · khóa từ {c.effective_from_cohort}
-                      </span>
-                      <span className="option-meta">
-                        <span>{c.total_credits} tín chỉ</span>
-                        <span>{c.standard_semesters} kỳ chuẩn</span>
-                        <span className="mono">{c.curriculum_code}</span>
-                      </span>
-                    </span>
-                  </label>
-                ))}
-              </div>
+              <CurriculumPicker cards curricula={curricula.data} value={curriculum}
+                onChange={(code) => update({ uni, curriculum: code, semesters })} />
             )}
             {curriculum && curricula.state === "ok" && !chosenCurriculum && (
               <p className="banner warn">Không có khung {curriculum} ở trường này, hãy chọn lại.</p>
@@ -161,9 +140,9 @@ export function TranscriptWizardPage({ client }: { client: ApiClient }) {
         >
           Tiếp tục: nhập bảng điểm <IconArrowRight />
         </button>
-        <p className="hint wizard-alt">
+        {!import.meta.env.PROD && <p className="hint wizard-alt">
           Chỉ muốn xem thử? <Link to="/students">Dùng sinh viên mẫu</Link>
-        </p>
+        </p>}
       </section>
     </div>
   );

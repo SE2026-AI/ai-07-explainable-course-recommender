@@ -326,3 +326,15 @@ describe("transcriptDraft", () => {
     });
   });
 });
+
+it("giữ bản nháp khi về 0 kỳ nhưng gửi bảng điểm rỗng để xem lộ trình từ đầu", async () => {
+  localStorage.setItem(`ai07.transcript.${UNI}.${CODE}`, JSON.stringify({ semesters_completed: 2, results: [{ course_code: "MAT2400", semester: 1, score: 8 }] }));
+  const api = client(); const send = vi.spyOn(api, "transcript"); renderAt(0, api);
+  await userEvent.click(await screen.findByRole("button", { name: "Xem tóm tắt" }));
+  expect(send).toHaveBeenCalledWith(UNI, CODE, { semesters_completed: 0, results: [] });
+  expect(JSON.parse(localStorage.getItem(`ai07.transcript.${UNI}.${CODE}`)!).results).toHaveLength(1);
+  await userEvent.click(screen.getByRole("link", { name: "Sửa lựa chọn" }));
+  await userEvent.click(await screen.findByRole("radio", { name: "2" }));
+  await userEvent.click(screen.getByRole("button", { name: /Tiếp tục/ }));
+  expect(await screen.findByRole("spinbutton", { name: "Điểm MAT2400" })).toHaveValue(8);
+});

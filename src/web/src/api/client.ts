@@ -153,7 +153,7 @@ export function createMockClient(scenario: MockScenario = "success"): ApiClient 
 }
 
 export function createApiClient(env: ImportMetaEnv = import.meta.env): ApiClient {
-  return env.VITE_API_MODE === "live"
+  return env.PROD || env.VITE_API_MODE === "live"
     ? createLiveClient(env.VITE_API_BASE_URL || "/v1")
     : createMockClient();
 }

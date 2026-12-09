@@ -12,4 +12,5 @@ export default tseslint.config(
     plugins: { "react-hooks": hooks },
     rules: hooks.configs.recommended.rules,
   },
+  { files: ["playwright.config.ts", "e2e/**/*.ts"], languageOptions: { globals: globals.node } },
 );

@@ -9,7 +9,7 @@ import { Prerequisites } from "../components/Prerequisites";
 import { ReasonList, ScoreCheck, reasonLabel } from "../components/ReasonList";
 import { vn } from "../lib/format";
 import { StatusBadge } from "../lib/status";
-import { clampDraft, fieldTarget, loadDraft, toBody } from "../lib/transcriptDraft";
+import { clampDraft, fieldTarget, incompleteRows, loadDraft, toBody } from "../lib/transcriptDraft";
 import { useApi } from "../lib/useApi";
 import { choiceQuery, isComplete, readChoice } from "../lib/wizard";
 
@@ -60,7 +60,7 @@ function TranscriptRecs({
   semesters: number;
 }) {
   const [list, retryList] = useApi((s) => client.curriculumCourses(uni, curriculum, s), [client, uni, curriculum]);
-  // shortcut: dòng đã tick mà chưa có điểm bị toBody bỏ qua; bước 4 chặn trường hợp này trước khi dẫn sang đây.
+  const missing = incompleteRows(loadDraft(uni, curriculum));
   const transcript = useMemo(
     () =>
       list.state === "ok"
@@ -71,7 +71,7 @@ function TranscriptRecs({
 
   const [opts, setOpts] = useState<Options>({ skip: [], include: [] });
   const [result, retry] = useApi(
-    transcript ? (s) => client.recommendTranscript(uni, curriculum, { ...transcript.body, ...opts }, s) : null,
+    transcript && missing.length === 0 ? (s) => client.recommendTranscript(uni, curriculum, { ...transcript.body, ...opts }, s) : null,
     [client, uni, curriculum, transcript, JSON.stringify(opts)],
   );
 
@@ -117,6 +117,10 @@ function TranscriptRecs({
   const names = new Map(list.state === "ok" ? list.data.courses.map((c) => [c.course_code, c.course_name]) : []);
   const query = choiceQuery({ uni, curriculum, semesters });
 
+  if (missing.length) return <section className="panel" role="alert">
+    <h2>Bảng điểm chưa hoàn thiện</h2><p>Nhập điểm hoặc chọn Miễn cho các môn: {missing.join(", ")}.</p>
+    <Link to={`/bang-diem${query}`}>Quay lại sửa bảng điểm</Link>
+  </section>;
   return (
     <div className="transcript">
       <section className="panel">

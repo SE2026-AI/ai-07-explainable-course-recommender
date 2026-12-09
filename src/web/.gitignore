@@ -2,3 +2,7 @@ node_modules/
 dist/
 .env.local
 .npm-cache/
+
+playwright-report/
+test-results/
+*.tsbuildinfo
