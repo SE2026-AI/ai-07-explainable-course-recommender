@@ -64,6 +64,7 @@ export function AccountPage({ client }: { client: ApiClient }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState<ProfileIn | null>(null);
+  const [confirmedProfile, setConfirmedProfile] = useState<ProfileIn | null>(null);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -76,15 +77,32 @@ export function AccountPage({ client }: { client: ApiClient }) {
   async function choose(event: FormEvent) {
     event.preventDefault();
     const body: ProfileIn = { curriculum_code: curriculum, ...(cohort ? { cohort_year: Number(cohort) } : {}) };
-    await operation(async () => {
+    if (profile && body.curriculum_code !== profile.curriculum_code) {
+      await operation(async () => {
+        const { plans } = await api.plans();
+        if (plans.length) setConfirmedProfile(body);
+        else await updateProfile(body);
+      });
+      return;
+    }
+    await operation(() => updateProfile(body));
+  }
+  async function updateProfile(body: ProfileIn) {
       try { await api.profile(body); await refresh(); setMessage("Đã lưu khung chương trình."); }
       catch (e) { if (e instanceof ApiError && e.code === "transcript_not_empty") setPending(body); throw e; }
-    });
   }
   return <div className="account-page">
     <section className="panel">
       <h2>Tài khoản của tôi</h2><p>{session!.user.email}</p>
-      <p>Bảng điểm và kế hoạch thuộc tài khoản của bạn. Danh mục công khai vẫn đọc từ API v1.</p>
+      <p>Bảng điểm và kế hoạch thuộc tài khoản của bạn.</p>
+      <button disabled={busy} onClick={() => void operation(async () => {
+        const account = await api.me();
+        const transcript = account.profile ? await api.transcript() : null;
+        const plans = account.profile ? (await api.plans()).plans : [];
+        const url = URL.createObjectURL(new Blob([JSON.stringify({ ...account, transcript, plans }, null, 2)], { type: "application/json" }));
+        const link = document.createElement("a"); link.href = url; link.download = "du-lieu-tai-khoan.json"; link.click(); URL.revokeObjectURL(url);
+        setMessage("Đã xuất dữ liệu tài khoản.");
+      })}>Xuất dữ liệu tài khoản JSON</button>
       <div className="row"><Link className="button-link" to="/cua-toi">Bảng điểm của tôi</Link><Link className="button-link" to="/cua-toi/tien-trinh">Tiến trình học tập</Link></div>
     </section>
     <section className="panel account-form">
@@ -98,9 +116,14 @@ export function AccountPage({ client }: { client: ApiClient }) {
         <FieldError error={error} field="cohort_year" />
         <button className="primary" disabled={busy || catalog.state !== "ok"}>Lưu khung chương trình</button>
       </form>
+      {confirmedProfile && <div role="alertdialog" aria-label="Đổi khung và xóa kế hoạch">
+        <p>Đổi khung sẽ xóa mọi kế hoạch học kỳ và lịch sử hoàn tác. Bạn có muốn tiếp tục?</p>
+        <button disabled={busy} onClick={() => void operation(async () => { const body = confirmedProfile; setConfirmedProfile(null); await updateProfile(body); })}>Xác nhận đổi khung và xóa kế hoạch</button>
+        <button className="ghost" disabled={busy} onClick={() => setConfirmedProfile(null)}>Giữ khung hiện tại</button>
+      </div>}
       {pending && <div role="alertdialog" aria-label="Đổi khung và xóa bảng điểm">
         <h4>Bảng điểm còn kết quả của khung cũ</h4>
-        <p>Hãy xuất file JSON dự phòng ở Bảng điểm của tôi trước. Xác nhận sẽ xóa toàn bộ bảng điểm rồi đổi sang khung mới.</p>
+        <p>Hãy xuất file JSON dự phòng ở Bảng điểm của tôi trước. Xác nhận sẽ xóa toàn bộ bảng điểm và mọi kế hoạch học kỳ rồi đổi sang khung mới.</p>
         <button disabled={busy} onClick={() => void operation(async () => {
           await api.saveTranscript({ semesters_completed: profile?.semesters_completed ?? 0, results: [] });
           await api.profile(pending); setPending(null); await refresh(); setMessage("Đã xóa bảng điểm và đổi khung.");
@@ -173,7 +196,7 @@ function SavedEditor({ client, stored, refresh }: { client: ApiClient; stored: S
         const value = Number(e.target.value); if (Number.isInteger(value) && value >= 0 && value <= 12) setSemesters(value);
       }} /></label>
       <p>Chỉ lưu lên tài khoản khi bấm Lưu bảng điểm. Bạn vẫn có thể nhập và xuất file JSON.</p>
-      <Link to="/cua-toi/tien-trinh">Xem tiến trình và điều kiện tốt nghiệp</Link>
+      <Link to="/cua-toi/tien-trinh">Xem tiến trình và điều kiện tốt nghiệp</Link><Link to="/cua-toi/goi-y">Gợi ý kỳ tới</Link><Link to="/cua-toi/ke-hoach">Kế hoạch học kỳ</Link>
     </section>
     {legacy && <section className="panel" role="region" aria-label="Bản nháp trên trình duyệt">
       <h3>Đưa bản nháp trên trình duyệt lên tài khoản?</h3>
@@ -220,6 +243,6 @@ export function MyProgressPage() {
     <ul>{(data.blocks ?? []).map((block) => <li key={block.block_code}>{block.block_code}: {block.earned_credits} / {block.required_credits} tín chỉ{!block.counts_toward_total && " (điều kiện riêng, không cộng vào tổng)"}</li>)}</ul>
     <h3>Điều kiện tốt nghiệp ngoài tổng tín chỉ</h3>
     <ul>{(data.graduation_conditions ?? []).map((condition) => <li key={condition.block_code}><strong>{condition.met ? "Đã hoàn thành" : "Chưa hoàn thành"} · {condition.block_name}</strong><p>{condition.text}</p>{condition.missing_courses.length > 0 && <p>Còn thiếu: {condition.missing_courses.join(", ")}</p>}</li>)}</ul>
-    <Link className="button-link" to="/cua-toi">Sửa bảng điểm</Link>
+    <Link className="button-link" to="/cua-toi">Sửa bảng điểm</Link><Link to="/cua-toi/goi-y">Gợi ý kỳ tới</Link><Link to="/cua-toi/ke-hoach">Kế hoạch học kỳ</Link>
   </section>;
 }

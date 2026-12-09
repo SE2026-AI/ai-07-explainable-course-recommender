@@ -7,6 +7,8 @@ import { ErrorBanner } from "./components/ErrorBanner";
 import { useApi } from "./lib/useApi";
 import { AccountNav, AccountProvider, RequireAccount } from "./lib/account";
 import { AccountPage, LoginPage, MyProgressPage, MyTranscriptPage } from "./pages/AccountPages";
+import { MyRecommendationsPage, MyPlanPage } from "./pages/MyPlanPages";
+import { AdminPage } from "./pages/AdminPage";
 import { DataPolicyPage } from "./pages/DataPolicyPage";
 import { CatalogPage } from "./pages/CatalogPage";
 import { DataIssuesPage } from "./pages/DataIssuesPage";
@@ -59,7 +61,10 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
           </p>
         )}
         <Routes>
+          <Route path="/quan-tri" element={<RequireAccount><AdminPage /></RequireAccount>} />
           <Route path="/chinh-sach-du-lieu" element={<DataPolicyPage />} />
+          <Route path="/cua-toi/goi-y" element={<RequireAccount><MyRecommendationsPage /></RequireAccount>} />
+          <Route path="/cua-toi/ke-hoach" element={<RequireAccount><MyPlanPage client={client} /></RequireAccount>} />
           <Route path="/dang-nhap" element={<LoginPage />} />
           <Route path="/dang-ky" element={<LoginPage register />} />
           <Route path="/tai-khoan" element={<RequireAccount><AccountPage client={client} /></RequireAccount>} />
@@ -91,7 +96,7 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
             }
           />
         </Routes>
-        {!import.meta.env.PROD && accountClient.mode === "mock" && <p className="banner info account-mock-note">Tài khoản v2 đang dùng mock: chỉ nhập thông tin giả, không dùng mật khẩu thật. Mock không kiểm tra mật khẩu khi đăng nhập và không lưu dữ liệu sau khi tải lại trang. Tiến trình là phản hồi mẫu, không phải kết quả tính từ bảng điểm vừa lưu.</p>}
+        {!import.meta.env.PROD && accountClient.mode === "mock" && <p className="banner info account-mock-note">Tài khoản v2 đang dùng mock: chỉ nhập thông tin giả, không dùng mật khẩu thật. Mock không kiểm tra mật khẩu khi đăng nhập và không lưu dữ liệu sau khi tải lại trang. Tiến trình, gợi ý và kiểm tra kế hoạch là phản hồi mẫu, không phải kết quả tính từ bảng điểm vừa lưu.</p>}
       </main>
       <footer className="foot">
         <div className="foot-inner">

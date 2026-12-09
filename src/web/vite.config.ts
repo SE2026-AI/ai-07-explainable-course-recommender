@@ -13,5 +13,5 @@ export default defineConfig({
     // Test đọc docs/architecture/api-contract.md để so mock với ví dụ của hợp đồng.
     fs: { allow: [".", "../../docs"] },
   },
-  test: { exclude: ["node_modules/**", "dist/**"], environment: "jsdom", setupFiles: ["./src/test/setup.ts"] },
+  test: { exclude: ["e2e/**", "node_modules/**", "dist/**"], environment: "jsdom", setupFiles: ["./src/test/setup.ts"] },
 });

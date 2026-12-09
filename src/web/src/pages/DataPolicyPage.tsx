@@ -13,7 +13,7 @@ export function DataPolicyPage() {
     <h3>Truy cập và thời gian lưu</h3>
     <p>Bảng điểm và kế hoạch gắn với tài khoản đăng nhập. Quản trị viên có thể tra email và đặt lại mật khẩu; người vận hành có quyền truy cập cơ sở dữ liệu để vận hành và sao lưu. Dữ liệu được giữ để bạn tiếp tục sử dụng ở lần đăng nhập sau, cho đến khi bạn xóa tài khoản.</p>
     <h3>Xuất và xóa dữ liệu</h3>
-    <p>Bạn có thể xuất bảng điểm JSON từ <Link to="/cua-toi">Bảng điểm của tôi</Link>. Trong <Link to="/tai-khoan">Tài khoản</Link>, chức năng xóa tài khoản yêu cầu mật khẩu xác nhận, rồi xóa cùng lúc tài khoản, mọi phiên đăng nhập, hồ sơ, bảng điểm, kế hoạch, lịch sử kế hoạch và các bản ghi đăng nhập của email đó trong dữ liệu đang phục vụ.</p>
+    <p>Bạn có thể xuất bảng điểm JSON từ <Link to="/cua-toi">Bảng điểm của tôi</Link>. Trong <Link to="/tai-khoan">Tài khoản</Link>, bạn có thể xuất thêm hồ sơ và mọi kế hoạch học kỳ dưới dạng JSON. Chức năng xóa tài khoản yêu cầu mật khẩu xác nhận, rồi xóa cùng lúc tài khoản, mọi phiên đăng nhập, hồ sơ, bảng điểm, kế hoạch, lịch sử kế hoạch và các bản ghi đăng nhập của email đó trong dữ liệu đang phục vụ.</p>
     <h3>Liên hệ</h3>
     <p>Gửi câu hỏi cho nhóm qua <a href="https://github.com/SE2026-AI/ai-07-explainable-course-recommender/issues">trang liên hệ của dự án</a>. Không đăng mật khẩu hay bảng điểm cá nhân lên trang công khai này.</p>
     <p className="banner info">Nội dung thời hạn lưu bản sao lưu và đầu mối liên hệ riêng đang chờ nhóm vận hành xác nhận trước khi phát hành chính thức.</p>

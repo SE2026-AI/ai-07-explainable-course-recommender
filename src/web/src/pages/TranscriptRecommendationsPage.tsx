@@ -60,17 +60,18 @@ function TranscriptRecs({
   semesters: number;
 }) {
   const [list, retryList] = useApi((s) => client.curriculumCourses(uni, curriculum, s), [client, uni, curriculum]);
-  // Bước 4 chặn dòng thiếu điểm, nhưng vào thẳng /goi-y (URL, nút Back, bản nháp cũ) vẫn gặp được.
-  // toBody bỏ qua các dòng đó nên vẫn gợi ý, kèm cảnh báo rõ môn nào bị bỏ và đường về sửa.
-  const { transcript, missing } = useMemo(() => {
-    if (list.state !== "ok") return { transcript: null, missing: [] as string[] };
-    const draft = clampDraft(loadDraft(uni, curriculum), semesters);
-    return { transcript: toBody(draft, list.data.courses, semesters), missing: incompleteRows(draft) };
-  }, [list, uni, curriculum, semesters]);
+  const missing = incompleteRows(loadDraft(uni, curriculum));
+  const transcript = useMemo(
+    () =>
+      list.state === "ok"
+        ? toBody(clampDraft(loadDraft(uni, curriculum), semesters), list.data.courses, semesters)
+        : null,
+    [list, uni, curriculum, semesters],
+  );
 
   const [opts, setOpts] = useState<Options>({ skip: [], include: [] });
   const [result, retry] = useApi(
-    transcript ? (s) => client.recommendTranscript(uni, curriculum, { ...transcript.body, ...opts }, s) : null,
+    transcript && missing.length === 0 ? (s) => client.recommendTranscript(uni, curriculum, { ...transcript.body, ...opts }, s) : null,
     [client, uni, curriculum, transcript, JSON.stringify(opts)],
   );
 
@@ -116,6 +117,10 @@ function TranscriptRecs({
   const names = new Map(list.state === "ok" ? list.data.courses.map((c) => [c.course_code, c.course_name]) : []);
   const query = choiceQuery({ uni, curriculum, semesters });
 
+  if (missing.length) return <section className="panel" role="alert">
+    <h2>Bảng điểm chưa hoàn thiện</h2><p>Nhập điểm hoặc chọn Miễn cho các môn: {missing.join(", ")}.</p>
+    <Link to={`/bang-diem${query}`}>Quay lại sửa bảng điểm</Link>
+  </section>;
   return (
     <div className="transcript">
       <section className="panel">
@@ -132,12 +137,6 @@ function TranscriptRecs({
           </Link>
         </div>
         {list.state === "error" && <ErrorBanner error={list.error} onRetry={retryList} />}
-        {missing.length > 0 && (
-          <p className="banner warn" role="status">
-            Chưa có điểm cho <span className="mono">{missing.join(", ")}</span> nên các môn này chưa được tính vào
-            bảng điểm gợi ý. <Link to={`/bang-diem${query}`}>Nhập điểm</Link>
-          </p>
-        )}
       </section>
 
       <div className="split">
