@@ -6,6 +6,7 @@
 | `api-contract-v2.md` | Hợp đồng API v2: tài khoản, bảng điểm và kế hoạch lưu trên server, admin bổ sung CTĐT |
 | `data-model.md` | Lược đồ dữ liệu, khóa nghiệp vụ, quy ước đặt tên, cách đọc qua `Repository` |
 | `ranking.md` | Công thức sáu tiêu chí xếp hạng và cách dựng lời giải thích |
+| [chatbot.md](chatbot.md) | Đề xuất chatbot giải thích: phạm vi theo hợp đồng, kiến trúc, lộ trình và tiêu chí nghiệm thu |
 
 Tổng quan hệ thống, phạm vi và lộ trình: `README.md` ở thư mục gốc.
 
