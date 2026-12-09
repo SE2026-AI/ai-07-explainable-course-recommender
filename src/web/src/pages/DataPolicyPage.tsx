@@ -9,6 +9,9 @@ export function DataPolicyPage() {
     <p>Luồng dùng thử không cần tài khoản gửi bảng điểm để tính kết quả, không lưu lên máy chủ. Bản nháp có thể lưu trong trình duyệt; hãy xóa dữ liệu trang trên thiết bị dùng chung.</p>
     <h3>Truy cập và thời gian lưu</h3>
     <p>Bảng điểm và kế hoạch gắn với tài khoản đăng nhập. Quản trị viên có thể tra email và đặt lại mật khẩu; người vận hành có quyền truy cập cơ sở dữ liệu để vận hành và sao lưu. Dữ liệu được giữ để bạn tiếp tục sử dụng ở lần đăng nhập sau, cho đến khi bạn xóa tài khoản.</p>
+    <h3>Hỏi đáp và AI tùy chọn</h3>
+    <p>Chat mặc định trả lời bằng dữ liệu học vụ gốc. Nếu bạn chọn cho phép AI diễn đạt, phần bằng chứng liên quan (có thể gồm điểm hoặc tiến trình) được gửi tới OpenAI. Không gửi nguyên câu hỏi, email, mật khẩu, cookie hoặc toàn bộ bảng điểm. Chỉ gửi khi bạn bật lựa chọn cho phép trong khung chat; khi chưa cấu hình dịch vụ, hệ thống vẫn dùng lời giải thích gốc.</p>
+    <p>Ứng dụng không lưu hội thoại vào tài khoản. Yêu cầu gửi tới nhà cung cấp đặt chế độ không lưu phản hồi, nhưng đây không phải cam kết không có bất kỳ dữ liệu vận hành nào được lưu tại nhà cung cấp. Nhóm cần chốt chính sách lưu giữ với nhà cung cấp trước khi bật AI trên production.</p>
     <h3>Xuất và xóa dữ liệu</h3>
     <p>Bạn có thể xuất bảng điểm JSON từ <Link to="/cua-toi">Bảng điểm của tôi</Link>. Trong <Link to="/tai-khoan">Tài khoản</Link>, bạn có thể xuất thêm hồ sơ và mọi kế hoạch học kỳ dưới dạng JSON. Chức năng xóa tài khoản yêu cầu mật khẩu xác nhận và xóa bảng điểm, kế hoạch cùng lịch sử trong dữ liệu đang phục vụ.</p>
     <h3>Liên hệ</h3>

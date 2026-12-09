@@ -162,6 +162,15 @@ export function createMockAccountClient(): AccountClient {
     async adminCurricula() { account(); return fail(403, "forbidden"); },
     async importCurriculum() { account(); return fail(403, "forbidden"); },
     async curriculumStatus() { account(); return fail(403, "forbidden"); },
+    async chat(body) {
+      selected();
+      const rec = recommendationExample;
+      const item = rec.items.find((c) => c.course_code === body.course_code);
+      const texts = item ? item.reasons.map((r) => r.text) : [rec.credit_window.text];
+      return { answer: "Đây là lời giải thích từ dữ liệu mẫu.", mode: "fallback", data_at: now(), choices: [],
+        notice: "Phản hồi mẫu; chưa lấy dữ liệu từ API thật và không gọi dịch vụ AI.",
+        evidence: texts.map((text, i) => ({ id: `E${i + 1}`, source: "/v2/me/recommendations", path: item ? "items[].reasons[].text" : "credit_window.text", text })) };
+    },
     onUnauthenticated: (notify) => { listeners.add(notify); return () => { listeners.delete(notify); }; },
   };
 }

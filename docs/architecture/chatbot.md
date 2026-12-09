@@ -2,11 +2,24 @@
 
 | | |
 | --- | --- |
-| Trạng thái | Đề xuất để nhóm review; chưa phải hợp đồng API đã chốt |
+| Trạng thái | Kiến trúc đề xuất, đã có prototype chỉ đọc; chờ review trước phát hành |
 | Ngày | 2026-12-09 |
 | Thời điểm triển khai | Sau khi luồng tài khoản và kế hoạch trên API thật của #81 được nghiệm thu |
 | Bản đầu | Hỏi đáp chỉ đọc, mô hình diễn đạt lại bằng chứng từ tầng học vụ |
 | Giai đoạn sau | Thao tác kế hoạch có xem trước và xác nhận; cần bổ sung hợp đồng |
+
+## Trạng thái triển khai thử
+
+Nhánh `feat/chatbot-giai-thich` triển khai phần chỉ đọc của C1–C3, trên nền web PR #85. Endpoint và schema
+mới được ghi tại [hợp đồng v2 §6.16](api-contract-v2.md). Có đường lui dùng lời gốc, UI hiện bằng chứng và
+công cụ gọi mô hình tùy chọn. Đây là prototype, chưa phải xác nhận C0 hoặc mọi cổng phát hành đã hoàn tất.
+
+Các điểm cụ thể của prototype: nguồn từ bảng điểm/kế hoạch tài khoản đọc cùng snapshot; OpenAI Responses API
+là nhà cung cấp tùy chọn; AI mặc định tắt và cần lựa chọn cho phép của người dùng. Không gửi câu hỏi nguyên
+văn hoặc lịch sử lên dịch vụ ngoài. Quota hiện ở một tiến trình, không bền qua restart; phải thay bằng quota
+chia sẻ trước production nhiều worker. C4 (đề xuất/xác nhận ghi) chưa triển khai.
+
+Báo cáo ca kiểm thử, kết quả chạy và phần còn chờ ở [đánh giá chatbot](../ui/chatbot-evaluation.md).
 
 ## 1. Cơ sở và nguyên tắc
 
@@ -93,8 +106,8 @@ flowchart TD
 | Bộ kiểm tra đầu ra | Kiểm schema, các mã môn và mã bằng chứng; phản hồi sai hoặc thiếu nguồn chuyển sang lời giải thích gốc |
 | Tầng dữ liệu | Đọc dữ liệu bằng phạm vi người dùng từ phiên; giữ SQL trong `src/data` theo kiến trúc hiện có |
 
-Bản đầu chạy trong FastAPI hiện có, không cần dịch vụ agent riêng hay migration lưu chat. Chưa chốt nhà
-cung cấp/mô hình trong tài liệu này; nhóm chọn sau khi thử chất lượng tiếng Việt, chi phí và chính sách dữ liệu.
+Bản đầu chạy trong FastAPI hiện có, không cần dịch vụ agent riêng hay migration lưu chat. Prototype có adapter OpenAI; nhà cung cấp/mô hình production chưa chốt. Nhóm quyết định sau khi thử chất
+lượng tiếng Việt, chi phí và chính sách dữ liệu.
 
 ### 3.1 Cách lấy và trình bày bằng chứng
 
@@ -256,5 +269,6 @@ trong kế hoạch là số liệu đã đạt.
 5. Quyết định có làm C4 trong đợt tiếp theo hay phát hành bản chỉ đọc trước; nếu làm C4, review riêng
    transaction xác nhận, migration và xóa tài khoản.
 
-Tài liệu này chỉ đề xuất kiến trúc và trình tự thực hiện. Nó không xác nhận chatbot, endpoint mới, kiểm
-thử mô hình thật hoặc chính sách gửi dữ liệu cho nhà cung cấp đã được triển khai hay phê duyệt.
+Kiến trúc và lộ trình vẫn cần nhóm review. Phần prototype chỉ đọc đã được triển khai thử như ghi ở đầu
+tài liệu; điều đó không xác nhận mô hình thật đã được đánh giá, luồng ghi đã có, hoặc chính sách gửi dữ liệu
+cho nhà cung cấp đã được phê duyệt.

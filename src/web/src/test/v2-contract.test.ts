@@ -4,7 +4,7 @@ import { hasUserMessage } from "../api/errors";
 import examples from "../api/v2/examples.json";
 
 describe("CONTRACT-2: v2 fixtures do not drift from PR #65", () => {
-  it.each(Array.from({ length: 15 }, (_, i) => i + 1))("all JSON examples in section 6.%i", (number) => {
+  it.each(Array.from({ length: 16 }, (_, i) => i + 1))("all JSON examples in section 6.%i", (number) => {
     const heading = `### 6.${number} `;
     const start = contract.indexOf(heading);
     expect(start).toBeGreaterThan(-1);

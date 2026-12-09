@@ -446,6 +446,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/me/chat/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Giải thích dữ liệu học vụ của người đang đăng nhập (chỉ đọc) */
+        post: operations["post_chat_message_v2_me_chat_messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v2/me/password": {
         parameters: {
             query?: never;
@@ -511,6 +528,67 @@ export interface components {
             current_password: string;
             /** New Password */
             new_password: string;
+        };
+        /** ChatEvidenceOut */
+        ChatEvidenceOut: {
+            /** Course Code */
+            course_code?: string | null;
+            /** Id */
+            id: string;
+            /** Path */
+            path: string;
+            /** Source */
+            source: string;
+            /** Text */
+            text: string;
+        };
+        /** ChatMessageIn */
+        ChatMessageIn: {
+            /**
+             * Allow Model
+             * @default false
+             */
+            allow_model: boolean;
+            /**
+             * Context
+             * @default recommendations
+             * @enum {string}
+             */
+            context: "recommendations" | "progress" | "plan";
+            /** Course Code */
+            course_code?: string | null;
+            /** Max Credits */
+            max_credits?: number | null;
+            /**
+             * Min Credits
+             * @default 10
+             */
+            min_credits: number;
+            /** Question */
+            question: string;
+            /** Semester */
+            semester?: number | null;
+        };
+        /** ChatMessageOut */
+        ChatMessageOut: {
+            /** Answer */
+            answer: string;
+            /** Choices */
+            choices?: string[];
+            /**
+             * Data At
+             * Format: date-time
+             */
+            data_at: string;
+            /** Evidence */
+            evidence?: components["schemas"]["ChatEvidenceOut"][];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "paraphrase" | "fallback" | "clarification" | "out_of_scope" | "read_only";
+            /** Notice */
+            notice?: string | null;
         };
         /**
          * CourseItemOut
@@ -3017,6 +3095,95 @@ export interface operations {
                 };
             };
             /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    post_chat_message_v2_me_chat_messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatMessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatMessageOut"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Vượt hạn mức hỏi đáp */
             429: {
                 headers: {
                     [name: string]: unknown;

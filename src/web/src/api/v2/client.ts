@@ -49,6 +49,7 @@ export function createLiveAccountClient(baseUrl = "/v2"): AccountClient {
     adminCurricula: (signal) => call("GET", "/admin/curricula", undefined, signal),
     importCurriculum: (body, code) => call(code ? "PUT" : "POST", code ? `/admin/curricula/${encodeURIComponent(code)}` : "/admin/curricula", body),
     curriculumStatus: (code, action) => call("POST", `/admin/curricula/${encodeURIComponent(code)}/${action}`, {}),
+    chat: (body, signal) => call("POST", "/me/chat/messages", body, signal),
     onUnauthenticated: (notify) => { listeners.add(notify); return () => { listeners.delete(notify); }; },
   };
 }

@@ -31,6 +31,7 @@ const ROUTING_ERROR_CODES = new Set<string>([
 ]);
 
 const USER_MESSAGES: Record<string, string> = {
+  chat_rate_limited: "Bạn đã hỏi quá số lượt cho phép. Hãy chờ rồi thử lại.",
   unauthenticated: "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để tiếp tục.",
   invalid_credentials: "Email hoặc mật khẩu chưa đúng. Hãy kiểm tra lại.",
   forbidden: "Bạn không có quyền thực hiện thao tác này, hoặc yêu cầu không hợp lệ.",

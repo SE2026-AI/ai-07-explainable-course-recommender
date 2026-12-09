@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Phiên bản hợp đồng | 2.0.0 |
-| Cập nhật | 2026-12-04 |
+| Phiên bản hợp đồng | 2.1.0 |
+| Cập nhật | 2026-12-09 |
 | Lược đồ dữ liệu áp dụng | `schema_version = 4.0.0` |
 | Issue | #61 (`CONTRACT-2`) |
 
@@ -29,6 +29,10 @@ Thêm hai nguyên tắc:
 
 9. **`/v1` không đổi.** Đối tác đang dùng `/v1` không phải sửa gì. Danh mục khung, học phần, sơ đồ tiên quyết
    vẫn đọc qua `/v1` và không cần đăng nhập.
+Ngoại lệ bổ sung từ 2.1.0: chỉ trường `answer` ở §6.16 khi `mode = paraphrase` có thể khác giữa các lần gọi.
+Bằng chứng và kết quả học vụ vẫn lấy từ dữ liệu/tầng luật; endpoint cũ không đổi hành vi. `data_at` của chat
+là thời điểm đọc dữ liệu, thuộc nhóm trường thời điểm không tất định.
+
 10. **Chỉ một trường.** Production chỉ có trường `HUS` (ĐHKHTN – ĐHQGHN), nên đường dẫn `/v2` không có mã trường.
     Mọi `curriculum_code` trong v2 phải là khung của `HUS`.
 
@@ -124,6 +128,7 @@ Như mục 3 của v1, cộng:
 | 409 | `curriculum_exists` | Admin tạo khung trùng mã một khung đã có | `curriculum_code` |
 | 409 | `curriculum_not_draft` | Admin sửa hoặc kích hoạt một khung không còn ở `draft` | `curriculum_code`, `status` |
 | 422 | `curriculum_invalid` | Gói CTĐT sai luật (mục 6.14) | `errors`: danh sách `{path, message}` |
+| 429 | `chat_rate_limited` | Vượt số lượt chat theo phút/ngày (§6.16) | `retry_after_seconds` |
 | 429 | `too_many_attempts` | Đăng nhập sai quá nhiều lần (mục 2.3) | `retry_after_seconds` |
 
 Lỗi đầu vào vẫn là `422 validation_error` với `details.fields` như v1, kể cả lỗi bảng điểm ở mục 6.8 (cùng
@@ -148,6 +153,7 @@ Lỗi đầu vào vẫn là `422 validation_error` với `details.fields` như v
 | 6.13 | GET, POST | `/v2/admin/users`, `/v2/admin/users/{user_id}/reset-password` | Admin tra tài khoản, đặt lại mật khẩu |
 | 6.14 | GET, POST, PUT | `/v2/admin/curricula`, `/v2/admin/curricula/{curriculum_code}` | Admin thêm, sửa khung chương trình |
 | 6.15 | POST | `/v2/admin/curricula/{curriculum_code}/activate`, `.../retire` | Admin kích hoạt, ngừng một khung |
+| 6.16 | POST | `/v2/me/chat/messages` | Hỏi đáp chỉ đọc từ dữ liệu học vụ của tài khoản |
 
 ---
 
@@ -569,6 +575,75 @@ Body `{}`. `200` với `{"curriculum_code": "...", "status": "active"}` hoặc `
 `409 curriculum_not_active`.
 
 ---
+
+### 6.16 `POST /v2/me/chat/messages` — chat giải thích chỉ đọc
+
+Bổ sung từ hợp đồng 2.1.0. Cần phiên và kiểm CSRF như §2.2. Không ghi bảng điểm, kế hoạch hoặc hội thoại.
+Client gửi câu hỏi và lựa chọn, không gửi định danh tài khoản hay bảng điểm để thay nguồn server.
+
+```json
+{"question": "GPA hiện tại của tôi?", "context": "progress", "allow_model": false}
+```
+
+| Trường | Quy định |
+| --- | --- |
+| `question` | Chuỗi sau bỏ khoảng trắng hai đầu, dài 1–1.000 ký tự |
+| `context` | `recommendations` (mặc định), `progress`, `plan` |
+| `course_code` | Tùy chọn, 1–32 ký tự, phải thuộc khung của tài khoản; mã chọn sai trả 422 ở `course_code` |
+| `semester` | Tùy chọn, số nguyên 1–12; với nguồn kế hoạch, thiếu thì đọc kỳ kế tiếp |
+| `min_credits`, `max_credits` | Như khoảng tín chỉ gợi ý v1; tối thiểu mặc định 10, tối đa mặc định của tầng xếp hạng. Giới hạn phải phù hợp khung. Dùng để giải thích đúng khoảng tín chỉ đang xem |
+| `allow_model` | Boolean thật, mặc định `false`. Chỉ khi người dùng chọn cho phép và server đã bật/cấu hình mô hình mới được gửi bằng chứng tới nhà cung cấp |
+
+Khóa lạ (kể cả `user_id`, `results`, `history`) trả `422 validation_error`. Không nhận yêu cầu giả vai trò
+system hoặc đường dẫn nguồn do client tự tạo. Giữ các mã `unauthenticated`, `forbidden`, `profile_required`,
+`plan_not_found` theo nghĩa cũ.
+
+`200`, ví dụ minh họa, số liệu thực tế phụ thuộc bảng điểm:
+
+```json
+{
+  "answer": "Dưới đây là dữ liệu gốc dùng để trả lời câu hỏi của bạn.",
+  "mode": "fallback",
+  "evidence": [{"id": "E1", "source": "/v2/me/progress", "path": "gpa", "text": "GPA hiện tại: 1.84."}],
+  "choices": [],
+  "data_at": "2026-12-09T03:00:00Z"
+}
+```
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `answer` | Văn bản thuần; client không thực thi HTML hay tải ảnh/link từ nội dung này |
+| `mode` | `fallback`: lời gốc; `paraphrase`: mô hình diễn đạt; `clarification`: cần làm rõ; `out_of_scope`: ngoài phạm vi; `read_only`: hướng dẫn dùng thao tác giao diện thay vì ghi qua chat |
+| `evidence` | Tối đa 8 bằng chứng do server dựng: mã trong lượt hỏi, nguồn, đường dẫn trường, `text`; `course_code` có khi liên quan đến một môn |
+| `choices` | Các mã môn cần người dùng phân biệt khi câu hỏi mơ hồ |
+| `data_at` | Thời điểm server bắt đầu lấy dữ liệu cho lượt hỏi, ISO 8601 có múi giờ |
+| `notice` | Tùy chọn; giải thích vì sao dùng dự phòng, không chứa lỗi nội bộ hoặc khóa dịch vụ |
+
+Quy định:
+
+1. Server lấy bảng điểm/kế hoạch từ chủ phiên, trong snapshot đọc nhất quán. Câu trả lời dùng chung hàm
+   nghiệp vụ với v1/v2; không để mô hình tính GPA, tín chỉ, tiên quyết, thứ hạng hoặc `check`.
+2. Hỏi một môn: đối chiếu mã/tên trong khung, không phân biệt dấu. Tên trùng/nhiều môn thì hỏi lại. Mã lạ
+   trong câu hỏi thì yêu cầu chọn lại; không đoán mã môn. Chỉ nguồn và bằng chứng server xác định được đưa
+   vào phản hồi. Trường nguồn là nhãn truy vết theo hợp đồng, không khẳng định mọi route nguồn đã có trên
+   môi trường chưa hoàn tất API-7.
+3. Yêu cầu ghi như bỏ/thêm môn, đổi điểm/khung được hướng dẫn sang giao diện; endpoint này không có đường
+   thực hiện ghi. Không trả lời nghề nghiệp, dự đoán điểm hoặc khả năng qua môn.
+4. `allow_model = false`: không gọi dịch vụ mô hình. Khi bật, chỉ gửi bằng chứng đã chọn; không gửi nguyên
+   câu hỏi, email, cookie, mật khẩu hoặc toàn bộ bảng điểm. Nhà cung cấp thử nghiệm là OpenAI, khóa ở server;
+   mặc định cấu hình AI tắt. `store=false` không phải cam kết nhà cung cấp không lưu bất kỳ dữ liệu vận hành.
+5. Một lần gọi mô hình mỗi lượt, không retry/agent loop, tối đa 800 token đầu ra, 6.000 ký tự bằng chứng,
+   timeout đọc 15 giây/kết nối 5 giây, tối đa 64.000 byte phản hồi. Sai schema/nguồn, URL/HTML, mã môn hay
+   số liệu mới, thiếu cấu hình, hết ngân sách hoặc lỗi dịch vụ thì dùng lời gốc. Kiểm cấu trúc không bảo đảm
+   mọi câu diễn đạt đúng ngữ nghĩa; vẫn cần bộ đánh giá với mô hình thật trước phát hành.
+6. Prototype giới hạn 6 yêu cầu/phút và 100 yêu cầu/ngày mỗi tài khoản; tối đa 1.000 lượt được dành ngân sách
+   AI/ngày cho cả tiến trình. Hạn mức AI bị hết thì vẫn dùng lời gốc, không chi thêm. Các bộ đếm chỉ ở một
+   tiến trình và đặt lại khi restart; không được coi là quota production dùng chung nhiều worker. Phải bổ
+   sung quota chia sẻ/bền vững và giới hạn ngân sách nhà cung cấp trước khi bật AI production.
+7. Không lưu hội thoại vào database; web chỉ giữ tối đa 12 lượt trong bộ nhớ trang. Log không ghi nội dung
+   câu hỏi/bằng chứng/câu trả lời. Chính sách dữ liệu và nhà cung cấp cần được duyệt trước khi bật AI thật.
+
+Xem kiến trúc, phần triển khai thử và các cổng nghiệm thu ở [chatbot.md](chatbot.md).
 
 ## 7. Bất biến
 

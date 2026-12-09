@@ -15,10 +15,10 @@ from fastapi import FastAPI, Request
 
 from src.api.deps import dispose_repo
 from src.api.errors import register_handlers
-from src.api.routers import auth, catalog, plan_undo, recommendations, students, system, transcript
+from src.api.routers import auth, catalog, chat, plan_undo, recommendations, students, system, transcript
 from src.api.serialization import CleanJSONResponse
 from src.api.services.auth import validate_ip_hash_key, verify_v2_csrf
-from src.api.version import API_V2_VERSION, API_VERSION, CONTRACT_VERSION
+from src.api.version import API_V2_VERSION, API_VERSION, CONTRACT_VERSION, V2_CONTRACT_VERSION
 
 
 @asynccontextmanager
@@ -40,7 +40,8 @@ def create_app() -> FastAPI:
         title="AI-07 Explainable Course Recommender API",
         description=(
             "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. "
-            f"API version: {API_VERSION}. Contract version: {CONTRACT_VERSION}."
+            f"API version: {API_VERSION}. Contract version: {CONTRACT_VERSION}. "
+            f"Account contract version: {V2_CONTRACT_VERSION}."
         ),
         version=CONTRACT_VERSION,
         docs_url="/docs",
@@ -72,6 +73,7 @@ def create_app() -> FastAPI:
 
     # Đăng ký các endpoint v2
     app.include_router(auth.router, prefix=f"/{API_V2_VERSION}")
+    app.include_router(chat.router, prefix=f"/{API_V2_VERSION}")
 
     return app
 

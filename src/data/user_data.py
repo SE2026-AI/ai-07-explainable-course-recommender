@@ -109,6 +109,16 @@ class UserDataStore:
             return {row.curriculum_code: row.n for row in rows}
 
     # ---------------- Bảng điểm ----------------
+    def chat_snapshot(self, user_id, semester=None):
+        """Đọc bảng điểm và kế hoạch cùng snapshot; mọi truy vấn đều ràng buộc chủ tài khoản."""
+        with self.engine.connect().execution_options(isolation_level="REPEATABLE READ") as conn, conn.begin():
+            conn.exec_driver_sql("SET TRANSACTION READ ONLY")
+            transcript = self.transcript(user_id, conn=conn)
+            if transcript is None:
+                return None
+            target = semester if semester is not None else transcript["semesters_completed"] + 1
+            return {"transcript": transcript, "plan": self.plan(user_id, target, conn=conn), "semester": target}
+
     def transcript(self, user_id, conn=None):
         """Bảng điểm đã lưu, đúng hình dạng phản hồi của hợp đồng v2 mục 6.8; `None` khi chưa có hồ sơ.
 

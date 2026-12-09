@@ -7,6 +7,8 @@ export type User = Schemas["UserOut"];
 export type Profile = Schemas["MeProfileOut"];
 export type Session = Schemas["MeOut"];
 export type Credentials = Schemas["AuthCredentialsIn"];
+export type ChatMessageIn = Schemas["ChatMessageIn"];
+export type ChatMessage = Schemas["ChatMessageOut"];
 export interface ProfileIn { curriculum_code: string; cohort_year?: number }
 export interface SavedTranscript extends TranscriptBody { curriculum_code: string; updated_at?: string }
 export interface GraduationCondition {
@@ -52,5 +54,6 @@ export interface AccountClient {
   adminCurricula(signal?: AbortSignal): Promise<{ curricula: AdminCurriculum[] }>;
   importCurriculum(body: Record<string, unknown>, replaceCode?: string): Promise<{ curriculum_code: string; status: string }>;
   curriculumStatus(code: string, action: "activate" | "retire"): Promise<{ curriculum_code: string; status: string }>;
+  chat(body: ChatMessageIn, signal?: AbortSignal): Promise<ChatMessage>;
   onUnauthenticated(callback: () => void): () => void;
 }

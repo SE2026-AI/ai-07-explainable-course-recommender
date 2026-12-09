@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import type { ApiClient } from "../api/client";
 import { ApiError } from "../api/errors";
 import type { Profile, ProfileIn, SavedTranscript } from "../api/v2/types";
+import { ChatPanel } from "../components/ChatPanel";
 import { CurriculumPicker } from "../components/CurriculumPicker";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { ProgressBar } from "../components/ProgressBar";
@@ -234,7 +235,7 @@ export function MyProgressPage() {
   if (result.state === "error") return <ErrorBanner error={result.error} onRetry={retry} />;
   if (result.state !== "ok") return <p role="status">Đang tải tiến trình…</p>;
   const data = result.data;
-  return <section className="panel">
+  return <><section className="panel">
     <h2>Tiến trình học tập của tôi</h2><p className="mono">{data.curriculum_code}</p>
     <div className="account-metrics"><p><strong>{data.credits_earned} / {data.total_credits}</strong> tín chỉ tốt nghiệp</p><p>GPA <strong>{data.gpa == null ? "Chưa có điểm" : data.gpa.toLocaleString("vi-VN")}</strong></p></div>
     <ProgressBar value={data.credits_earned} max={data.total_credits} label="Tín chỉ tốt nghiệp đã hoàn thành" />
@@ -243,5 +244,5 @@ export function MyProgressPage() {
     <h3>Điều kiện tốt nghiệp ngoài tổng tín chỉ</h3>
     <ul>{(data.graduation_conditions ?? []).map((condition) => <li key={condition.block_code}><strong>{condition.met ? "Đã hoàn thành" : "Chưa hoàn thành"} · {condition.block_name}</strong><p>{condition.text}</p>{condition.missing_courses.length > 0 && <p>Còn thiếu: {condition.missing_courses.join(", ")}</p>}</li>)}</ul>
     <Link className="button-link" to="/cua-toi">Sửa bảng điểm</Link><Link to="/cua-toi/goi-y">Gợi ý kỳ tới</Link><Link to="/cua-toi/ke-hoach">Kế hoạch học kỳ</Link>
-  </section>;
+  </section><ChatPanel context="progress" courses={data.courses} /></>;
 }

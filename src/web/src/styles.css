@@ -2404,3 +2404,17 @@ select {
 .policy-consent { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .policy-consent input { width: auto; }
 .data-policy { max-width: 850px; margin: auto; }
+
+.chat-panel { margin-top: 18px; min-width: 0; max-width: 100%; }
+.chat-controls > label { min-width: 0; }
+.chat-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.chat-history { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; max-height: 620px; overflow-y: auto; }
+.chat-question { background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 12px 12px 2px 12px; margin-left: 12%; overflow-wrap: anywhere; }
+.chat-reply { background: var(--accent-soft); padding: 12px 14px; border-radius: 12px 12px 12px 2px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.chat-reply small { display: block; margin-top: 4px; }
+.chat-reply ul { padding-left: 20px; }
+.chat-reply li { margin-bottom: 10px; }
+.chat-input { display: flex; gap: 12px; align-items: end; }
+.chat-input label { flex: 1; min-width: 0; }
+.chat-input textarea { width: 100%; min-width: 0; resize: vertical; font: inherit; border: 1px solid var(--control); border-radius: 8px; padding: 10px; background: var(--panel); color: var(--ink); }
+@media (max-width: 640px) { .chat-controls { grid-template-columns: 1fr; } .chat-input { flex-direction: column; align-items: stretch; } }

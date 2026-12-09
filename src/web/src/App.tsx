@@ -8,6 +8,7 @@ import { useApi } from "./lib/useApi";
 import { AccountNav, AccountProvider, RequireAccount } from "./lib/account";
 import { AccountPage, LoginPage, MyProgressPage, MyTranscriptPage } from "./pages/AccountPages";
 import { MyRecommendationsPage, MyPlanPage } from "./pages/MyPlanPages";
+import { ChatPage } from "./pages/ChatPage";
 import { AdminPage } from "./pages/AdminPage";
 import { DataPolicyPage } from "./pages/DataPolicyPage";
 import { CatalogPage } from "./pages/CatalogPage";
@@ -61,6 +62,7 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
           </p>
         )}
         <Routes>
+          <Route path="/cua-toi/hoi-dap" element={<RequireAccount><ChatPage client={client} /></RequireAccount>} />
           <Route path="/quan-tri" element={<RequireAccount><AdminPage /></RequireAccount>} />
           <Route path="/chinh-sach-du-lieu" element={<DataPolicyPage />} />
           <Route path="/cua-toi/goi-y" element={<RequireAccount><MyRecommendationsPage /></RequireAccount>} />

@@ -400,5 +400,26 @@
       ]
     }
   ],
-  "6.15": []
+  "6.15": [],
+  "6.16": [
+    {
+      "question": "GPA hiện tại của tôi?",
+      "context": "progress",
+      "allow_model": false
+    },
+    {
+      "answer": "Dưới đây là dữ liệu gốc dùng để trả lời câu hỏi của bạn.",
+      "mode": "fallback",
+      "evidence": [
+        {
+          "id": "E1",
+          "source": "/v2/me/progress",
+          "path": "gpa",
+          "text": "GPA hiện tại: 1.84."
+        }
+      ],
+      "choices": [],
+      "data_at": "2026-12-09T03:00:00Z"
+    }
+  ]
 }

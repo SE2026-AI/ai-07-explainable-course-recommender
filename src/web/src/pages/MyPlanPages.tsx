@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import type { ApiClient } from "../api/client";
 import { ApiError } from "../api/errors";
 import type { RecommendationOptions, SavedPlan, UndoInfo } from "../api/v2/types";
+import { ChatPanel } from "../components/ChatPanel";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { ReasonList } from "../components/ReasonList";
 import { useAccount } from "../lib/account";
@@ -68,6 +69,9 @@ export function MyRecommendationsPage() {
       </div>}
     </section>}
     {error !== null && <ErrorBanner error={error} />}
+    {result.state === "ok" && <ChatPanel key={JSON.stringify(opts)} context="recommendations"
+      courses={[...(result.data.items ?? []), ...(result.data.not_selected ?? []), ...(result.data.not_eligible ?? [])]}
+      minCredits={result.data.credit_window.min_credits} maxCredits={result.data.credit_window.max_credits} />}
   </div>;
 }
 
@@ -135,7 +139,7 @@ function PlanEditor({ semester, client, curriculum }: { semester: number; client
   }
   if (loaded.state === "error") return <ErrorBanner error={loaded.error} onRetry={retry} />;
   if (loaded.state !== "ok") return <p role="status">Đang tải kế hoạch…</p>;
-  return <section className="panel">
+  return <><section className="panel">
     <h2>Kế hoạch học kỳ {semester}</h2><Link to="/cua-toi/goi-y">Xem gợi ý kỳ tới</Link>
     {list.state === "ok" && <nav aria-label="Kế hoạch các kỳ">{list.data.plans.map((p) => <Link key={p.semester} className="button-link" to={`/cua-toi/ke-hoach?ky=${p.semester}`}>Kỳ {p.semester}</Link>)}</nav>}
     {!plan && <p>Chưa có kế hoạch. Thêm môn hoặc dùng danh sách gợi ý để bắt đầu.</p>}
@@ -166,5 +170,5 @@ function PlanEditor({ semester, client, curriculum }: { semester: number; client
       <ul>{plan.check.violations.map((v, i) => <li key={i}>{v.text}</li>)}{plan.check.warnings.map((w, i) => <li key={`w${i}`}>{w.text}</li>)}</ul>
     </section>}
     {notice && <p role="status">{notice}</p>}{error !== null && <ErrorBanner error={error} />}
-  </section>;
+  </section><ChatPanel context="plan" semester={semester} courses={catalog.state === "ok" ? catalog.data.courses : []} /></>;
 }

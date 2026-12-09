@@ -95,6 +95,178 @@
         "title": "ChangePasswordIn",
         "type": "object"
       },
+      "ChatEvidenceOut": {
+        "properties": {
+          "course_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course Code"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "path",
+          "text"
+        ],
+        "title": "ChatEvidenceOut",
+        "type": "object"
+      },
+      "ChatMessageIn": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_model": {
+            "default": false,
+            "title": "Allow Model",
+            "type": "boolean"
+          },
+          "context": {
+            "default": "recommendations",
+            "enum": [
+              "recommendations",
+              "progress",
+              "plan"
+            ],
+            "title": "Context",
+            "type": "string"
+          },
+          "course_code": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course Code"
+          },
+          "max_credits": {
+            "anyOf": [
+              {
+                "maximum": 40.0,
+                "minimum": 10.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits"
+          },
+          "min_credits": {
+            "default": 10,
+            "maximum": 40.0,
+            "minimum": 10.0,
+            "title": "Min Credits",
+            "type": "integer"
+          },
+          "question": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "semester": {
+            "anyOf": [
+              {
+                "maximum": 12.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semester"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "ChatMessageIn",
+        "type": "object"
+      },
+      "ChatMessageOut": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "data_at": {
+            "format": "date-time",
+            "title": "Data At",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ChatEvidenceOut"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "paraphrase",
+              "fallback",
+              "clarification",
+              "out_of_scope",
+              "read_only"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "notice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice"
+          }
+        },
+        "required": [
+          "answer",
+          "mode",
+          "data_at"
+        ],
+        "title": "ChatMessageOut",
+        "type": "object"
+      },
       "CourseItemOut": {
         "description": "Thông tin một học phần trong khung chương trình (mục 6.3).",
         "properties": {
@@ -2478,7 +2650,7 @@
     }
   },
   "info": {
-    "description": "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. API version: v1. Contract version: 1.1.0.",
+    "description": "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. API version: v1. Contract version: 1.1.0. Account contract version: 2.1.0.",
     "title": "AI-07 Explainable Course Recommender API",
     "version": "1.1.0"
   },
@@ -4604,6 +4776,125 @@
         "summary": "Thông tin tài khoản và hồ sơ hiện tại",
         "tags": [
           "Xác thực & Tài khoản v2"
+        ]
+      }
+    },
+    "/v2/me/chat/messages": {
+      "post": {
+        "operationId": "post_chat_message_v2_me_chat_messages_post",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatMessageIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMessageOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Vượt hạn mức hỏi đáp"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Giải thích dữ liệu học vụ của người đang đăng nhập (chỉ đọc)",
+        "tags": [
+          "Chat giải thích v2"
         ]
       }
     },
