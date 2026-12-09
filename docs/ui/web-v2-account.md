@@ -7,7 +7,7 @@ commit 5ee2737), main nền b2dea13. PR này chỉ triển khai web và khôi ph
 không triển khai backend auth (#62), schema (#61), luật (#63), plans/admin hay chat.
 Review hợp đồng: [web-v2-contract-review.md](web-v2-contract-review.md).
 Đề xuất xử lý PR #59: [web-chat-scope.md](web-chat-scope.md), chưa phải đồng thuận nhóm.
-Prompt và các quyết định kiểm chứng: [WEB-9-11-v2.md](../prompts/WEB-9-11-v2.md).
+Phần phát triển tiếp cho production: [web-production-issue-81.md](web-production-issue-81.md).
 
 ## Vị trí thay đổi
 
