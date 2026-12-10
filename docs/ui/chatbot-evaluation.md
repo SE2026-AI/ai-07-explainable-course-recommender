@@ -1,6 +1,6 @@
 # Chatbot chỉ đọc — danh sách đánh giá luồng và tính năng
 
-Ngày lập: 2026-12-09. Phạm vi: bản thử trên nhánh `feat/chatbot-giai-thich`, nền web PR #85, theo
+Ngày lập: 2026-12-09. Cập nhật kết quả CI: 2026-12-10. Phạm vi: bản thử trên nhánh `feat/chatbot-giai-thich`, nền web PR #85, theo
 [kiến trúc chatbot](../architecture/chatbot.md) và [hợp đồng v2 §6.16](../architecture/api-contract-v2.md).
 
 **Đạt kiểm thử chức năng không đồng nghĩa đã đủ điều kiện bật AI production.** Bản này có chat chỉ đọc,
@@ -12,7 +12,7 @@ bằng chứng từ dữ liệu tài khoản và đường gọi mô hình tùy 
 | --- | --- | --- |
 | Backend chat mới | FastAPI TestClient, đăng ký/phiên thật, PostgreSQL riêng; HTTP mô hình được giả lập | 50 ca đạt trong `test/test_chat.py` |
 | Smoke script hiện có | Chạy lại cùng bộ chat, thư mục tạm riêng trên Windows | 4 ca đạt trong `test/test_live_smoke.py`; tổng lệnh này 54 ca đạt |
-| Hồi quy backend đầy đủ | PostgreSQL, gồm auth, dữ liệu, luật, xếp hạng, giải thích, hoàn tác và migration | Lần đầy đủ: 853 đạt, 1 bỏ qua, 1 lỗi setup do quyền thư mục tạm Windows. Ca lỗi đã chạy lại đạt ở nhóm smoke trên; 6 ca chat thêm sau lần đầy đủ cũng đã đạt. Không coi lệnh đầy đủ ban đầu là đã xanh |
+| Hồi quy backend đầy đủ | CI Ubuntu/PostgreSQL, gồm auth, dữ liệu, luật, xếp hạng, giải thích, hoàn tác và migration | **860 đạt, 1 bỏ qua** tại commit `58d025a`; job backend thành công |
 | Web | Vitest/Testing Library, dùng mock theo hợp đồng để kiểm luồng giao diện | 168 ca đạt, 13 file; gồm kiểm ví dụ hợp đồng chat mới |
 | Chromium production | Hai ca UI có HTTP giả lập; ba ca chat đăng nhập và gọi API/PostgreSQL thật tại máy phát triển | 5 đạt, 1 bỏ qua |
 | Bài E2E bị bỏ qua | Đăng ký → nhập bảng điểm → gợi ý → lưu kế hoạch → đăng nhập lại của #81 | Chưa có `E2E_BASE_URL` tới staging đủ API-7; không tính là đã chạy thành công |
@@ -21,6 +21,12 @@ bằng chứng từ dữ liệu tài khoản và đường gọi mô hình tùy 
 Kiểm tra build/kiểu/lint: `ruff check .`, `npm run lint`, `npx tsc -b`, `npm run check:api`, `npm run build`.
 Các lệnh được chạy trước khi bàn giao; CI là nguồn kiểm tra lại cho commit được push. Không diễn giải số
 kiểm thử thành tỷ lệ chính xác của mô hình ngôn ngữ.
+
+Đã kiểm tra lại ngày 2026-12-10: [CI của commit 58d025a](https://github.com/SE2026-AI/ai-07-explainable-course-recommender/actions/runs/48316527263)
+có cả job `test` và `web` thành công. Lượt chạy đầy đủ đầu tiên trên Windows từng có 853 ca đạt, 1 bỏ qua
+và 1 lỗi setup do quyền thư mục tạm. Ca đó đã chạy lại đạt với thư mục riêng; kết quả CI ở trên xác nhận lại
+đầy đủ trên Ubuntu. Đây là lịch sử lỗi môi trường, không phải một ca còn thất bại trong CI.
+
 
 ## 2. Checklist chatbot: từng luồng và tiêu chí
 
