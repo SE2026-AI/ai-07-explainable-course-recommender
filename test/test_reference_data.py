@@ -1,72 +1,34 @@
 """Dữ liệu tham chiếu (trường, ngành, khung, học phần…) đúng với văn bản và tự nhất quán.
 Mọi bài chạy cho MỌI khung CTĐT có trong dữ liệu."""
-from itertools import combinations
-
 import pytest
 from conftest import curricula_codes
+
+from src.data.curriculum_store import CurriculumStore
+from src.rules.curriculum_package import validate_curriculum_package
 
 CURRICULA = curricula_codes()
 
 
 @pytest.fixture(scope="module")
-def blocks(repo_all):
-    return repo_all._q("""SELECT c.code AS curriculum_code, b.id, b.code, b.parent_block_id, b.selection_rule,
-                                 b.required_credits, b.counts_toward_total
-                          FROM curriculum_blocks b JOIN curricula c ON c.id = b.curriculum_id""")
+def goi_ctdt(repo_all):
+    """Gói CTĐT (§6.14 v2) của mọi khung trong database, kể cả khung DEMO của test, dựng lại bằng CurriculumStore."""
+    rows = repo_all._q("""SELECT c.code, u.code AS university_code FROM curricula c
+                          JOIN majors m ON m.id = c.major_id JOIN universities u ON u.id = m.university_id""")
+    return {r.code: (r.university_code, CurriculumStore(repo_all.engine, university_code=r.university_code).package(r.code))
+            for r in rows.itertuples()}
 
 
 @pytest.mark.parametrize("cur", CURRICULA)
-def test_tong_tin_chi_khop_van_ban(repo_all, cur):
-    c = repo_all.curriculum_courses(cur)
-    bat_buoc = c[(c["selection_rule"] == "all") & (c["counts_toward_total"] == 1)]["credits"].sum()
-    tu_chon = repo_all.elective_blocks(cur)["required_credits"].sum()
-    assert bat_buoc + tu_chon == repo_all.curriculum(cur)["total_credits"]
-
-
-@pytest.mark.parametrize("cur", CURRICULA)
-def test_khoi_cha_bang_tong_khoi_con(blocks, cur):
-    b = blocks[blocks["curriculum_code"] == cur]
-    for _, cha in b[b["selection_rule"] == "container"].iterrows():
-        con = b[(b["parent_block_id"] == cha["id"]) & (b["counts_toward_total"].astype(bool))]
-        assert con["required_credits"].sum() == cha["required_credits"], f"{cur} khối {cha['code']}"
-
-
-@pytest.mark.parametrize("cur", CURRICULA)
-def test_khoi_bat_buoc_bang_tong_tin_chi_mon(repo_all, blocks, cur):
-    c = repo_all.curriculum_courses(cur)
-    b = blocks[(blocks["curriculum_code"] == cur) & (blocks["selection_rule"] == "all")]
-    for _, k in b.iterrows():
-        assert c[c["block_code"] == k["code"]]["credits"].sum() == k["required_credits"], f"{cur} khối {k['code']}"
-
-
-@pytest.mark.parametrize("cur", CURRICULA)
-def test_mon_chi_nam_o_khoi_la(repo_all, cur):
-    assert (repo_all.curriculum_courses(cur)["selection_rule"] != "container").all()
-
-
-@pytest.mark.parametrize("cur", CURRICULA)
-def test_khoi_tu_chon_chon_duoc_dung_so_tin_chi(repo_all, cur):
-    c = repo_all.curriculum_courses(cur)
-    for b in repo_all.elective_blocks(cur).itertuples():
-        tc = list(c[c["block_code"] == b.block_code]["credits"])
-        ok = any(sum(x) == b.required_credits for k in range(1, len(tc) + 1) for x in combinations(tc, k))
-        assert ok, f"{cur} khối {b.block_code}: không chọn được đúng {b.required_credits} tín chỉ"
-
-
-@pytest.mark.parametrize("cur", CURRICULA)
-def test_dieu_kien_tien_quyet(repo_all, cur):
-    c = repo_all.curriculum_courses(cur).set_index("course_code")
-    raw = repo_all._q("""SELECT course_code, group_no, MAX(in_curriculum) AS ok FROM v_prerequisites p
-                         JOIN curricula cu ON cu.id = p.curriculum_id WHERE cu.code = :c
-                         GROUP BY course_code, group_no""", c=cur)
-    assert raw["ok"].all(), f"Điều kiện không thể thỏa: {raw[raw['ok'] == 0].values.tolist()}"
-    for m, mon in c.iterrows():
-        for g in mon["prerequisite_groups"]:
-            assert min(c.loc[x, "recommended_semester"] for x in g) < mon["recommended_semester"], f"{m} cần {g}"
-
-    def vong(m, path):
-        return m in path or any(vong(x, path | {m}) for g in c.loc[m, "prerequisite_groups"] for x in g)
-    assert not [m for m in c.index if vong(m, set())]
+def test_khung_dung_luat_goi_ctdt(repo_all, goi_ctdt, cur):
+    """Luật cấu trúc khung chỉ viết một lần, ở RULES-10 (§6.14 quy định 4 v2): tổng tín chỉ, khối cha bằng tổng khối
+    con, khối `all` bằng tổng tín chỉ môn, môn chỉ ở khối lá, khối tự chọn ghép được đúng số tín chỉ, tiên quyết
+    (mỗi nhóm có mã thuộc khung, học kỳ sớm hơn, không tạo vòng), mã trùng. Cùng luật với API admin và `build_seed`."""
+    uni, package = goi_ctdt[cur]
+    existing = {c["course_code"]: {"name": c["course_name"], "credits": c["credits"]}
+                for code, (u, other) in goi_ctdt.items() if u == uni and code != cur for c in other["courses"]}
+    faculties = set(repo_all._q("""SELECT f.code FROM faculties f JOIN universities u ON u.id = f.university_id
+                                   WHERE u.code = :u""", u=uni)["code"])
+    assert validate_curriculum_package(package, existing, faculties) == []
 
 
 def test_gio_hoc_khop_tin_chi_tru_loi_da_ghi_nhan(repo_all):

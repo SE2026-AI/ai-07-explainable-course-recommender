@@ -115,7 +115,7 @@ def test_file_phai_co_trong_index(repo):
     assert any("không có file HUS-Y-2026.json" in e for e in errors_of(repo))
 
 
-def test_luat_rules_10_duoc_goi_khi_co(repo, monkeypatch):
+def test_luat_rules_10_duoc_goi(repo, monkeypatch):
     calls = []
 
     def fake(package, existing, faculties):
