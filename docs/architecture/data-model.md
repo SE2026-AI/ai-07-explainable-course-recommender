@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Phiên bản lược đồ | `4.0.0` (`app_settings.schema_version`) |
+| Phiên bản lược đồ | `4.1.0` (`app_settings.schema_version`) |
 | Nguồn sự thật | `src/data/db/schema.py` — SQLAlchemy Core, chạy trên PostgreSQL 16 |
 | Bản SQL để đọc | `data/schema/schema_postgresql.sql` — sinh tự động, không chạy tay |
 | Migration | `migrations/` (Alembic) — `python -m tools.migrate` |
