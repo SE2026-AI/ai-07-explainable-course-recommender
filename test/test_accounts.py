@@ -148,3 +148,38 @@ def test_login_rate_limit_by_email_ip_and_retention_cleanup(engine, store):
         store.record_login_attempt(f"diff-{idx}-{uuid4().hex}@hus.edu.vn", ip_2, succeeded=False, now=t0)
     retry_ip = store.rate_limit_status(email_b, ip_2, now=t0 + timedelta(seconds=5))
     assert retry_ip is not None and retry_ip >= 890
+
+
+def test_purge_expired_sessions_runs_on_create_session_and_respects_boundary(engine, store):
+    t0 = datetime.now(UTC)
+    t_purge = t0 + timedelta(seconds=20)
+    user_old = store.create_user(_unique_email("sessold"), "h1")
+    user_active = store.create_user(_unique_email("sessact"), "h2")
+
+    tok_past = f"past-{uuid4().hex}"
+    tok_boundary = f"eq-{uuid4().hex}"
+    tok_future = f"fut-{uuid4().hex}"
+    tok_new = f"new-{uuid4().hex}"
+
+    # Tạo 3 phiên hợp lệ lúc t0 (khớp ràng buộc ck_sessions_expiry: expires_at > created_at)
+    store.create_session(user_old["id"], tok_past, t0 + timedelta(seconds=10), now=t0)
+    store.create_session(user_old["id"], tok_boundary, t_purge, now=t0)
+    store.create_session(user_active["id"], tok_future, t0 + timedelta(days=7), now=t0)
+
+    # Gọi create_session tại mốc t_purge phải dọn cả phiên hết hạn và đúng biên (expires_at <= t_purge)
+    store.create_session(user_active["id"], tok_new, t_purge + timedelta(days=7), now=t_purge)
+    with engine.connect() as c:
+        remaining = {
+            r[0]
+            for r in c.execute(
+                text("SELECT token_hash FROM sessions WHERE token_hash IN (:a, :b, :c, :d)"),
+                {"a": tok_past, "b": tok_boundary, "c": tok_future, "d": tok_new},
+            ).all()
+        }
+    assert remaining == {tok_future, tok_new}
+
+    # Khi qua hạn (+8 ngày), gọi trực tiếp purge_expired_sessions sẽ dọn cả tok_future và tok_new
+    purged = store.purge_expired_sessions(now=t0 + timedelta(days=8))
+    assert purged >= 2
+    assert store.user_by_session_token(tok_future, now=t0) is None
+    assert store.user_by_session_token(tok_new, now=t0) is None
