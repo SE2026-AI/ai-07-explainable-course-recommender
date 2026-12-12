@@ -1,9 +1,8 @@
 import { ApiError } from "../errors";
 import curricula from "../mocks/seed/curricula.json";
 import recommendationExample from "../mocks/contract/transcript-recommendations.json";
-import type { TranscriptRecommendations } from "../transcript";
 import examples from "./examples.json";
-import type { AccountClient, Profile, Progress, SavedTranscript, Session, User, SavedPlan, UndoInfo, PlanIn } from "./types";
+import type { AccountClient, MyRecommendations, Profile, Progress, SavedTranscript, Session, User, SavedPlan, UndoInfo, PlanIn } from "./types";
 
 // Mock transport only: no real credentials, cookies or transcripts are persisted in the browser.
 // Login simulates a session; it deliberately does not implement password verification in JavaScript.
@@ -49,7 +48,7 @@ export function createMockAccountClient(): AccountClient {
     editable(semester);
     const a = selected();
     const previous = a.plans.get(semester);
-    if (body.version !== undefined && body.version !== previous?.version)
+    if (body.version != null && body.version !== previous?.version)
       throw new ApiError(409, "plan_version_conflict", "Kế hoạch đã thay đổi.", { version: previous?.version ?? null });
     if (new Set(body.course_codes).size !== body.course_codes.length || body.course_codes.length > 30)
       fail(422, "validation_error", { course_codes: "Chọn tối đa 30 môn, mỗi môn một lần." });
@@ -87,11 +86,12 @@ export function createMockAccountClient(): AccountClient {
       const curriculum = curricula.find((c) => c.curriculum_code === body.curriculum_code && c.university_code === "HUS");
       if (!curriculum) fail(404, "curriculum_not_found");
       if (curriculum!.status !== "active") fail(409, "curriculum_not_active");
-      if (body.cohort_year !== undefined && (!Number.isInteger(body.cohort_year) || body.cohort_year < 2000 || body.cohort_year > 2100)) {
+      if (body.cohort_year != null && (!Number.isInteger(body.cohort_year) || body.cohort_year < 2000 || body.cohort_year > 2100)) {
         fail(422, "validation_error", { cohort_year: "Khóa học từ 2000 đến 2100." });
       }
       const changed = a.profile?.curriculum_code !== body.curriculum_code;
-      if (changed && a.transcript?.results.length) throw new ApiError(409, "transcript_not_empty", "Bảng điểm còn kết quả.", { results: a.transcript.results.length });
+      const resultCount = a.transcript?.results?.length ?? 0;
+      if (changed && resultCount) throw new ApiError(409, "transcript_not_empty", "Bảng điểm còn kết quả.", { results: resultCount });
       if (changed) { a.transcript = null; a.plans.clear(); a.undo.clear(); } // already empty (checked above); §6.7 keeps semesters_completed
       a.profile = { ...body, university_code: "HUS", semesters_completed: a.profile?.semesters_completed ?? 0, updated_at: now() };
       return clone(a.profile);
@@ -123,7 +123,7 @@ export function createMockAccountClient(): AccountClient {
       // Fixed contract example (§6.9), not a second implementation of GPA or academic rules in the client.
       return clone(examples["6.9"][0]) as Progress;
     },
-    async recommendations() { selected(); return clone(recommendationExample) as TranscriptRecommendations; },
+    async recommendations() { selected(); return clone(recommendationExample) as MyRecommendations; },
     async plans() {
       const a = selected();
       return { plans: [...a.plans.values()].sort((a, b) => a.semester - b.semester).map((p) => {
@@ -138,8 +138,8 @@ export function createMockAccountClient(): AccountClient {
       if (!codes.length || codes.length > 10 || new Set(codes).size !== codes.length || codes.some((c) => !before.course_codes.includes(c)))
         fail(422, "validation_error", { course_codes: "Chọn 1–10 môn trong kế hoạch." });
       const plan = putPlan(semester, { course_codes: before.course_codes.filter((c) => !codes.includes(c)),
-        ...(before.min_credits === null ? {} : { min_credits: before.min_credits }),
-        ...(before.max_credits === null ? {} : { max_credits: before.max_credits }), version: before.version });
+        ...(before.min_credits == null ? {} : { min_credits: before.min_credits }),
+        ...(before.max_credits == null ? {} : { max_credits: before.max_credits }), version: before.version });
       const undo = { undo_token: crypto.randomUUID(), removed_codes: codes, expires_at: new Date(Date.now() + 300_000).toISOString() };
       selected().undo.set(semester, { info: undo, before, version: plan.version });
       return { plan, undo };
@@ -152,8 +152,8 @@ export function createMockAccountClient(): AccountClient {
       if (reason) throw new ApiError(409, "undo_unavailable", "Không thể hoàn tác.", { reason });
       const before = entry!.before;
       const plan = putPlan(semester, { course_codes: before.course_codes,
-        ...(before.min_credits === null ? {} : { min_credits: before.min_credits }),
-        ...(before.max_credits === null ? {} : { max_credits: before.max_credits }), version: entry!.version });
+        ...(before.min_credits == null ? {} : { min_credits: before.min_credits }),
+        ...(before.max_credits == null ? {} : { max_credits: before.max_credits }), version: entry!.version });
       selected().undo.delete(semester);
       return { plan, restored_codes: entry!.info.removed_codes };
     },

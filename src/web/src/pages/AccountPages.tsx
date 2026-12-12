@@ -79,7 +79,7 @@ export function AccountPage({ client }: { client: ApiClient }) {
     const body: ProfileIn = { curriculum_code: curriculum, ...(cohort ? { cohort_year: Number(cohort) } : {}) };
     if (profile && body.curriculum_code !== profile.curriculum_code) {
       await operation(async () => {
-        const { plans } = await api.plans();
+        const { plans = [] } = await api.plans();
         if (plans.length) setConfirmedProfile(body);
         else await updateProfile(body);
       });
@@ -98,7 +98,7 @@ export function AccountPage({ client }: { client: ApiClient }) {
       <button disabled={busy} onClick={() => void operation(async () => {
         const account = await api.me();
         const transcript = account.profile ? await api.transcript() : null;
-        const plans = account.profile ? (await api.plans()).plans : [];
+        const plans = account.profile ? ((await api.plans()).plans ?? []) : [];
         const url = URL.createObjectURL(new Blob([JSON.stringify({ ...account, transcript, plans }, null, 2)], { type: "application/json" }));
         const link = document.createElement("a"); link.href = url; link.download = "du-lieu-tai-khoan.json"; link.click(); URL.revokeObjectURL(url);
         setMessage("Đã xuất dữ liệu tài khoản.");
@@ -180,7 +180,7 @@ function SavedEditor({ client, stored, refresh }: { client: ApiClient; stored: S
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [legacy, setLegacy] = useState(() => {
-    if (stored.updated_at || stored.results.length) return null;
+    if (stored.updated_at || (stored.results ?? []).length) return null;
     try {
       const raw = localStorage.getItem(`ai07.transcript.HUS.${stored.curriculum_code}`);
       const parsed = raw ? fromBody(JSON.parse(raw)) : null;
@@ -241,7 +241,7 @@ export function MyProgressPage() {
     <h3>Tiến độ từng khối</h3>
     <ul>{(data.blocks ?? []).map((block) => <li key={block.block_code}>{block.block_code}: {block.earned_credits} / {block.required_credits} tín chỉ{!block.counts_toward_total && " (điều kiện riêng, không cộng vào tổng)"}</li>)}</ul>
     <h3>Điều kiện tốt nghiệp ngoài tổng tín chỉ</h3>
-    <ul>{(data.graduation_conditions ?? []).map((condition) => <li key={condition.block_code}><strong>{condition.met ? "Đã hoàn thành" : "Chưa hoàn thành"} · {condition.block_name}</strong><p>{condition.text}</p>{condition.missing_courses.length > 0 && <p>Còn thiếu: {condition.missing_courses.join(", ")}</p>}</li>)}</ul>
+    <ul>{(data.graduation_conditions ?? []).map((condition) => <li key={condition.block_code}><strong>{condition.met ? "Đã hoàn thành" : "Chưa hoàn thành"} · {condition.block_name}</strong><p>{condition.text}</p>{condition.missing_courses && condition.missing_courses.length > 0 && <p>Còn thiếu: {condition.missing_courses.join(", ")}</p>}</li>)}</ul>
     <Link className="button-link" to="/cua-toi">Sửa bảng điểm</Link><Link to="/cua-toi/goi-y">Gợi ý kỳ tới</Link><Link to="/cua-toi/ke-hoach">Kế hoạch học kỳ</Link>
   </section>;
 }

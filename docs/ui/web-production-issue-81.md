@@ -19,8 +19,8 @@
 
 Đây là phần web có thể review độc lập; chưa đủ điều kiện đóng issue #81 hoặc phát hành production:
 
-1. **API-7 / #82, #79:** trên `main` tại lúc thực hiện chỉ có OpenAPI đăng nhập/tài khoản, chưa có đầy đủ schema học tập. Auth dùng alias của kiểu sinh sẵn. Các kiểu hồ sơ ghi/bảng điểm/tiến trình/kế hoạch vẫn theo hợp đồng tạm thời trong `src/api/v2/types.ts`; cần thay bằng schema sinh từ OpenAPI sau khi API-7 merge. Đã chạy `npm run gen:api` với file hiện có, không sửa tay `src/api/types.ts`.
-2. **API-9:** cần `faculty_code`, `faculty_name` và dữ liệu khoa thật trong danh sách khung. Không tự tạo khoa giả trong dữ liệu production.
+1. **API-7 / #82:** OpenAPI cho `/v2/me/*` đã merge vào `main` (`docs/api/openapi.json`); phần web đã chuyển toàn bộ kiểu `/v2/me/*` sang schema sinh từ OpenAPI (`src/api/types.ts`), chỉ giữ lại kiểu tạm cho phần quản trị API-8 trong `src/api/v2/types.ts`. Ở backend (`src/api/routers/me.py`), ngoài `GET /v2/me/plans/{semester}`, `POST /v2/me/plans/{semester}/remove` và `POST /v2/me/plans/{semester}/undo`, các endpoint học tập/kế hoạch còn lại (`PUT /v2/me/profile`, `GET/PUT /v2/me/transcript`, `GET /v2/me/progress`, `POST /v2/me/recommendations`, `GET /v2/me/plans`, `PUT /v2/me/plans/{semester}`) vẫn đang trả `501 not_implemented` chờ API-7b.
+2. **API-9:** hợp đồng CONTRACT-3 (#88) và dữ liệu gói CTĐT DATA-7 (#89) đã merge vào `main`, nhưng `GET /v1/universities/{uni}/curricula` trong `src/api/routers/catalog.py` (và `CurriculumSummaryOut` trong `src/api/schemas/catalog.py`) hiện chưa triển khai API-9 nên chưa trả `faculty_code`, `faculty_name`. Không tự tạo khoa giả trong dữ liệu production.
 3. **API-8:** trang quản trị đã gọi đúng đường dẫn hợp đồng, chưa kiểm thử tích hợp với backend thật. Mock tài khoản sinh viên từ chối các thao tác admin; test giao diện admin cung cấp phản hồi riêng.
 4. **DOC-1 / #78:** chính sách hiện dựa trên §2.5 của hợp đồng. Thời hạn giữ bản sao lưu và đầu mối liên hệ riêng cần Hoàng xác nhận; trang ghi rõ phần đang chờ. Chưa coi đây là nội dung pháp lý đã duyệt.
 5. **Staging:** chưa có URL staging được cung cấp; bài E2E lưu dữ liệu qua đăng nhập lại chưa chạy trên API thật.
