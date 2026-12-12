@@ -133,8 +133,9 @@ Vite preview mặc định chuyển `/v1`, `/v2` tới API ở cổng 8000. Trê
 | Biến | Hành vi |
 | --- | --- |
 | `CHAT_MODEL_ENABLED` | Chỉ giá trị `1` mới cho phép đường gọi mô hình; mặc định tắt |
-| `CHAT_MODEL` | Mã mô hình hỗ trợ Responses API và structured outputs; không có thì dùng lời gốc |
-| `OPENAI_API_KEY` | Khóa chỉ ở server; không ghi vào repo, log hoặc biến Vite |
+| `CHAT_MODEL` | Mã mô hình hỗ trợ structured outputs (OpenAI Responses API hoặc OpenAI-compatible `/chat/completions`, ví dụ `gemini-2.5-flash`, `gemini-2.5-flash-lite`); không có thì dùng lời gốc |
+| `CHAT_MODEL_BASE_URL` | Tùy chọn. Để trống thì gọi `https://api.openai.com/v1/responses`; khi đặt (chỉ chấp nhận `https://` hoặc `http://localhost` / `http://127.0.0.1`) sẽ gọi `{base_url}/chat/completions`. Tự mặc định `https://generativelanguage.googleapis.com/v1beta/openai` nếu chỉ đặt `GEMINI_API_KEY` |
+| `CHAT_MODEL_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` | Khóa chỉ ở server (ưu tiên theo thứ tự); không ghi vào repo, log hoặc biến Vite. Endpoint `localhost` (ví dụ Ollama) không bắt buộc khóa |
 | `WEB_ORIGIN` | Origin web được phép theo cơ chế CSRF hiện có; trên local đặt rõ cổng web |
 
 Thiếu khóa/dịch vụ lỗi vẫn dùng lời gốc. Không cần khóa AI để chạy unit test hoặc thử giao diện. Phần gọi

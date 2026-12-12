@@ -332,3 +332,62 @@ def test_model_http_adapter(variant, monkeypatch):
     result = chat_model.paraphrase(evidence, ChatModelConfig(True, "test-model", "test-key"))
     assert result == ("MAT2505 có 3 tín chỉ." if variant == "valid" else None)
     assert len(received) == 1
+
+
+@pytest.mark.parametrize("variant", ["valid", "fenced_json", "timeout", "bad_json", "refusal", "new_code", "length", "huge"])
+def test_model_chat_completions_adapter(variant, monkeypatch):
+    evidence = [ChatEvidenceOut(id="E1", source="source", path="path", text="MAT2505 có 3 tín chỉ.")]
+    original = httpx.Client
+    received = []
+
+    def handle(request):
+        payload = json.loads(request.content)
+        received.append(payload)
+        assert str(request.url) == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+        assert request.headers["Authorization"] == "Bearer AQ.test-key"
+        assert payload["max_tokens"] == 800 and "tools" not in payload
+        assert "email" not in payload["messages"][1]["content"]
+        if variant == "timeout":
+            raise httpx.ReadTimeout("test-only-timeout")
+        if variant == "bad_json":
+            return httpx.Response(200, text="not json")
+        if variant == "huge":
+            return httpx.Response(200, text="x" * 65_000)
+        answer = "MAT9999 có 3 tín chỉ." if variant == "new_code" else "MAT2505 có 3 tín chỉ."
+        raw_content = json.dumps({"answer": answer, "evidence_ids": ["E1"]})
+        if variant == "fenced_json":
+            raw_content = f"```json\n{raw_content}\n```"
+        message = (
+            {"role": "assistant", "refusal": "no"}
+            if variant == "refusal"
+            else {"role": "assistant", "content": raw_content}
+        )
+        return httpx.Response(
+            200,
+            json={"choices": [{"finish_reason": "length" if variant == "length" else "stop", "message": message}]},
+        )
+
+    monkeypatch.setattr(chat_model.httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(handle), **kw))
+    cfg = ChatModelConfig(
+        True,
+        "gemini-2.5-flash",
+        "AQ.test-key",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    )
+    result = chat_model.paraphrase(evidence, cfg)
+    assert result == ("MAT2505 có 3 tín chỉ." if variant in ("valid", "fenced_json") else None)
+    assert len(received) == 1
+
+
+def test_model_config_gemini_and_local_validation(monkeypatch):
+    monkeypatch.setenv("CHAT_MODEL_ENABLED", "1")
+    monkeypatch.setenv("CHAT_MODEL", "gemini-2.5-flash-lite")
+    monkeypatch.delenv("CHAT_MODEL_BASE_URL", raising=False)
+    monkeypatch.delenv("CHAT_MODEL_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "AQ.sample-key")
+    cfg = get_chat_model_config()
+    assert cfg.available and cfg.base_url == chat_model.GEMINI_OPENAI_BASE_URL and cfg.key == "AQ.sample-key"
+
+    assert ChatModelConfig(True, "llama3.2", "", base_url="http://localhost:11434/v1").available is True
+    assert ChatModelConfig(True, "llama3.2", "k", base_url="http://insecure.example/v1").available is False
