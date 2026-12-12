@@ -5,7 +5,7 @@ API_VERSION = "v1"
 API_V2_VERSION = "v2"
 
 # Phiên bản hợp đồng – tăng khi thay đổi schema hoặc ngữ nghĩa
-CONTRACT_VERSION = "1.1.0"
+CONTRACT_VERSION = "1.2.0"
 
 
 # Hợp đồng tài khoản: bổ sung chat chỉ đọc, không đổi hợp đồng v1.

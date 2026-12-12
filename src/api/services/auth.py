@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import os
 import secrets
 from datetime import timedelta
@@ -31,11 +32,17 @@ SESSION_TTL = timedelta(days=SESSION_TTL_DAYS)
 SESSION_MAX_AGE_SECONDS = SESSION_TTL_DAYS * 86400
 IP_HASH_KEY_ENV = "IP_HASH_KEY"
 IP_HASH_KEY_MIN_LENGTH = 32
+APP_ENV_ENV = "APP_ENV"
+COOKIE_SECURE_ENV = "COOKIE_SECURE"
+
+logger = logging.getLogger(__name__)
 
 _PASSWORD_HASHER = PasswordHasher(type=Type.ID)
 # Hash giả dựng sẵn để xác thực giả khi email không tồn tại, tránh lộ tài khoản qua sai lệch thời gian phản hồi.
 _DUMMY_PASSWORD_HASH = _PASSWORD_HASHER.hash("ai07-constant-time-dummy-password")
 _WRITE_METHODS = frozenset({"POST", "PUT", "DELETE", "PATCH"})
+_DEV_ENV_VALUES = frozenset({"dev", "development", "local"})
+_DISABLED_COOKIE_VALUES = frozenset({"0", "false", "no", "off"})
 
 
 def hash_password(password: str) -> str:
@@ -108,10 +115,26 @@ def mask_email(email: str) -> str:
     return f"{local[0]}***@{domain}"
 
 
+def is_dev_environment() -> bool:
+    """Xác định môi trường dev cục bộ theo biến `APP_ENV` (`dev`, `development`, `local`)."""
+    return os.environ.get(APP_ENV_ENV, "").strip().lower() in _DEV_ENV_VALUES
+
+
 def cookie_secure_enabled() -> bool:
     """Bật cờ `Secure` mặc định theo hợp đồng v2 mục 2.2; cho phép đặt `COOKIE_SECURE=0` khi dev HTTP."""
-    flag = os.environ.get("COOKIE_SECURE", "1").strip().lower()
-    return flag not in {"0", "false", "no", "off"}
+    flag = os.environ.get(COOKIE_SECURE_ENV, "1").strip().lower()
+    return flag not in _DISABLED_COOKIE_VALUES
+
+
+def validate_startup_config() -> None:
+    """Kiểm tra biến môi trường bắt buộc lúc khởi động và cảnh báo nếu tắt `COOKIE_SECURE` ngoài dev."""
+    validate_ip_hash_key()
+    if not cookie_secure_enabled() and not is_dev_environment():
+        logger.warning(
+            "Cấu hình không an toàn: COOKIE_SECURE đang bị tắt (%s) ngoài môi trường dev (APP_ENV=%s).",
+            os.environ.get(COOKIE_SECURE_ENV, ""),
+            os.environ.get(APP_ENV_ENV, "") or "unset",
+        )
 
 
 def set_session_cookie(response: Response, raw_token: str) -> None:

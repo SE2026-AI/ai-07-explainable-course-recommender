@@ -3,9 +3,9 @@
 | | |
 | --- | --- |
 | Phiên bản hợp đồng | 2.1.0 |
-| Cập nhật | 2026-12-09 |
-| Lược đồ dữ liệu áp dụng | `schema_version = 4.0.0` |
-| Issue | #61 (`CONTRACT-2`) |
+| Cập nhật | 2026-12-11 |
+| Lược đồ dữ liệu áp dụng | `schema_version = 4.1.0` |
+| Issue | #61 (`CONTRACT-2`), #78 (`CONTRACT-3`) |
 
 v2 thêm tài khoản sinh viên: bảng điểm, tiến trình học tập và kế hoạch học kỳ được lưu trên server theo
 từng sinh viên, và admin bổ sung được chương trình đào tạo. Logic gợi ý, kiểm tra kế hoạch và câu giải
@@ -63,6 +63,16 @@ là thời điểm đọc dữ liệu, thuộc nhóm trường thời điểm kh
 Sau **5 lần sai trong 15 phút** cho cùng một email, hoặc từ cùng một địa chỉ IP, mọi lần gọi `POST
 /v2/auth/login` tiếp theo trả `429 too_many_attempts`, kể cả khi gõ đúng, cho tới khi 15 phút gần nhất còn ít hơn
 5 lần sai. `details.retry_after_seconds` cho biết còn bao lâu.
+
+Từ 2.1.0, `DELETE /v2/me` (mục 6.5) và `POST /v2/me/password` (mục 6.6) cũng hỏi mật khẩu, nên dùng chung giới
+hạn này, nhưng **chỉ tính theo email** của tài khoản đang đăng nhập, không tính theo IP, để người dùng chung một
+mạng không khóa lẫn nhau:
+
+- Mỗi lần nhập sai mật khẩu ở hai endpoint này được ghi như một lần đăng nhập sai của email đó.
+- Bộ đếm gộp cả ba endpoint: 5 lần sai trong 15 phút, ở đăng nhập, xóa tài khoản hay đổi mật khẩu, thì cả ba
+  trả `429 too_many_attempts` với cùng `details.retry_after_seconds`.
+- Giới hạn được kiểm **trước** mật khẩu, nên khi đang bị chặn thì gõ đúng mật khẩu vẫn nhận `429`. Lần thành
+  công không xóa các lần sai đã ghi.
 
 Địa chỉ IP không lưu dạng gốc mà lưu HMAC-SHA-256 của nó với một khóa bí mật của server
 (`login_attempts.ip_hash`). Không dùng SHA-256 trơn: IPv4 chỉ có khoảng 4 tỷ giá trị, nên băm trơn dò ngược được
@@ -129,7 +139,7 @@ Như mục 3 của v1, cộng:
 | 409 | `curriculum_not_draft` | Admin sửa hoặc kích hoạt một khung không còn ở `draft` | `curriculum_code`, `status` |
 | 422 | `curriculum_invalid` | Gói CTĐT sai luật (mục 6.14) | `errors`: danh sách `{path, message}` |
 | 429 | `chat_rate_limited` | Vượt số lượt chat theo phút/ngày (§6.16) | `retry_after_seconds` |
-| 429 | `too_many_attempts` | Đăng nhập sai quá nhiều lần (mục 2.3) | `retry_after_seconds` |
+| 429 | `too_many_attempts` | Nhập sai mật khẩu quá nhiều lần khi đăng nhập, xóa tài khoản hoặc đổi mật khẩu (mục 2.3) | `retry_after_seconds` |
 
 Lỗi đầu vào vẫn là `422 validation_error` với `details.fields` như v1, kể cả lỗi bảng điểm ở mục 6.8 (cùng
 đường dẫn trường như §6.10 v1, ví dụ `results[3].score`).
@@ -207,7 +217,7 @@ Body `{}`. `204`, xóa phiên hiện tại và xóa cookie. Gọi khi đã đăn
 
 `204`. Xóa tài khoản, mọi phiên, hồ sơ, bảng điểm, kế hoạch, lịch sử kế hoạch và các lần đăng nhập của email
 đó trong một transaction, rồi xóa cookie. Sai mật khẩu → `401 invalid_credentials`. Admin cuối cùng không tự
-xóa được tài khoản của mình → `409 last_admin`.
+xóa được tài khoản của mình → `409 last_admin`. Nhập sai quá nhiều lần (mục 2.3) → `429 too_many_attempts`.
 
 ### 6.6 `POST /v2/me/password`
 
@@ -216,7 +226,7 @@ xóa được tài khoản của mình → `409 last_admin`.
 ```
 
 `204`. Xóa mọi phiên khác của tài khoản, giữ phiên hiện tại. Sai mật khẩu hiện tại → `401
-invalid_credentials`.
+invalid_credentials`. Nhập sai quá nhiều lần (mục 2.3) → `429 too_many_attempts`.
 
 ### 6.7 `PUT /v2/me/profile`
 
@@ -545,6 +555,28 @@ Quy định:
 }
 ```
 
+Từ 2.1.0, gói có thêm hai trường. Ví dụ trên viết trước 2.1.0 nên chưa có `faculty_code`; gói thật phải có,
+ví dụ `"faculty_code": "MIM"`.
+
+| Trường | Quy định |
+| --- | --- |
+| `curriculum.faculty_code` | Bắt buộc. Khoa quản lý ngành `major_code`, phải có trong danh mục khoa của `HUS`; sai → lỗi ở `curriculum.faculty_code`. Ngành đã có thì phải trùng khoa của ngành đó. Ngành mới được tạo dưới khoa này |
+| `courses[i].topic_code` | Tùy chọn. Chủ đề chính của học phần, phải có trong danh mục chủ đề; sai → lỗi ở `courses[i].topic_code`. Thiếu thì học phần không có chủ đề, nên không bao giờ nhận lý do `strong_topic` (§4.4 v1) |
+
+Gói còn mang được các trường tùy chọn dưới đây, ứng với các cột cùng nghĩa của `data/seed`. Thiếu thì để trống,
+hoặc lấy giá trị mặc định ghi trong bảng:
+
+| Chỗ | Trường tùy chọn |
+| --- | --- |
+| `curriculum` | `effective_to_cohort` (mặc định `null`: còn áp dụng), `major_name_en`, `degree_level` (mặc định `bachelor`), `is_pilot` (mặc định `false`) |
+| `curriculum.source` | `issuer`, `file_name`, `note` |
+| `blocks[i]` | `note` |
+| `courses[i]` | `course_name_en`, `lecture_hours`, `practice_hours`, `self_study_hours`, `teaching_language` (mặc định `vi`), `skills` (danh sách mã kỹ năng), `recommended_semester_source` (mã một văn bản nguồn đã có), `note` |
+
+Trong repo, mỗi khung là một file gói `data/curricula/HUS/<curriculum_code>.json` cùng định dạng, thêm trường
+`status` (`draft`, `active` hoặc `retired`) chỉ dùng trong repo; `python -m tools.build_seed` sinh `data/seed` từ
+các file này. Gói gửi qua API không có `status`: khung nhập qua API luôn vào `draft` (quy định 1).
+
 Quy định:
 
 1. Khung mới luôn ở trạng thái `draft`. Sinh viên không chọn được khung `draft` (mục 6.7).
@@ -556,6 +588,19 @@ Quy định:
    `all` bằng tổng tín chỉ môn của nó; học phần chỉ nằm ở khối lá; khối `choose_credits` ghép được đúng
    `required_credits`; tiên quyết không tạo vòng. Sai → `422 curriculum_invalid`, `details.errors` liệt kê mọi
    lỗi, mỗi lỗi một `{"path": "blocks[3].required_credits", "message": "..."}`. Có lỗi thì không lưu gì.
+
+   Luật tiên quyết, viết rõ từ 2.1.0 theo đúng `test/test_reference_data.py`:
+   - Mỗi nhóm tiên quyết phải có **ít nhất một mã thuộc gói**; sai hoặc nhóm rỗng → lỗi ở
+     `courses[i].prerequisites[j]`. Mã ngoài gói, có hay không có trong danh mục học phần, được phép đứng ở vế
+     HOẶC và được giữ nguyên văn (§4.3 v1), nhưng không tính là thỏa nhóm: sinh viên của khung không nhập được
+     môn ngoài khung.
+   - Với mỗi nhóm, `recommended_semester` nhỏ nhất của các mã thuộc gói phải nhỏ hơn `recommended_semester` của
+     môn đó; sai → lỗi ở `courses[i].prerequisites[j]`.
+   - Tiên quyết không tạo vòng, xét mọi cạnh tới mã thuộc gói ở mọi vế HOẶC.
+
+   Mã trùng cũng là lỗi: một `course_code` xuất hiện hai lần trong gói → lỗi ở `courses[i].course_code`; một mã
+   lặp trong cùng nhóm tiên quyết → lỗi ở `courses[i].prerequisites[j][k]`; `block_code` trùng → lỗi ở
+   `blocks[i].block_code`.
 5. Mã khung đã có → `409 curriculum_exists`. Thang điểm phải đã có (`HUS_10`).
 6. `PUT /v2/admin/curricula/{curriculum_code}` thay toàn bộ một khung `draft` bằng gói mới, cùng luật. Khung
    không còn `draft` → `409 curriculum_not_draft`: muốn sửa khung đang dùng thì tạo một khung mới với mã mới.
@@ -668,6 +713,9 @@ Bảng mới ở `schema_version = 4.0.0`, mô tả đầy đủ ở `data-model
 `users`, `sessions`, `login_attempts`, `student_profiles`, `transcript_results`, `study_plans`,
 `study_plan_versions`, `plan_undo_snapshots`.
 
+`schema_version = 4.1.0` (migration 0003): `transcript_results.score` đổi từ `numeric(4,2)` sang `double precision`
+để giữ đúng điểm mà §6.10 v1 nhận, không làm tròn. Hình dạng JSON không đổi.
+
 Các bảng này tham chiếu khung và học phần bằng **mã tự nhiên** (`curriculum_code`, `course_code`), không bằng khóa
 số, vì khóa số đổi mỗi lần nạp lại dữ liệu tham chiếu. Nạp lại dữ liệu tham chiếu không bao giờ xóa hay đổi bảng
 người dùng; lược đồ đổi qua migration (Alembic).
@@ -684,3 +732,8 @@ người dùng; lược đồ đổi qua migration (Alembic).
 
 Như mục 9 của v1: `docs/api/openapi.json` sinh từ code, chứa cả `/v1` lẫn `/v2`, CI so với bản đã commit. Sau khi
 tài liệu này merge, hình dạng JSON không đổi nữa; thay đổi thêm vào ghi ở đây và tăng phiên bản phụ.
+
+| Phiên bản | Issue | Thêm |
+| --- | --- | --- |
+| 2.0.0 | #61 | Bản đầu |
+| 2.1.0 | #78 (`CONTRACT-3`) | `429 too_many_attempts` cho mục 6.5–6.6 (mục 2.3); gói CTĐT có `faculty_code`, `topic_code`, các trường tùy chọn, và luật tiên quyết, mã trùng viết rõ (mục 6.14); lược đồ 4.1.0 (mục 8). Cùng lúc, hợp đồng v1 lên 1.2.0 |

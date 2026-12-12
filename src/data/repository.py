@@ -7,7 +7,16 @@ Kết nối PostgreSQL lấy từ biến môi trường DATABASE_URL.
     repo = Repository()                                   # đọc DATABASE_URL
     students = repo.students()
     courses = repo.curriculum_courses(students.iloc[0]["curriculum_code"])
+
+Dữ liệu tham chiếu (trường, học kỳ, khung, học phần, khối, chủ đề, cấu hình) được cache trong bộ nhớ của từng
+`Repository`, xem `_cached`. Dữ liệu sinh viên không cache.
 """
+import copy
+import functools
+import os
+import threading
+import time
+
 import pandas as pd
 from sqlalchemy import text
 
@@ -62,6 +71,64 @@ _PROGRESS_BEFORE_TERM = f"""
     GROUP BY sp.student_id"""
 
 
+# Số giây giữ một kết quả đọc dữ liệu tham chiếu trong cache (FIX-5). API chạy nhiều tiến trình, mỗi tiến trình
+# một cache riêng: khi admin thêm, kích hoạt hay ngừng một khung (hợp đồng v2 mục 6.14–6.15), tiến trình ghi gọi
+# `clear_cache()` nên thấy ngay, các tiến trình khác thấy chậm nhất sau từng ấy giây. 0 là tắt cache.
+DEFAULT_CACHE_SECONDS = 30.0
+CACHE_SECONDS_ENV = "REFERENCE_CACHE_SECONDS"
+
+
+def _cache_seconds_from_env():
+    raw = os.environ.get(CACHE_SECONDS_ENV)
+    if raw is None or raw.strip() == "":
+        return DEFAULT_CACHE_SECONDS
+    value = float(raw)
+    if value < 0:
+        raise ValueError(f"{CACHE_SECONDS_ENV} phải >= 0, đang là {raw!r}")
+    return value
+
+
+def _fresh(value):
+    """Bản sao độc lập của một kết quả trong cache, để người gọi sửa DataFrame hay list bên trong cũng không hỏng
+    cache. `DataFrame.copy(deep=True)` không chép các list nằm trong cột object, nên phải chép riêng."""
+    if isinstance(value, tuple):
+        return tuple(_fresh(v) for v in value)
+    if isinstance(value, pd.DataFrame):
+        out = value.copy(deep=True)
+        for col in [c for c in out.columns if pd.api.types.is_object_dtype(out[c].dtype)]:
+            out[col] = out[col].map(lambda v: copy.deepcopy(v) if isinstance(v, (list, dict)) else v)
+        return out
+    if isinstance(value, pd.Series):
+        return value.copy(deep=True)
+    return value
+
+
+def _cached(method):
+    """Cache kết quả của một hàm đọc dữ liệu tham chiếu theo tham số, trong `Repository.cache_seconds` giây.
+
+    Một lượt gợi ý đọc lại khung, khối, học phần, thang điểm nhiều lần; các bảng này chỉ đổi khi nạp lại dữ liệu
+    tham chiếu hoặc khi admin sửa khung, nên đọc một lần là đủ. Hàm ném lỗi (ví dụ `KeyError` khi không có khung)
+    thì không cache gì. Mỗi lần trả về một bản sao (`_fresh`)."""
+    name = method.__name__
+
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        if self.cache_seconds <= 0:
+            return method(self, *args, **kwargs)
+        key = (name, args, tuple(sorted(kwargs.items())))
+        now = time.monotonic()
+        with self._cache_lock:
+            hit = self._cache.get(key)
+        if hit is not None and hit[0] > now:
+            return _fresh(hit[1])
+        value = method(self, *args, **kwargs)
+        with self._cache_lock:
+            self._cache[key] = (now + self.cache_seconds, value)
+        return _fresh(value)
+
+    return wrapper
+
+
 def _attempt(row):
     """Một lần học, đúng dạng `last_attempt` của hợp đồng mục 6.5, thêm `status` của lần học đó."""
     return {"term_code": str(row.term_code), "attempt_no": int(row.attempt_no),
@@ -92,23 +159,38 @@ def _add_result_columns(students, latest):
 
 
 class Repository:
-    def __init__(self, url=None, engine=None):
+    def __init__(self, url=None, engine=None, cache_seconds=None):
+        """`cache_seconds`: thời gian giữ dữ liệu tham chiếu trong cache; mặc định lấy từ biến môi trường
+        `REFERENCE_CACHE_SECONDS`, không có thì 30 giây. 0 là tắt cache."""
         self.engine = engine or get_engine(url)
+        self.cache_seconds = _cache_seconds_from_env() if cache_seconds is None else float(cache_seconds)
+        self._cache = {}
+        self._cache_lock = threading.Lock()
+
+    def clear_cache(self):
+        """Bỏ mọi dữ liệu tham chiếu đã cache. Gọi sau khi ghi vào bảng tham chiếu (nạp lại, admin sửa khung)."""
+        with self._cache_lock:
+            self._cache.clear()
 
     def _q(self, sql, **params):
+        # `read_sql_query`, không phải `read_sql`: `read_sql` hỏi pg_catalog xem chuỗi có phải tên bảng không,
+        # thành hai câu SQL cho mỗi lần đọc.
         with self.engine.connect() as conn:
-            return pd.read_sql(text(sql), conn, params=params)
+            return pd.read_sql_query(text(sql), conn, params=params)
 
     # ---------------- Cấu hình, lịch ----------------
+    @_cached
     def setting(self, key):
         return self._q("SELECT value FROM app_settings WHERE key = :k", k=key)["value"].iloc[0]
 
+    @_cached
     def universities(self):
         """Danh sách trường. `is_demo` = 1 là trường giả lập chỉ dùng cho kiểm thử."""
         return self._q("""SELECT code AS university_code, name, name_en, short_name,
                                  CASE WHEN is_demo THEN 1 ELSE 0 END AS is_demo
                           FROM universities ORDER BY code""")
 
+    @_cached
     def terms(self, university_code):
         """Lịch học kỳ của một trường, cũ đến mới. Mỗi trường có lịch riêng."""
         return self._q("""SELECT t.code AS term_code, t.term_no, t.name,
@@ -117,6 +199,7 @@ class Repository:
                           JOIN academic_years a ON a.id = t.academic_year_id
                           WHERE u.code = :u ORDER BY t.code""", u=university_code)
 
+    @_cached
     def term(self, university_code, term_code):
         """Một học kỳ trong lịch của chính trường đó; `KeyError` khi trường không có học kỳ này.
 
@@ -135,6 +218,7 @@ class Repository:
         return self.term(university_code, self.setting("target_term_code"))
 
     # ---------------- Chương trình đào tạo ----------------
+    @_cached
     def curricula(self):
         return self._q("""SELECT cu.id AS curriculum_id, cu.code AS curriculum_code, u.code AS university_code,
                                  m.code AS major_code, m.name AS major_name, cu.name, cu.total_credits,
@@ -147,6 +231,7 @@ class Repository:
     def curriculum(self, curriculum_code):
         return self.curricula().set_index("curriculum_code").loc[curriculum_code]
 
+    @_cached
     def grade_conversions(self, curriculum_code):
         """Bảng quy đổi điểm của thang điểm mà khung dùng: mỗi dòng một mức, cột `letter`, `min_score`,
         `max_score`, `grade_point`, `is_pass` (1 là đạt), sắp theo `min_score` giảm dần.
@@ -163,6 +248,7 @@ class Repository:
             raise KeyError(f"Không có khung {curriculum_code}, hoặc thang điểm của nó chưa có bảng quy đổi")
         return df
 
+    @_cached
     def curriculum_courses(self, curriculum_code):
         """Mỗi dòng một học phần của khung. Cột list: skills, topics, prerequisite_groups.
         prerequisite_groups chỉ chứa mã THUỘC khung (mã ngành khác đã bỏ)."""
@@ -187,6 +273,7 @@ class Repository:
         df["elective_block"] = df["block_code"].where(df["selection_rule"] == "choose_credits")
         return df
 
+    @_cached
     def prerequisite_graph(self, curriculum_code):
         """Sơ đồ tiên quyết của khung (hợp đồng mục 6.9): `(nodes, edges)`.
 
@@ -199,6 +286,7 @@ class Repository:
         edges = self._q(_PREREQUISITES + " ORDER BY course_code, group_no, required_course_code", c=curriculum_code)
         return nodes, edges
 
+    @_cached
     def blocks(self, curriculum_code):
         """MỌI khối kiến thức của khung, dạng cây trả về phẳng kèm parent_block_code (None ở gốc).
 
@@ -214,12 +302,14 @@ class Repository:
                           LEFT JOIN curriculum_blocks p ON p.id = b.parent_block_id
                           WHERE c.code = :c ORDER BY b.sort_order""", c=curriculum_code)
 
+    @_cached
     def elective_blocks(self, curriculum_code):
         return self._q("""SELECT b.code AS block_code, b.name AS block_name, b.required_credits
                           FROM curriculum_blocks b JOIN curricula c ON c.id = b.curriculum_id
                           WHERE c.code = :c AND b.selection_rule = 'choose_credits' ORDER BY b.sort_order""",
                        c=curriculum_code)
 
+    @_cached
     def topics(self):
         """Danh sách chủ đề học phần: `topic_code` và `topic_name`.
 
@@ -331,6 +421,7 @@ class Repository:
         return self._q("SELECT student_id, attribute_code, value FROM student_attributes")
 
     # ---------------- Chất lượng dữ liệu ----------------
+    @_cached
     def data_issues(self):
         """Các chỗ văn bản gốc mâu thuẫn hoặc thiếu, kèm văn bản đã dẫn ra chúng.
 
