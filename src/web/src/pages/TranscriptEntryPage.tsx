@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { ApiError, type ApiClient } from "../api/client";
-import type { CurriculumCourse, CurriculumDetail } from "../api/schema";
+import type { CurriculumCourse, CurriculumDetail, TranscriptIn } from "../api/schema";
 import type { Transcript, TranscriptBody } from "../api/transcript";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { IconSearch } from "../components/Icons";
@@ -53,7 +53,7 @@ export function TranscriptEntryPage({ client }: { client: ApiClient }) {
 }
 
 export interface TranscriptPersistence {
-  initial: TranscriptBody;
+  initial: TranscriptIn;
   save(body: TranscriptBody): Promise<Transcript>;
   onSemestersChange(semesters: number): void;
 }

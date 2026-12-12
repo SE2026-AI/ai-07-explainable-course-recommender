@@ -137,7 +137,7 @@ function PlanEditor({ semester, client, curriculum }: { semester: number; client
   if (loaded.state !== "ok") return <p role="status">Đang tải kế hoạch…</p>;
   return <section className="panel">
     <h2>Kế hoạch học kỳ {semester}</h2><Link to="/cua-toi/goi-y">Xem gợi ý kỳ tới</Link>
-    {list.state === "ok" && <nav aria-label="Kế hoạch các kỳ">{list.data.plans.map((p) => <Link key={p.semester} className="button-link" to={`/cua-toi/ke-hoach?ky=${p.semester}`}>Kỳ {p.semester}</Link>)}</nav>}
+    {list.state === "ok" && <nav aria-label="Kế hoạch các kỳ">{(list.data.plans ?? []).map((p) => <Link key={p.semester} className="button-link" to={`/cua-toi/ke-hoach?ky=${p.semester}`}>Kỳ {p.semester}</Link>)}</nav>}
     {!plan && <p>Chưa có kế hoạch. Thêm môn hoặc dùng danh sách gợi ý để bắt đầu.</p>}
     {plan && !plan.editable && <p>Kế hoạch của kỳ đã qua chỉ được xem.</p>}
     {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retryCatalog} />}
@@ -163,7 +163,7 @@ function PlanEditor({ semester, client, curriculum }: { semester: number; client
     </div>}
     {plan && <section aria-label="Kiểm tra kế hoạch"><h3>Kiểm tra kế hoạch đã lưu</h3>
       <p>{plan.check.total_credits} tín chỉ · {plan.check.valid ? "Hợp lệ" : "Cần điều chỉnh"}</p>
-      <ul>{plan.check.violations.map((v, i) => <li key={i}>{v.text}</li>)}{plan.check.warnings.map((w, i) => <li key={`w${i}`}>{w.text}</li>)}</ul>
+      <ul>{(plan.check.violations ?? []).map((v, i) => <li key={i}>{v.text}</li>)}{(plan.check.warnings ?? []).map((w, i) => <li key={`w${i}`}>{w.text}</li>)}</ul>
     </section>}
     {notice && <p role="status">{notice}</p>}{error !== null && <ErrorBanner error={error} />}
   </section>;
