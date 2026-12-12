@@ -77,8 +77,9 @@ docker compose -f build/deploy/docker-compose.prod.yml up -d api
 
 Bước 3 chạy migration (`python -m tools.migrate`) rồi nạp `data/seed`. Lệnh **không bao giờ** nạp dữ liệu sinh
 viên giả lập và không đụng tới tài khoản, bảng điểm hay kế hoạch của sinh viên. Database đã có dữ liệu chương
-trình đào tạo thì lệnh từ chối nạp lại; thay bằng `data/seed` chỉ khi cố ý, với `--reload-reference` (khung admin
-thêm qua API sẽ mất). Lệnh in số dòng đã nạp theo từng bảng; đối chiếu con số đó với số dòng trong CSV là cách
+trình đào tạo thì lệnh từ chối nạp lại; thay bằng `data/seed` chỉ khi cố ý, với `--reload-reference`. Nếu admin
+đã thêm hay đổi trạng thái khung qua API, lệnh vẫn từ chối và in danh sách khung sẽ mất; xem
+`docs/architecture/data-model.md` mục 8 trước khi thêm `--discard-admin-changes`. Lệnh in số dòng đã nạp theo từng bảng; đối chiếu con số đó với số dòng trong CSV là cách
 kiểm tra nhanh nhất rằng dữ liệu vào đủ.
 
 ---

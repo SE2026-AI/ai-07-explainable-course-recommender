@@ -18,8 +18,7 @@ hệt từng byte; CI chạy lệnh này rồi `git diff --exit-code data/seed`.
 
 Kiểm tra gồm hình dạng gói (trường bắt buộc, kiểu), mã tham chiếu (khoa, chủ đề, kỹ năng, thang điểm, văn
 bản), và học phần, ngành dùng chung giữa các gói phải khai báo giống nhau. Luật nghiệp vụ của gói (tổng tín
-chỉ, khối, tiên quyết…) là RULES-10 (`src/rules/curriculum_package.py`, #80): khi module đó có mặt, mọi gói
-được kiểm bằng nó; trước đó, `test/test_reference_data.py` kiểm các luật này trên CSV sinh ra.
+chỉ, khối, tiên quyết…) là RULES-10 (`src/rules/curriculum_package.py`, #84): mọi gói được kiểm bằng nó.
 """
 from __future__ import annotations
 
@@ -30,12 +29,7 @@ import json
 import sys
 from pathlib import Path
 
-try:  # RULES-10 (#80, PR #84). Chưa merge thì dựa vào test/test_reference_data.py chạy trên CSV sinh ra.
-    from src.rules.curriculum_package import validate_curriculum_package
-except ModuleNotFoundError as exc:  # pragma: no cover - chỉ đúng trước khi #84 merge
-    if exc.name != "src.rules.curriculum_package":
-        raise  # lỗi import thật bên trong RULES-10 thì phải báo, không lặng lẽ bỏ qua bước kiểm
-    validate_curriculum_package = None
+from src.rules.curriculum_package import validate_curriculum_package
 
 PACKAGES_DIR = Path("data/curricula")
 SEED_DIR = Path("data/seed")
@@ -223,16 +217,15 @@ def load(packages_dir=PACKAGES_DIR, seed_dir=SEED_DIR):
     if errors:
         raise PackageError(errors)
 
-    if validate_curriculum_package is not None:
-        for code, package in packages.items():
-            path = uni_dir / f"{code}.json"
-            # Danh mục học phần đã có = học phần của các khung khác; gói đang kiểm có thể dùng lại chúng.
-            existing = {c: {"name": v[1]["course_name"], "credits": v[1]["credits"]} for c, v in courses.items()
-                        if v[0] != str(path)}
-            errors += [f"{path}: {e['path']}: {e['message']}"
-                       for e in validate_curriculum_package(package, existing, faculties)]
-        if errors:
-            raise PackageError(errors)
+    for code, package in packages.items():
+        path = uni_dir / f"{code}.json"
+        # Danh mục học phần đã có = học phần của các khung khác; gói đang kiểm có thể dùng lại chúng.
+        existing = {c: {"name": v[1]["course_name"], "credits": v[1]["credits"]} for c, v in courses.items()
+                    if v[0] != str(path)}
+        errors += [f"{path}: {e['path']}: {e['message']}"
+                   for e in validate_curriculum_package(package, existing, faculties)]
+    if errors:
+        raise PackageError(errors)
     return uni, index, packages
 
 
