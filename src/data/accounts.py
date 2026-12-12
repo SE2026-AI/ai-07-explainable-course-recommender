@@ -197,9 +197,10 @@ class AccountStore:
         user_id: int,
         token_hash: str,
         expires_at: datetime,
+        now: datetime | None = None,
         conn: Any = None,
     ) -> dict[str, Any]:
-        """Lưu SHA-256 của cookie phiên vào bảng `sessions` (hợp đồng v2 mục 2.2)."""
+        """Lưu SHA-256 của cookie phiên vào bảng `sessions` (hợp đồng v2 mục 2.2) và dọn phiên hết hạn."""
         with self._use(conn) as c:
             row = c.execute(
                 text(
@@ -209,6 +210,7 @@ class AccountStore:
                 ),
                 {"u": user_id, "t": token_hash, "exp": expires_at},
             ).first()
+            self.purge_expired_sessions(now=now, conn=c)
         return {
             "session_id": int(row.id),
             "user_id": int(row.user_id),
@@ -258,6 +260,20 @@ class AccountStore:
         with self._use(conn) as c:
             return int(
                 c.execute(text("DELETE FROM sessions WHERE user_id = :u"), {"u": user_id}).rowcount or 0
+            )
+
+    def purge_expired_sessions(self, now: datetime | None = None, conn: Any = None) -> int:
+        """Xóa các phiên đăng nhập đã hết hạn (`expires_at <= now`) khỏi bảng `sessions`."""
+        with self._use(conn) as c:
+            return int(
+                c.execute(
+                    text(
+                        """DELETE FROM sessions
+                           WHERE expires_at <= COALESCE(CAST(:now AS TIMESTAMPTZ), CURRENT_TIMESTAMP)"""
+                    ),
+                    {"now": now},
+                ).rowcount
+                or 0
             )
 
     # ---------------- Giới hạn đăng nhập sai ----------------

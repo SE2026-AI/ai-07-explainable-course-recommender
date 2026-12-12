@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import subprocess
+import sys
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -239,12 +241,36 @@ def test_current_user_and_require_admin_dependencies(auth_app, auth_repo):
     assert r_ad_ok.json()["admin_id"] == admin["user_id"]
 
 
-def test_create_admin_cli_creates_admin_who_can_login_and_access_admin(auth_app, auth_repo, capsys):
+def test_create_admin_cli_creates_admin_who_can_login_and_access_admin(
+    auth_app, auth_repo, capsys, monkeypatch: pytest.MonkeyPatch
+):
+    import tools.create_admin as create_admin_mod
     from tools.create_admin import main as create_admin_main
+
+    # --password phải bị ẩn khỏi docstring và --help; nhập ẩn bằng getpass là mặc định
+    assert "--password" not in (create_admin_mod.__doc__ or "")
+    help_proc = subprocess.run(
+        [sys.executable, "-m", "tools.create_admin", "--help"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "--password" not in help_proc.stdout
+    assert "--password" not in help_proc.stderr
+
+    prompt_email = f"CLI.Getpass.{uuid4().hex[:8]}@HUS.EDU.VN"
+    prompt_pw = "cli-getpass-mat-khau-dai"
+    db_url = auth_repo.engine.url.render_as_string(hide_password=False)
+    monkeypatch.setattr(create_admin_mod.getpass, "getpass", lambda _prompt="": prompt_pw)
+    exit_prompt = create_admin_main(["--email", prompt_email, "--url", db_url])
+    out_prompt = capsys.readouterr()
+    assert exit_prompt == 0
+    assert prompt_email.lower() in out_prompt.out
+    assert prompt_pw not in out_prompt.out
+    assert prompt_pw not in out_prompt.err
 
     admin_email = f"CLI.Admin.{uuid4().hex[:8]}@HUS.EDU.VN"
     admin_password = "cli-admin-mat-khau-du-dai"
-    db_url = auth_repo.engine.url.render_as_string(hide_password=False)
 
     exit_ok = create_admin_main(["--email", f"  {admin_email}  ", "--password", admin_password, "--url", db_url])
     out_ok = capsys.readouterr()
@@ -260,13 +286,14 @@ def test_create_admin_cli_creates_admin_who_can_login_and_access_admin(auth_app,
     capsys.readouterr()
 
     client = TestClient(auth_app, base_url="https://testserver", raise_server_exceptions=False)
-    r_login = client.post("/v2/auth/login", json={"email": admin_email.lower(), "password": admin_password})
-    assert r_login.status_code == 200
-    assert r_login.json()["user"]["role"] == "admin"
+    for em, pw in ((prompt_email.lower(), prompt_pw), (admin_email.lower(), admin_password)):
+        r_login = client.post("/v2/auth/login", json={"email": em, "password": pw})
+        assert r_login.status_code == 200
+        assert r_login.json()["user"]["role"] == "admin"
 
-    r_admin = client.get("/v2/_test/admin-only")
-    assert r_admin.status_code == 200
-    assert r_admin.json()["admin_id"] == r_login.json()["user"]["user_id"]
+        r_admin = client.get("/v2/_test/admin-only")
+        assert r_admin.status_code == 200
+        assert r_admin.json()["admin_id"] == r_login.json()["user"]["user_id"]
 
 
 def _new_client(app, ip: str = "198.51.100.1") -> TestClient:
@@ -537,19 +564,47 @@ def test_login_rate_limit_429_and_privacy_no_secret_in_logs_or_responses(auth_ap
     assert isinstance(err_429["details"].get("retry_after_seconds"), int)
     assert 1 <= err_429["details"]["retry_after_seconds"] <= 900
 
-    # Đổi mật khẩu và xóa tài khoản để kiểm tra toàn bộ log không rò rỉ bí mật hay email gốc
-    assert reg_client.post(
+    # Đổi mật khẩu và xóa tài khoản trên một tài khoản chưa bị khóa để kiểm tra toàn bộ log không rò rỉ bí mật
+    clean_client = _new_client(auth_app, "198.51.100.51")
+    clean_email = f"priv2.{uuid4().hex[:8]}@hus.edu.vn"
+    assert clean_client.post("/v2/auth/register", json={"email": clean_email, "password": secret_pw}).status_code == 201
+    clean_cookie = clean_client.cookies.get(SESSION_COOKIE_NAME)
+    assert clean_cookie is not None
+
+    assert clean_client.post(
         "/v2/me/password",
         json={"current_password": secret_pw, "new_password": new_secret_pw},
     ).status_code == 204
-    assert reg_client.request("DELETE", "/v2/me", json={"password": new_secret_pw}).status_code == 204
+    assert clean_client.request("DELETE", "/v2/me", json={"password": new_secret_pw}).status_code == 204
+
+    # Kích hoạt thêm lỗi 401/403/422/500 kèm Bearer Authorization + cookie + password trong body để xác minh log an toàn
+    @auth_app.post("/v2/_test/crash")
+    def _crash_probe(payload: dict):
+        raise RuntimeError("synthetic boom without leaking request payload")
+
+    bearer_secret = "SecretBearerTokenValue_999"
+    clean_client.post(
+        "/v2/_test/crash",
+        json={"password": secret_pw, "results": [{"course_code": "MAT2400", "semester": 1, "score": 8.0}]},
+        headers={"Authorization": f"Bearer {bearer_secret}", "Cookie": f"{SESSION_COOKIE_NAME}={reg_cookie}"},
+    )
+    clean_client.post(
+        "/v2/me/password",
+        json={"current_password": secret_pw, "new_password": "ngan"},
+        headers={"Authorization": f"Bearer {bearer_secret}"},
+    )
 
     logs_text = caplog.text
     assert secret_pw not in logs_text
     assert new_secret_pw not in logs_text
     assert reg_cookie not in logs_text
+    assert clean_cookie not in logs_text
+    assert bearer_secret not in logs_text
+    assert "MAT2400" not in logs_text
     assert email not in logs_text
+    assert clean_email not in logs_text
     assert mask_email(email) in logs_text
+    assert mask_email(clean_email) in logs_text
 
 
 def test_login_rate_limit_by_ip_and_csrf_on_auth_endpoints(auth_app):
@@ -585,3 +640,122 @@ def test_login_rate_limit_by_ip_and_csrf_on_auth_endpoints(auth_app):
     assert csrf_client.request(
         "DELETE", "/v2/me", json={"password": valid_pw}, headers={"Origin": "https://attacker.example"}
     ).status_code == 403
+
+
+def test_cookie_secure_startup_warning_outside_dev(monkeypatch: pytest.MonkeyPatch, caplog):
+    caplog.set_level(logging.WARNING)
+
+    # Mặc định COOKIE_SECURE bật -> không cảnh báo
+    monkeypatch.delenv("COOKIE_SECURE", raising=False)
+    monkeypatch.delenv("APP_ENV", raising=False)
+    with TestClient(create_app()):
+        pass
+    assert "COOKIE_SECURE" not in caplog.text
+
+    # COOKIE_SECURE=0 với APP_ENV=dev -> không cảnh báo
+    caplog.clear()
+    monkeypatch.setenv("COOKIE_SECURE", "0")
+    monkeypatch.setenv("APP_ENV", "dev")
+    with TestClient(create_app()):
+        pass
+    assert "COOKIE_SECURE" not in caplog.text
+
+    # COOKIE_SECURE=0 ngoài môi trường dev (unset hoặc production) -> phải ghi WARNING
+    for env_val in (None, "production"):
+        caplog.clear()
+        if env_val is None:
+            monkeypatch.delenv("APP_ENV", raising=False)
+        else:
+            monkeypatch.setenv("APP_ENV", env_val)
+        with TestClient(create_app()):
+            pass
+        assert "COOKIE_SECURE" in caplog.text
+
+
+def test_client_ip_ignores_x_forwarded_for_and_x_real_ip(auth_app, auth_repo):
+    real_ip = "198.51.103.50"
+    email = f"xff.{uuid4().hex[:8]}@hus.edu.vn"
+    pw = "mat-khau-xff-123"
+    assert _new_client(auth_app, "198.51.103.51").post(
+        "/v2/auth/register", json={"email": email, "password": pw}
+    ).status_code == 201
+
+    c = _new_client(auth_app, real_ip)
+    for idx in range(5):
+        r = c.post(
+            "/v2/auth/login",
+            json={"email": f"spoof{idx}.{uuid4().hex[:6]}@hus.edu.vn", "password": "sai-mat-khau-123"},
+            headers={"X-Forwarded-For": f"203.0.113.{10 + idx}", "X-Real-IP": f"203.0.113.{20 + idx}"},
+        )
+        assert r.status_code == 401
+
+    # Dù giả mạo IP khác trong X-Forwarded-For / X-Real-IP, IP thật vẫn bị khóa theo request.client.host
+    r_blocked = c.post(
+        "/v2/auth/login",
+        json={"email": email, "password": pw},
+        headers={"X-Forwarded-For": "203.0.113.99", "X-Real-IP": "203.0.113.100"},
+    )
+    assert r_blocked.status_code == 429
+    assert r_blocked.json()["error"]["code"] == "too_many_attempts"
+
+    with auth_repo.engine.connect() as conn:
+        rows = conn.execute(
+            text("SELECT COUNT(*) FROM login_attempts WHERE ip_hash = :ip"),
+            {"ip": hash_ip(real_ip)},
+        ).scalar()
+        spoofed = conn.execute(
+            text("SELECT COUNT(*) FROM login_attempts WHERE ip_hash = :ip"),
+            {"ip": hash_ip("203.0.113.10")},
+        ).scalar()
+    assert rows == 5
+    assert spoofed == 0
+
+
+def test_me_password_and_delete_rate_limit_429_does_not_lock_other_users(auth_app):
+    # Cố tình dùng chung 1 địa chỉ IP NAT cho nhiều user để đảm bảo giới hạn theo tài khoản không khóa nhầm người khác
+    shared_nat_ip = "198.51.104.10"
+    pw = "mat-khau-chung-123"
+    new_pw = "mat-khau-moi-456"
+
+    c_a = _new_client(auth_app, shared_nat_ip)
+    c_b = _new_client(auth_app, shared_nat_ip)
+    c_c = _new_client(auth_app, shared_nat_ip)
+    c_d = _new_client(auth_app, shared_nat_ip)
+
+    email_a = f"rla.{uuid4().hex[:8]}@hus.edu.vn"
+    email_b = f"rlb.{uuid4().hex[:8]}@hus.edu.vn"
+    email_c = f"rlc.{uuid4().hex[:8]}@hus.edu.vn"
+    email_d = f"rld.{uuid4().hex[:8]}@hus.edu.vn"
+
+    for c, em in ((c_a, email_a), (c_b, email_b), (c_c, email_c), (c_d, email_d)):
+        assert c.post("/v2/auth/register", json={"email": em, "password": pw}).status_code == 201
+
+    # User A sai mật khẩu 5 lần ở POST /v2/me/password -> lần thứ 6 (kể cả đúng) trả 429 cho cả /password và DELETE /v2/me
+    for _ in range(5):
+        r_bad = c_a.post("/v2/me/password", json={"current_password": "sai-mat-khau-cu", "new_password": new_pw})
+        assert r_bad.status_code == 401
+        assert r_bad.json()["error"]["code"] == "invalid_credentials"
+
+    r_pw_429 = c_a.post("/v2/me/password", json={"current_password": pw, "new_password": new_pw})
+    assert r_pw_429.status_code == 429
+    assert r_pw_429.json()["error"]["code"] == "too_many_attempts"
+    assert 1 <= r_pw_429.json()["error"]["details"]["retry_after_seconds"] <= 900
+
+    r_del_blocked = c_a.request("DELETE", "/v2/me", json={"password": pw})
+    assert r_del_blocked.status_code == 429
+    assert r_del_blocked.json()["error"]["code"] == "too_many_attempts"
+
+    # Người dùng khác trên cùng IP NAT KHÔNG bị khóa nhầm (đổi mật khẩu, xóa tài khoản và login đều bình thường)
+    assert c_b.post("/v2/me/password", json={"current_password": pw, "new_password": new_pw}).status_code == 204
+    assert _new_client(auth_app, shared_nat_ip).post(
+        "/v2/auth/login", json={"email": email_b, "password": new_pw}
+    ).status_code == 200
+    assert c_c.request("DELETE", "/v2/me", json={"password": pw}).status_code == 204
+
+    # Ngược lại: sai 5 lần ở DELETE /v2/me cũng khóa DELETE /v2/me với 429 too_many_attempts
+    for _ in range(5):
+        assert c_d.request("DELETE", "/v2/me", json={"password": "sai-mat-khau-xoa"}).status_code == 401
+    r_d_429 = c_d.request("DELETE", "/v2/me", json={"password": pw})
+    assert r_d_429.status_code == 429
+    assert r_d_429.json()["error"]["code"] == "too_many_attempts"
+    assert 1 <= r_d_429.json()["error"]["details"]["retry_after_seconds"] <= 900

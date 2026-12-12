@@ -466,6 +466,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/me/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách kế hoạch học kỳ đã lưu
+         * @description Trả mọi kế hoạch học kỳ đã lưu sắp theo `semester` tăng dần, không kèm `check` (mục 6.11).
+         */
+        get: operations["get_me_plans_v2_me_plans_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/plans/{semester}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết một kế hoạch học kỳ kèm kết quả kiểm tra
+         * @description Trả kế hoạch của học kỳ `semester` cùng phần `check` tính từ bảng điểm đã lưu (mục 6.11).
+         */
+        get: operations["get_me_plan_v2_me_plans__semester__get"];
+        /**
+         * Tạo hoặc cập nhật kế hoạch học kỳ
+         * @description Lưu phiên bản mới của kế hoạch kỳ kế tiếp kèm `expected_version` chống ghi đè đồng thời (mục 6.11).
+         */
+        put: operations["put_me_plan_v2_me_plans__semester__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/plans/{semester}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bỏ học phần khỏi kế hoạch và nhận mã hoàn tác
+         * @description Bỏ 1–10 học phần khỏi kế hoạch kỳ kế tiếp và lưu ảnh chụp hoàn tác TTL 300 giây (mục 6.12).
+         */
+        post: operations["post_me_plan_remove_v2_me_plans__semester__remove_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/plans/{semester}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hoàn tác một lần bỏ học phần
+         * @description Khôi phục kế hoạch trước lần bỏ môn theo `undo_token` hoặc lần bỏ gần nhất của kế hoạch (mục 6.12).
+         */
+        post: operations["post_me_plan_undo_v2_me_plans__semester__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Chọn khung chương trình và khóa
+         * @description Cập nhật khung chương trình đào tạo HUS và khóa tuyển sinh của tài khoản (mục 6.7).
+         */
+        put: operations["put_me_profile_v2_me_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tiến trình học tập kèm điều kiện tốt nghiệp
+         * @description Tính tiến độ, trạng thái học phần như §6.10 v1 từ bảng điểm đã lưu, cộng `graduation_conditions` (mục 6.9).
+         */
+        get: operations["get_me_progress_v2_me_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Gợi ý học phần kỳ kế tiếp từ bảng điểm đã lưu
+         * @description Chạy thuật toán gợi ý như §6.11 v1 từ bảng điểm đã lưu trên tài khoản (mục 6.10).
+         */
+        post: operations["post_me_recommendations_v2_me_recommendations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/me/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Đọc bảng điểm đã lưu
+         * @description Trả bảng điểm đã lưu của người đang đăng nhập theo thứ tự `course_code` (mục 6.8).
+         */
+        get: operations["get_me_transcript_v2_me_transcript_get"];
+        /**
+         * Lưu toàn bộ bảng điểm
+         * @description Thay toàn bộ bảng điểm của người đang đăng nhập sau khi kiểm tra hợp lệ như §6.10 v1 (mục 6.8).
+         */
+        put: operations["put_me_transcript_v2_me_transcript_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -816,6 +984,22 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /**
+         * GraduationConditionOut
+         * @description Một điều kiện tốt nghiệp không tính vào tổng tín chỉ trong `GET /v2/me/progress` (mục 6.9).
+         */
+        GraduationConditionOut: {
+            /** Block Code */
+            block_code: string;
+            /** Block Name */
+            block_name: string;
+            /** Met */
+            met: boolean;
+            /** Missing Courses */
+            missing_courses?: string[];
+            /** Text */
+            text: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -861,6 +1045,72 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /**
+         * MeProfileUpdateIn
+         * @description Body cho `PUT /v2/me/profile` (hợp đồng v2 mục 6.7).
+         */
+        MeProfileUpdateIn: {
+            /** Cohort Year */
+            cohort_year?: number | null;
+            /** Curriculum Code */
+            curriculum_code: string;
+        };
+        /**
+         * MeProgressOut
+         * @description Phản hồi cho `GET /v2/me/progress` (hợp đồng v2 mục 6.9): mục 6.10 v1 cộng thêm điều kiện tốt nghiệp.
+         */
+        MeProgressOut: {
+            /** Blocks */
+            blocks?: components["schemas"]["StudentProfileBlockOut"][];
+            /** Courses */
+            courses: components["schemas"]["TranscriptCourseStatusItemOut"][];
+            /** Credits Earned */
+            credits_earned: number;
+            /** Credits Outstanding */
+            credits_outstanding: number;
+            /** Curriculum Code */
+            curriculum_code: string;
+            /** Gpa */
+            gpa?: number | null;
+            /** Graduation Conditions */
+            graduation_conditions?: components["schemas"]["GraduationConditionOut"][];
+            /** Max Credits Per Term */
+            max_credits_per_term: number;
+            /** Outstanding Courses */
+            outstanding_courses?: string[];
+            /** Semesters Completed */
+            semesters_completed: number;
+            summary: components["schemas"]["CourseStatusSummaryOut"];
+            /** Target Semester */
+            target_semester: number;
+            /** Total Credits */
+            total_credits: number;
+            /** University Code */
+            university_code: string;
+            /** Warnings */
+            warnings?: components["schemas"]["TranscriptWarningOut"][];
+        };
+        /**
+         * MeRecommendationsIn
+         * @description Body cho `POST /v2/me/recommendations` (mục 6.10): như §6.11 v1 nhưng bỏ `semesters_completed` và `results`.
+         */
+        MeRecommendationsIn: {
+            /** Include */
+            include?: string[];
+            /** Max Credits */
+            max_credits?: number | null;
+            /**
+             * Min Credits
+             * @default 10
+             */
+            min_credits: number;
+            /** Skip */
+            skip?: string[];
+            /** Weights */
+            weights?: {
+                [key: string]: number;
+            } | null;
         };
         /**
          * MetaOut
@@ -923,6 +1173,22 @@ export interface components {
             term?: string | null;
         };
         /**
+         * PlanCheckDetailV2Out
+         * @description Phần `check` nhúng trong phản hồi kế hoạch v2 (mục 6.11).
+         */
+        PlanCheckDetailV2Out: {
+            /** Max Credits Per Term */
+            max_credits_per_term: number;
+            /** Total Credits */
+            total_credits: number;
+            /** Valid */
+            valid: boolean;
+            /** Violations */
+            violations?: components["schemas"]["PlanViolationOut"][];
+            /** Warnings */
+            warnings?: components["schemas"]["TranscriptWarningOut"][];
+        };
+        /**
          * PlanCheckOut
          * @description Kết quả kiểm tra kế hoạch học kỳ (mục 6.7).
          */
@@ -942,6 +1208,38 @@ export interface components {
             /** Violations */
             violations?: components["schemas"]["PlanViolationOut"][];
         };
+        /**
+         * PlanDetailV2Out
+         * @description Thông tin chi tiết một kế hoạch học kỳ kèm `check` (mục 6.11).
+         */
+        PlanDetailV2Out: {
+            check: components["schemas"]["PlanCheckDetailV2Out"];
+            /** Course Codes */
+            course_codes: string[];
+            /** Editable */
+            editable: boolean;
+            /** Max Credits */
+            max_credits?: number | null;
+            /** Min Credits */
+            min_credits?: number | null;
+            /** Semester */
+            semester: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * PlanListV2Out
+         * @description Phản hồi cho `GET /v2/me/plans` (mục 6.11).
+         */
+        PlanListV2Out: {
+            /** Plans */
+            plans?: components["schemas"]["PlanSummaryV2Out"][];
+        };
         /** PlanRemoveBodyIn */
         PlanRemoveBodyIn: {
             /**
@@ -956,6 +1254,45 @@ export interface components {
              */
             term: string;
         };
+        /**
+         * PlanRemoveV2In
+         * @description Body cho `POST /v2/me/plans/{semester}/remove` (mục 6.12).
+         */
+        PlanRemoveV2In: {
+            /** Course Codes */
+            course_codes: string[];
+        };
+        /**
+         * PlanRemoveV2Out
+         * @description Phản hồi của thao tác bỏ môn khỏi kế hoạch (mục 6.12).
+         */
+        PlanRemoveV2Out: {
+            plan: components["schemas"]["PlanDetailV2Out"];
+            undo: components["schemas"]["UndoSnapshotV2Out"];
+        };
+        /**
+         * PlanSummaryV2Out
+         * @description Thông tin tóm tắt một kế hoạch học kỳ trong `GET /v2/me/plans` (mục 6.11).
+         */
+        PlanSummaryV2Out: {
+            /** Course Codes */
+            course_codes: string[];
+            /** Editable */
+            editable: boolean;
+            /** Max Credits */
+            max_credits?: number | null;
+            /** Min Credits */
+            min_credits?: number | null;
+            /** Semester */
+            semester: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+        };
         /** PlanUndoBodyIn */
         PlanUndoBodyIn: {
             /**
@@ -969,6 +1306,37 @@ export interface components {
              * @description Token hoàn tác (None nếu Quick-Undo)
              */
             undo_token?: string | null;
+        };
+        /**
+         * PlanUndoV2In
+         * @description Body cho `POST /v2/me/plans/{semester}/undo` (mục 6.12).
+         */
+        PlanUndoV2In: {
+            /** Undo Token */
+            undo_token?: string | null;
+        };
+        /**
+         * PlanUndoV2Out
+         * @description Phản hồi của thao tác hoàn tác bỏ môn (mục 6.12).
+         */
+        PlanUndoV2Out: {
+            plan: components["schemas"]["PlanDetailV2Out"];
+            /** Restored Codes */
+            restored_codes: string[];
+        };
+        /**
+         * PlanUpsertV2In
+         * @description Body cho `PUT /v2/me/plans/{semester}` (mục 6.11).
+         */
+        PlanUpsertV2In: {
+            /** Course Codes */
+            course_codes: string[];
+            /** Max Credits */
+            max_credits?: number | null;
+            /** Min Credits */
+            min_credits?: number | null;
+            /** Version */
+            version?: number | null;
         };
         /**
          * PlanViolationOut
@@ -1119,6 +1487,34 @@ export interface components {
             };
             /** What If */
             what_if: boolean;
+        };
+        /**
+         * SavedTranscriptOut
+         * @description Phản hồi cho `GET` và `PUT /v2/me/transcript` (hợp đồng v2 mục 6.8).
+         */
+        SavedTranscriptOut: {
+            /** Curriculum Code */
+            curriculum_code: string;
+            /** Results */
+            results?: components["schemas"]["SavedTranscriptResultOut"][];
+            /** Semesters Completed */
+            semesters_completed: number;
+            /** Updated At */
+            updated_at?: string | null;
+        };
+        /**
+         * SavedTranscriptResultOut
+         * @description Một dòng kết quả học tập trong phản hồi bảng điểm đã lưu (hợp đồng v2 mục 6.8).
+         */
+        SavedTranscriptResultOut: {
+            /** Course Code */
+            course_code: string;
+            /** Exempted */
+            exempted?: boolean | null;
+            /** Score */
+            score?: number | null;
+            /** Semester */
+            semester: number;
         };
         /**
          * StatusBlockDetailOut
@@ -1435,6 +1831,21 @@ export interface components {
             };
             /** Text */
             text?: string | null;
+        };
+        /**
+         * UndoSnapshotV2Out
+         * @description Thông tin token hoàn tác trả về sau khi bỏ môn (mục 6.12).
+         */
+        UndoSnapshotV2Out: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Removed Codes */
+            removed_codes: string[];
+            /** Undo Token */
+            undo_token: string;
         };
         /**
          * UniversityOut
@@ -3057,6 +3468,888 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_me_plans_v2_me_plans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanListV2Out"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_me_plan_v2_me_plans__semester__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                semester: number;
+            };
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDetailV2Out"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    put_me_plan_v2_me_plans__semester__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                semester: number;
+            };
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanUpsertV2In"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDetailV2Out"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    post_me_plan_remove_v2_me_plans__semester__remove_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                semester: number;
+            };
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanRemoveV2In"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanRemoveV2Out"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    post_me_plan_undo_v2_me_plans__semester__undo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                semester: number;
+            };
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanUndoV2In"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanUndoV2Out"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    put_me_profile_v2_me_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeProfileUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeProfileOut"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_me_progress_v2_me_progress_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeProgressOut"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    post_me_recommendations_v2_me_recommendations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeRecommendationsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptRecommendationsOut"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_me_transcript_v2_me_transcript_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedTranscriptOut"];
+                };
+            };
+            /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Không đủ quyền hoặc vi phạm kiểm tra CSRF */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Tài nguyên không tìm thấy */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Xung đột nghiệp vụ (email_taken, last_admin, ...) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Dữ liệu không hợp lệ hoặc chứa khóa lạ */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Quá nhiều lần đăng nhập sai */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Lỗi nội bộ hệ thống */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    put_me_transcript_v2_me_transcript_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                ai07_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranscriptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedTranscriptOut"];
+                };
             };
             /** @description Chưa đăng nhập hoặc sai thông tin đăng nhập */
             401: {

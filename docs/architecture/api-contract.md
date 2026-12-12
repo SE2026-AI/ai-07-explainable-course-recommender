@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| Phiên bản hợp đồng | 1.1.0 |
-| Cập nhật | 2026-12-04 |
-| Lược đồ dữ liệu áp dụng | `schema_version = 4.0.0` |
+| Phiên bản hợp đồng | 1.2.0 |
+| Cập nhật | 2026-12-11 |
+| Lược đồ dữ liệu áp dụng | `schema_version = 4.1.0` |
 
 Tài liệu đặc tả giao diện HTTP mà backend cung cấp và các ứng dụng web, di động sử dụng. Backend và
 client triển khai độc lập theo tài liệu này.
@@ -49,6 +49,12 @@ v1 không có xác thực, phân quyền hay giới hạn tần suất.
 Dữ liệu trong hệ thống là dữ liệu giả lập (`students.is_synthetic = true`). API này KHÔNG ĐƯỢC triển khai
 trên dữ liệu sinh viên thật. Việc bổ sung xác thực là thay đổi phá vỡ vì client phải gửi thêm thông tin,
 nên sẽ đi cùng `/v2`.
+
+Từ 1.2.0, `/v1` chạy cùng `/v2` trên máy chủ production, nhưng production chỉ nạp dữ liệu tham chiếu
+(`data/seed`), không nạp sinh viên giả lập hay trường demo (`is_demo = true`). Vì vậy trên production, mọi
+endpoint có `{student_code}` (mục 6.4–6.7) trả `404 student_not_found` với bất kỳ mã sinh viên nào. Client
+dùng production phải dùng mục 6.10–6.12 (bảng điểm tự nhập) hoặc `/v2`. Môi trường phát triển và kiểm thử vẫn
+nạp sinh viên giả lập như trước.
 
 Mục 6.10 và 6.11 nhận bảng điểm do chính sinh viên nhập trong body, không cần mã sinh viên. Bảng điểm đó
 chỉ dùng để tính phản hồi của chính request: server KHÔNG ĐƯỢC lưu nó, ghi nó ra log, hay đưa nó vào bất kỳ
@@ -303,6 +309,15 @@ cùng một định dạng.
 | POST | `/v1/universities/{uni}/curricula/{curriculum_code}/plan-check` | Kiểm tra kế hoạch học kỳ từ bảng điểm tự nhập |
 | GET | `/v1/data-issues` | Các chỗ văn bản gốc mâu thuẫn hoặc thiếu |
 
+**Trạng thái khung** (từ 1.2.0). Một khung có một trong ba trạng thái `draft`, `active`, `retired` (hợp đồng
+v2 mục 6.14–6.15):
+
+- Khung `draft` là khung admin đang nhập, chưa dò xong. Nó **không xuất hiện ở bất kỳ endpoint v1 nào**: không
+  có trong danh sách khung (mục 6.13) hay `curriculum_codes` của `/v1/meta` (mục 6.1). Mọi đường dẫn chứa mã
+  một khung `draft` trả `404 curriculum_not_found`, đúng như mã khung không tồn tại, để client không phân biệt
+  được hai trường hợp.
+- Khung `active` và `retired` đọc được như nhau; `status` cho biết khung nào đã ngừng tuyển sinh mới.
+
 ### 6.1 `GET /v1/meta`
 
 ```json
@@ -318,6 +333,10 @@ cùng một định dạng.
 
 `algorithm_version` tăng mỗi khi cách tính điểm hoặc cách dựng lời giải thích thay đổi. Client NÊN hiển
 thị giá trị này ở đâu đó trong giao diện để truy được nguyên nhân khi kết quả gợi ý thay đổi.
+
+`curriculum_codes` chỉ gồm khung `active` và `retired`, sắp theo mã; không bao giờ có khung `draft` (mục 6).
+`schema_version` là phiên bản lược đồ của database đang chạy (bảng đầu tài liệu); ví dụ trên giữ giá trị lúc
+viết.
 
 ### 6.2 `GET /v1/universities/{uni}/curricula/{curriculum_code}`
 
@@ -368,6 +387,17 @@ cờ này khi tính và hiển thị tiến độ.
 
 `pass_score` và `max_score` thuộc thang điểm của khung, không phải hằng số toàn hệ thống: mỗi trường có
 thang điểm riêng. Client KHÔNG ĐƯỢC viết cứng ngưỡng đạt.
+
+`program_type` lấy từ dữ liệu của khung (từ 1.2.0; trước đó luôn là `standard`):
+
+| Giá trị | Loại chương trình |
+| --- | --- |
+| `standard` | Chương trình chuẩn |
+| `high_quality` | Chương trình chất lượng cao |
+| `talented` | Chương trình tài năng |
+| `advanced` | Chương trình tiên tiến |
+
+Đây là enum mở theo nguyên tắc 1: về sau có thể thêm giá trị, client gặp giá trị lạ thì hiển thị `name`.
 
 ### 6.3 `GET /v1/universities/{uni}/curricula/{curriculum_code}/courses`
 
@@ -1019,6 +1049,61 @@ Quy định của endpoint này:
    `warnings` chỉ gồm cảnh báo của bảng điểm (mục 6.10), không bao giờ có `below_min_credits`.
 5. Lỗi đầu vào theo mục 5, như mục 6.10 và 6.11. `course_codes` chỉ có lỗi kiểu, không có lỗi tra khung.
 
+### 6.13 `GET /v1/universities/{uni}/curricula`
+
+Danh sách khung của một trường, để client cho người dùng chọn khung. Mỗi phần tử có các trường như phần đầu
+của mục 6.2 (không có `blocks`), cộng khoa quản lý ngành:
+
+```json
+[
+  {
+    "curriculum_code": "HUS-7460108-2022",
+    "university_code": "HUS",
+    "major_code": "7460108",
+    "major_name": "Khoa học dữ liệu",
+    "name": "Chương trình chuẩn",
+    "program_type": "standard",
+    "effective_from_cohort": 2022,
+    "effective_to_cohort": null,
+    "total_credits": 127,
+    "standard_semesters": 8,
+    "max_credits_per_term": 40,
+    "pass_score": 4.0,
+    "max_score": 10.0,
+    "status": "active",
+    "faculty_code": "MIM",
+    "faculty_name": "Khoa Toán - Cơ - Tin học"
+  },
+  {
+    "curriculum_code": "HUS-7480113QTD-2022",
+    "university_code": "HUS",
+    "major_code": "7480113QTD",
+    "major_name": "Khoa học máy tính và thông tin",
+    "name": "Chương trình chuẩn",
+    "program_type": "standard",
+    "effective_from_cohort": 2022,
+    "effective_to_cohort": null,
+    "total_credits": 129,
+    "standard_semesters": 8,
+    "max_credits_per_term": 40,
+    "pass_score": 4.0,
+    "max_score": 10.0,
+    "status": "active",
+    "faculty_code": "MIM",
+    "faculty_name": "Khoa Toán - Cơ - Tin học"
+  }
+]
+```
+
+Quy định:
+
+1. Sắp theo `curriculum_code`. Không có khung `draft` (mục 6).
+2. `faculty_code`, `faculty_name` (từ 1.2.0) là khoa quản lý ngành `major_code`, theo danh mục khoa của trường.
+   Client dùng hai trường này để lọc khung theo khoa. Mục 6.2 có thể trả thêm hai trường này; client bỏ qua
+   trường lạ (mục 9).
+3. `program_type` như mục 6.2.
+4. Mã trường không có → `404 university_not_found`. Trường chưa có khung nào thì trả mảng rỗng.
+
 ---
 
 ## 7. Bất biến
@@ -1075,6 +1160,13 @@ viên thật. Đổi ngưỡng là thay đổi hợp đồng.
 3. Thay đổi thêm vào: cập nhật tài liệu này và `openapi.json` trong cùng pull request.
 4. Thay đổi phá vỡ: mở `/v2`, giữ `/v1` cho tới khi các client chuyển xong.
 5. Client PHẢI bỏ qua trường lạ trong phản hồi.
+
+Các phiên bản phụ đã phát hành:
+
+| Phiên bản | Thêm |
+| --- | --- |
+| 1.1.0 | Mục 6.10–6.12: bảng điểm tự nhập |
+| 1.2.0 | Trạng thái khung `draft` bị ẩn khỏi v1 (mục 6); `program_type` lấy từ dữ liệu (mục 6.2); mục 6.13 có `faculty_code`, `faculty_name`; production không có sinh viên giả lập (mục 2). Lược đồ 4.1.0 |
 
 ---
 

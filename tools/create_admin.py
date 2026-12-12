@@ -1,8 +1,9 @@
 """Tạo tài khoản quản trị viên (`role='admin'`) đầu tiên cho v2 (AUTH-1, #62).
 
     python -m tools.create_admin --email admin@hus.edu.vn
-    python -m tools.create_admin --email admin@hus.edu.vn --password "..." --url postgresql+psycopg://...
+    python -m tools.create_admin --email admin@hus.edu.vn --url postgresql+psycopg://...
 
+Mật khẩu được nhập ẩn trực tiếp qua `getpass` để không lưu lại trong lịch sử dòng lệnh.
 Hợp đồng v2 mục 2.1: không có endpoint nào tự cấp quyền admin; quản trị viên được tạo qua công cụ này.
 Mật khẩu không bao giờ được in ra màn hình hay ghi vào log.
 """
@@ -23,7 +24,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Chạy CLI tạo tài khoản admin và trả về mã thoát."""
     parser = argparse.ArgumentParser(description="Tạo tài khoản quản trị viên (role=admin) cho AI-07 v2.")
     parser.add_argument("--email", help="Email của tài khoản quản trị viên")
-    parser.add_argument("--password", help="Mật khẩu (8–128 ký tự); bỏ trống sẽ nhập ẩn qua getpass")
+    # Cờ nội bộ chỉ giữ lại cho bộ test tự động; ẩn khỏi --help để tránh khuyến khích truyền mật khẩu qua CLI.
+    parser.add_argument("--password", help=argparse.SUPPRESS)
     parser.add_argument("--url", default=None, help="mặc định: biến môi trường DATABASE_URL")
     args = parser.parse_args(argv)
 

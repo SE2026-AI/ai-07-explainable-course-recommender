@@ -15,16 +15,16 @@ from fastapi import FastAPI, Request
 
 from src.api.deps import dispose_repo
 from src.api.errors import register_handlers
-from src.api.routers import auth, catalog, plan_undo, recommendations, students, system, transcript
+from src.api.routers import auth, catalog, me, plan_undo, recommendations, students, system, transcript
 from src.api.serialization import CleanJSONResponse
-from src.api.services.auth import validate_ip_hash_key, verify_v2_csrf
+from src.api.services.auth import validate_startup_config, verify_v2_csrf
 from src.api.version import API_V2_VERSION, API_VERSION, CONTRACT_VERSION
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """Quản lý vòng đời ứng dụng: kiểm tra cấu hình bắt buộc lúc khởi động và giải phóng DB khi dừng."""
-    validate_ip_hash_key()
+    validate_startup_config()
     yield
     dispose_repo()
 
@@ -72,6 +72,7 @@ def create_app() -> FastAPI:
 
     # Đăng ký các endpoint v2
     app.include_router(auth.router, prefix=f"/{API_V2_VERSION}")
+    app.include_router(me.router, prefix=f"/{API_V2_VERSION}")
 
     return app
 

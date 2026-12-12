@@ -806,6 +806,42 @@
         "title": "ErrorResponse",
         "type": "object"
       },
+      "GraduationConditionOut": {
+        "description": "Một điều kiện tốt nghiệp không tính vào tổng tín chỉ trong `GET /v2/me/progress` (mục 6.9).",
+        "properties": {
+          "block_code": {
+            "title": "Block Code",
+            "type": "string"
+          },
+          "block_name": {
+            "title": "Block Name",
+            "type": "string"
+          },
+          "met": {
+            "title": "Met",
+            "type": "boolean"
+          },
+          "missing_courses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Courses",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "block_code",
+          "block_name",
+          "met",
+          "text"
+        ],
+        "title": "GraduationConditionOut",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -922,6 +958,198 @@
           "updated_at"
         ],
         "title": "MeProfileOut",
+        "type": "object"
+      },
+      "MeProfileUpdateIn": {
+        "additionalProperties": false,
+        "description": "Body cho `PUT /v2/me/profile` (hợp đồng v2 mục 6.7).",
+        "properties": {
+          "cohort_year": {
+            "anyOf": [
+              {
+                "maximum": 2100.0,
+                "minimum": 2000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cohort Year"
+          },
+          "curriculum_code": {
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Curriculum Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "curriculum_code"
+        ],
+        "title": "MeProfileUpdateIn",
+        "type": "object"
+      },
+      "MeProgressOut": {
+        "description": "Phản hồi cho `GET /v2/me/progress` (hợp đồng v2 mục 6.9): mục 6.10 v1 cộng thêm điều kiện tốt nghiệp.",
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/StudentProfileBlockOut"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptCourseStatusItemOut"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "credits_earned": {
+            "title": "Credits Earned",
+            "type": "integer"
+          },
+          "credits_outstanding": {
+            "title": "Credits Outstanding",
+            "type": "integer"
+          },
+          "curriculum_code": {
+            "title": "Curriculum Code",
+            "type": "string"
+          },
+          "gpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpa"
+          },
+          "graduation_conditions": {
+            "items": {
+              "$ref": "#/components/schemas/GraduationConditionOut"
+            },
+            "title": "Graduation Conditions",
+            "type": "array"
+          },
+          "max_credits_per_term": {
+            "title": "Max Credits Per Term",
+            "type": "integer"
+          },
+          "outstanding_courses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Outstanding Courses",
+            "type": "array"
+          },
+          "semesters_completed": {
+            "title": "Semesters Completed",
+            "type": "integer"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/CourseStatusSummaryOut"
+          },
+          "target_semester": {
+            "title": "Target Semester",
+            "type": "integer"
+          },
+          "total_credits": {
+            "title": "Total Credits",
+            "type": "integer"
+          },
+          "university_code": {
+            "title": "University Code",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptWarningOut"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "university_code",
+          "curriculum_code",
+          "semesters_completed",
+          "target_semester",
+          "credits_earned",
+          "credits_outstanding",
+          "total_credits",
+          "max_credits_per_term",
+          "summary",
+          "courses"
+        ],
+        "title": "MeProgressOut",
+        "type": "object"
+      },
+      "MeRecommendationsIn": {
+        "additionalProperties": false,
+        "description": "Body cho `POST /v2/me/recommendations` (mục 6.10): như §6.11 v1 nhưng bỏ `semesters_completed` và `results`.",
+        "properties": {
+          "include": {
+            "items": {
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Include",
+            "type": "array"
+          },
+          "max_credits": {
+            "anyOf": [
+              {
+                "maximum": 40.0,
+                "minimum": 10.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits"
+          },
+          "min_credits": {
+            "default": 10,
+            "maximum": 40.0,
+            "minimum": 10.0,
+            "title": "Min Credits",
+            "type": "integer"
+          },
+          "skip": {
+            "items": {
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Skip",
+            "type": "array"
+          },
+          "weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights"
+          }
+        },
+        "title": "MeRecommendationsIn",
         "type": "object"
       },
       "MetaOut": {
@@ -1055,6 +1283,44 @@
         "title": "PlanCheckBodyIn",
         "type": "object"
       },
+      "PlanCheckDetailV2Out": {
+        "description": "Phần `check` nhúng trong phản hồi kế hoạch v2 (mục 6.11).",
+        "properties": {
+          "max_credits_per_term": {
+            "title": "Max Credits Per Term",
+            "type": "integer"
+          },
+          "total_credits": {
+            "title": "Total Credits",
+            "type": "integer"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/PlanViolationOut"
+            },
+            "title": "Violations",
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptWarningOut"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total_credits",
+          "max_credits_per_term",
+          "valid"
+        ],
+        "title": "PlanCheckDetailV2Out",
+        "type": "object"
+      },
       "PlanCheckOut": {
         "description": "Kết quả kiểm tra kế hoạch học kỳ (mục 6.7).",
         "properties": {
@@ -1101,6 +1367,84 @@
         "title": "PlanCheckOut",
         "type": "object"
       },
+      "PlanDetailV2Out": {
+        "description": "Thông tin chi tiết một kế hoạch học kỳ kèm `check` (mục 6.11).",
+        "properties": {
+          "check": {
+            "$ref": "#/components/schemas/PlanCheckDetailV2Out"
+          },
+          "course_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Course Codes",
+            "type": "array"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "max_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits"
+          },
+          "min_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Credits"
+          },
+          "semester": {
+            "title": "Semester",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "semester",
+          "editable",
+          "version",
+          "course_codes",
+          "updated_at",
+          "check"
+        ],
+        "title": "PlanDetailV2Out",
+        "type": "object"
+      },
+      "PlanListV2Out": {
+        "description": "Phản hồi cho `GET /v2/me/plans` (mục 6.11).",
+        "properties": {
+          "plans": {
+            "items": {
+              "$ref": "#/components/schemas/PlanSummaryV2Out"
+            },
+            "title": "Plans",
+            "type": "array"
+          }
+        },
+        "title": "PlanListV2Out",
+        "type": "object"
+      },
       "PlanRemoveBodyIn": {
         "additionalProperties": false,
         "properties": {
@@ -1120,6 +1464,103 @@
           }
         },
         "title": "PlanRemoveBodyIn",
+        "type": "object"
+      },
+      "PlanRemoveV2In": {
+        "additionalProperties": false,
+        "description": "Body cho `POST /v2/me/plans/{semester}/remove` (mục 6.12).",
+        "properties": {
+          "course_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Course Codes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "course_codes"
+        ],
+        "title": "PlanRemoveV2In",
+        "type": "object"
+      },
+      "PlanRemoveV2Out": {
+        "description": "Phản hồi của thao tác bỏ môn khỏi kế hoạch (mục 6.12).",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PlanDetailV2Out"
+          },
+          "undo": {
+            "$ref": "#/components/schemas/UndoSnapshotV2Out"
+          }
+        },
+        "required": [
+          "plan",
+          "undo"
+        ],
+        "title": "PlanRemoveV2Out",
+        "type": "object"
+      },
+      "PlanSummaryV2Out": {
+        "description": "Thông tin tóm tắt một kế hoạch học kỳ trong `GET /v2/me/plans` (mục 6.11).",
+        "properties": {
+          "course_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Course Codes",
+            "type": "array"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "max_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits"
+          },
+          "min_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Credits"
+          },
+          "semester": {
+            "title": "Semester",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "semester",
+          "editable",
+          "version",
+          "course_codes",
+          "updated_at"
+        ],
+        "title": "PlanSummaryV2Out",
         "type": "object"
       },
       "PlanUndoBodyIn": {
@@ -1145,6 +1586,105 @@
           }
         },
         "title": "PlanUndoBodyIn",
+        "type": "object"
+      },
+      "PlanUndoV2In": {
+        "additionalProperties": false,
+        "description": "Body cho `POST /v2/me/plans/{semester}/undo` (mục 6.12).",
+        "properties": {
+          "undo_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Undo Token"
+          }
+        },
+        "title": "PlanUndoV2In",
+        "type": "object"
+      },
+      "PlanUndoV2Out": {
+        "description": "Phản hồi của thao tác hoàn tác bỏ môn (mục 6.12).",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PlanDetailV2Out"
+          },
+          "restored_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Restored Codes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "plan",
+          "restored_codes"
+        ],
+        "title": "PlanUndoV2Out",
+        "type": "object"
+      },
+      "PlanUpsertV2In": {
+        "additionalProperties": false,
+        "description": "Body cho `PUT /v2/me/plans/{semester}` (mục 6.11).",
+        "properties": {
+          "course_codes": {
+            "items": {
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Course Codes",
+            "type": "array"
+          },
+          "max_credits": {
+            "anyOf": [
+              {
+                "maximum": 40.0,
+                "minimum": 10.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits"
+          },
+          "min_credits": {
+            "anyOf": [
+              {
+                "maximum": 40.0,
+                "minimum": 10.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Credits"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "course_codes"
+        ],
+        "title": "PlanUpsertV2In",
         "type": "object"
       },
       "PlanViolationOut": {
@@ -1495,6 +2035,85 @@
           "candidate_count"
         ],
         "title": "RecommendationsOut",
+        "type": "object"
+      },
+      "SavedTranscriptOut": {
+        "description": "Phản hồi cho `GET` và `PUT /v2/me/transcript` (hợp đồng v2 mục 6.8).",
+        "properties": {
+          "curriculum_code": {
+            "title": "Curriculum Code",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SavedTranscriptResultOut"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "semesters_completed": {
+            "title": "Semesters Completed",
+            "type": "integer"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "curriculum_code",
+          "semesters_completed"
+        ],
+        "title": "SavedTranscriptOut",
+        "type": "object"
+      },
+      "SavedTranscriptResultOut": {
+        "description": "Một dòng kết quả học tập trong phản hồi bảng điểm đã lưu (hợp đồng v2 mục 6.8).",
+        "properties": {
+          "course_code": {
+            "title": "Course Code",
+            "type": "string"
+          },
+          "exempted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exempted"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "semester": {
+            "title": "Semester",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "course_code",
+          "semester"
+        ],
+        "title": "SavedTranscriptResultOut",
         "type": "object"
       },
       "StatusBlockDetailOut": {
@@ -2355,6 +2974,34 @@
         "title": "TranscriptWarningOut",
         "type": "object"
       },
+      "UndoSnapshotV2Out": {
+        "description": "Thông tin token hoàn tác trả về sau khi bỏ môn (mục 6.12).",
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "removed_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Removed Codes",
+            "type": "array"
+          },
+          "undo_token": {
+            "title": "Undo Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "undo_token",
+          "removed_codes",
+          "expires_at"
+        ],
+        "title": "UndoSnapshotV2Out",
+        "type": "object"
+      },
       "UniversityOut": {
         "description": "Thông tin một trường đại học.",
         "properties": {
@@ -2478,9 +3125,9 @@
     }
   },
   "info": {
-    "description": "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. API version: v1. Contract version: 1.1.0.",
+    "description": "API gợi ý học phần có giải thích (Explainable Course Recommendation) cho dự án AI-07. API version: v1. Contract version: 1.2.0.",
     "title": "AI-07 Explainable Course Recommender API",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -4717,6 +5364,1198 @@
         "summary": "Đổi mật khẩu",
         "tags": [
           "Xác thực & Tài khoản v2"
+        ]
+      }
+    },
+    "/v2/me/plans": {
+      "get": {
+        "description": "Trả mọi kế hoạch học kỳ đã lưu sắp theo `semester` tăng dần, không kèm `check` (mục 6.11).",
+        "operationId": "get_me_plans_v2_me_plans_get",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanListV2Out"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Danh sách kế hoạch học kỳ đã lưu",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/plans/{semester}": {
+      "get": {
+        "description": "Trả kế hoạch của học kỳ `semester` cùng phần `check` tính từ bảng điểm đã lưu (mục 6.11).",
+        "operationId": "get_me_plan_v2_me_plans__semester__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "semester",
+            "required": true,
+            "schema": {
+              "title": "Semester",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDetailV2Out"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Chi tiết một kế hoạch học kỳ kèm kết quả kiểm tra",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      },
+      "put": {
+        "description": "Lưu phiên bản mới của kế hoạch kỳ kế tiếp kèm `expected_version` chống ghi đè đồng thời (mục 6.11).",
+        "operationId": "put_me_plan_v2_me_plans__semester__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "semester",
+            "required": true,
+            "schema": {
+              "title": "Semester",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanUpsertV2In"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDetailV2Out"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Tạo hoặc cập nhật kế hoạch học kỳ",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/plans/{semester}/remove": {
+      "post": {
+        "description": "Bỏ 1–10 học phần khỏi kế hoạch kỳ kế tiếp và lưu ảnh chụp hoàn tác TTL 300 giây (mục 6.12).",
+        "operationId": "post_me_plan_remove_v2_me_plans__semester__remove_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "semester",
+            "required": true,
+            "schema": {
+              "title": "Semester",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRemoveV2In"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanRemoveV2Out"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Bỏ học phần khỏi kế hoạch và nhận mã hoàn tác",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/plans/{semester}/undo": {
+      "post": {
+        "description": "Khôi phục kế hoạch trước lần bỏ môn theo `undo_token` hoặc lần bỏ gần nhất của kế hoạch (mục 6.12).",
+        "operationId": "post_me_plan_undo_v2_me_plans__semester__undo_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "semester",
+            "required": true,
+            "schema": {
+              "title": "Semester",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanUndoV2In"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanUndoV2Out"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Hoàn tác một lần bỏ học phần",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/profile": {
+      "put": {
+        "description": "Cập nhật khung chương trình đào tạo HUS và khóa tuyển sinh của tài khoản (mục 6.7).",
+        "operationId": "put_me_profile_v2_me_profile_put",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeProfileUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Chọn khung chương trình và khóa",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/progress": {
+      "get": {
+        "description": "Tính tiến độ, trạng thái học phần như §6.10 v1 từ bảng điểm đã lưu, cộng `graduation_conditions` (mục 6.9).",
+        "operationId": "get_me_progress_v2_me_progress_get",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeProgressOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Tiến trình học tập kèm điều kiện tốt nghiệp",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/recommendations": {
+      "post": {
+        "description": "Chạy thuật toán gợi ý như §6.11 v1 từ bảng điểm đã lưu trên tài khoản (mục 6.10).",
+        "operationId": "post_me_recommendations_v2_me_recommendations_post",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeRecommendationsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptRecommendationsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Gợi ý học phần kỳ kế tiếp từ bảng điểm đã lưu",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      }
+    },
+    "/v2/me/transcript": {
+      "get": {
+        "description": "Trả bảng điểm đã lưu của người đang đăng nhập theo thứ tự `course_code` (mục 6.8).",
+        "operationId": "get_me_transcript_v2_me_transcript_get",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedTranscriptOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Đọc bảng điểm đã lưu",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
+        ]
+      },
+      "put": {
+        "description": "Thay toàn bộ bảng điểm của người đang đăng nhập sau khi kiểm tra hợp lệ như §6.10 v1 (mục 6.8).",
+        "operationId": "put_me_transcript_v2_me_transcript_put",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ai07_session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ai07 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedTranscriptOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Chưa đăng nhập hoặc sai thông tin đăng nhập"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Không đủ quyền hoặc vi phạm kiểm tra CSRF"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tài nguyên không tìm thấy"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Xung đột nghiệp vụ (email_taken, last_admin, ...)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Dữ liệu không hợp lệ hoặc chứa khóa lạ"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Quá nhiều lần đăng nhập sai"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Lỗi nội bộ hệ thống"
+          }
+        },
+        "summary": "Lưu toàn bộ bảng điểm",
+        "tags": [
+          "Hồ sơ & Kế hoạch v2"
         ]
       }
     }

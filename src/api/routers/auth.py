@@ -52,6 +52,19 @@ def _user_out(user: dict) -> UserOut:
     )
 
 
+def _enforce_rate_limit(accounts: AccountStore, email: str, ip_hashed: str | None) -> None:
+    """Chặn bằng `429 too_many_attempts` nếu quá 5 lần nhập sai mật khẩu trong 15 phút."""
+    retry_after = accounts.rate_limit_status(email, ip_hashed)
+    if retry_after is not None:
+        logger.warning("Vượt quá giới hạn nhập sai mật khẩu cho %s (đợi %ss)", mask_email(email), retry_after)
+        raise ApiError(
+            code="too_many_attempts",
+            message="Thử sai quá nhiều lần. Vui lòng thử lại sau.",
+            status=429,
+            details={"retry_after_seconds": retry_after},
+        )
+
+
 @router.post(
     "/auth/register",
     status_code=201,
@@ -102,15 +115,7 @@ def post_login(
 ) -> AuthSessionOut:
     """POST /v2/auth/login (mục 2.3 và 6.2)."""
     ip_hashed = hash_ip(client_ip(request))
-    retry_after = accounts.rate_limit_status(body.email, ip_hashed)
-    if retry_after is not None:
-        logger.warning("Vượt quá giới hạn đăng nhập sai cho %s (đợi %ss)", mask_email(body.email), retry_after)
-        raise ApiError(
-            code="too_many_attempts",
-            message="Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau.",
-            status=429,
-            details={"retry_after_seconds": retry_after},
-        )
+    _enforce_rate_limit(accounts, body.email, ip_hashed)
 
     creds = accounts.credentials_by_email(body.email)
     if creds is None:
@@ -203,8 +208,12 @@ def delete_me(
     accounts: AccountStore = Depends(get_account_store),  # noqa: B008
 ) -> Response:
     """DELETE /v2/me (mục 6.5)."""
+    # Khóa theo email tài khoản đang đăng nhập để không khóa nhầm người dùng khác dùng chung IP NAT.
+    _enforce_rate_limit(accounts, user.email, None)
     creds = accounts.credentials_by_id(user.id)
     if creds is None or not verify_password(body.password, creds["password_hash"]):
+        accounts.record_login_attempt(user.email, None, succeeded=False)
+        logger.info("Xác thực mật khẩu xóa tài khoản thất bại cho %s", mask_email(user.email))
         raise ApiError(
             code="invalid_credentials",
             message=_INVALID_CREDENTIALS_MESSAGE,
@@ -241,8 +250,12 @@ def post_change_password(
     accounts: AccountStore = Depends(get_account_store),  # noqa: B008
 ) -> Response:
     """POST /v2/me/password (mục 6.6)."""
+    # Khóa theo email tài khoản đang đăng nhập để không khóa nhầm người dùng khác dùng chung IP NAT.
+    _enforce_rate_limit(accounts, user.email, None)
     creds = accounts.credentials_by_id(user.id)
     if creds is None or not verify_password(body.current_password, creds["password_hash"]):
+        accounts.record_login_attempt(user.email, None, succeeded=False)
+        logger.info("Đổi mật khẩu thất bại (sai mật khẩu hiện tại) cho %s", mask_email(user.email))
         raise ApiError(
             code="invalid_credentials",
             message=_INVALID_CREDENTIALS_MESSAGE,
@@ -251,6 +264,8 @@ def post_change_password(
         )
 
     new_hash = hash_password(body.new_password)
-    accounts.update_password(user.id, new_hash, keep_token_hash=user.session_token_hash)
+    with accounts.transaction() as conn:
+        accounts.record_login_attempt(user.email, None, succeeded=True, conn=conn)
+        accounts.update_password(user.id, new_hash, keep_token_hash=user.session_token_hash, conn=conn)
     logger.info("Đổi mật khẩu thành công cho %s", mask_email(user.email))
     return Response(status_code=204)

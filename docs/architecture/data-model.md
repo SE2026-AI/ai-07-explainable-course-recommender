@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Phiên bản lược đồ | `4.0.0` (`app_settings.schema_version`) |
+| Phiên bản lược đồ | `4.1.0` (`app_settings.schema_version`) |
 | Nguồn sự thật | `src/data/db/schema.py` — SQLAlchemy Core, chạy trên PostgreSQL 16 |
 | Bản SQL để đọc | `data/schema/schema_postgresql.sql` — sinh tự động, không chạy tay |
 | Migration | `migrations/` (Alembic) — `python -m tools.migrate` |
@@ -244,6 +244,17 @@ Hai lưu ý khi dùng:
 - Cột không có giá trị trả về `NaN` của pandas chứ không phải `None` — tầng API phải đổi sang `null`
   trước khi trả JSON.
 
+**Cache dữ liệu tham chiếu.** Kết quả của `setting`, `universities`, `terms`, `term`, `curricula`,
+`grade_conversions`, `curriculum_courses`, `prerequisite_graph`, `blocks`, `elective_blocks`, `topics` và
+`data_issues` được giữ trong bộ nhớ của từng đối tượng `Repository`, theo tham số, trong `REFERENCE_CACHE_SECONDS`
+giây (mặc định 30; 0 là tắt). Dữ liệu sinh viên không cache. Mỗi lần gọi trả về một bản sao, nên người gọi sửa
+kết quả cũng không hỏng cache; hàm ném lỗi thì không cache gì. Nhờ vậy một lượt gợi ý theo bảng điểm tự nhập đọc
+database 11 lần ở lượt đầu và không lần nào ở các lượt sau, thay vì 22 lần đọc mỗi lượt.
+
+API chạy nhiều tiến trình, mỗi tiến trình một cache. Ghi vào bảng tham chiếu trong lúc API đang chạy (admin thêm,
+kích hoạt, ngừng khung) thì gọi `clear_cache()` của `Repository` trong tiến trình đó; các tiến trình khác thấy thay
+đổi chậm nhất sau `REFERENCE_CACHE_SECONDS` giây. Nạp lại `data/seed` bằng `tools.build_db` thì khởi động lại API.
+
 ## 8. CSV là nguồn, database là bản dựng
 
 Dữ liệu sống trong CSV đã commit vào repo; database được dựng lại từ CSV bằng một lệnh. Vì vậy mất
@@ -251,7 +262,8 @@ database không mất dữ liệu.
 
 | Thư mục | Nội dung |
 | --- | --- |
-| `data/seed/` | Dữ liệu chương trình đào tạo, lấy từ văn bản của trường |
+| `data/curricula/` | Gói CTĐT: mỗi khung một file JSON, lấy từ văn bản của trường (hợp đồng v2 mục 6.14) |
+| `data/seed/` | Dữ liệu tham chiếu. Các CSV về khung, ngành, học phần, tiên quyết sinh từ `data/curricula`; phần còn lại sửa tay |
 | `data/synthetic/` | Sinh viên giả lập, sinh bằng `tools/generate_synthetic.py` |
 | `test/fixtures/seed_demo/` | Một trường giả lập có thang điểm riêng, để lộ chỗ viết cứng |
 | `test/fixtures/students/` | Sinh viên kiểm thử cố định kèm đáp án |
@@ -262,6 +274,13 @@ sang `id` của bảng đích. Thứ tự nạp do `LOAD_ORDER` trong `build.py`
 
 Khối kiến thức nạp hai bước: chèn mọi khối trước, gán `parent_block_id` sau, vì khối cha và khối con nằm
 trong cùng một file.
+
+Một khung chương trình nằm trọn trong một file gói `data/curricula/HUS/<curriculum_code>.json`, đúng định dạng
+gói CTĐT của hợp đồng v2 mục 6.14, thêm `status` (`draft`, `active` hoặc `retired`). `python -m tools.build_seed`
+kiểm mọi gói rồi sinh lại `curricula.csv`, `majors.csv`, `data_sources.csv`, `courses.csv`, `curriculum_blocks.csv`,
+`curriculum_courses.csv`, `prerequisites.csv`, `course_topics.csv`, `course_skills.csv`; chạy lại ra y hệt từng
+byte, và CI so kết quả với bản đã commit. Không sửa tay các file đó: sửa gói rồi chạy lại lệnh. Thêm khung thì
+thêm file gói và thêm mã khung vào cuối `curricula` của `index.json`.
 
 ```bash
 python -m tools.build_db                      # dựng lại bảng tham chiếu từ CSV, giữ bảng người dùng
