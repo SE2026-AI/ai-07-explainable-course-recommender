@@ -18,6 +18,14 @@ def elective_credits_passed(courses: pd.DataFrame, passed: Iterable[str]) -> dic
     }
 
 
+def reachable_sums(credits: list[int]) -> set[int]:
+    """Mọi tổng tín chỉ ghép được từ một nhóm học phần, mỗi môn dùng nhiều nhất một lần, kể cả tổng 0."""
+    sums = {0}
+    for value in credits:
+        sums |= {total + value for total in sums}
+    return sums
+
+
 def fits_in_block(credits: int, taken: int, required: int) -> bool:
     """Cho biết số tín chỉ mới có nằm trong giới hạn của khối hay không."""
     return taken + credits <= required
