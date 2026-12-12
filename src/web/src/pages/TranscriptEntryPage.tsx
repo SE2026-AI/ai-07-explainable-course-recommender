@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { ApiError, type ApiClient } from "../api/client";
-import type { CurriculumCourse, CurriculumDetail } from "../api/schema";
+import type { CurriculumCourse, CurriculumDetail, TranscriptIn } from "../api/schema";
 import type { Transcript, TranscriptBody } from "../api/transcript";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { IconSearch } from "../components/Icons";
@@ -53,7 +53,7 @@ export function TranscriptEntryPage({ client }: { client: ApiClient }) {
 }
 
 export interface TranscriptPersistence {
-  initial: TranscriptBody;
+  initial: TranscriptIn;
   save(body: TranscriptBody): Promise<Transcript>;
   onSemestersChange(semesters: number): void;
 }
@@ -75,8 +75,7 @@ export function TranscriptEntry({
   const [list, retryList] = useApi((s) => client.curriculumCourses(uni, curriculum, s), [client, uni, curriculum]);
   const courses = useMemo(() => (list.state === "ok" ? list.data.courses : []), [list]);
 
-  const [draft, setDraft] = useState<Draft>(() => clampDraft(
-    persistence ? fromBody(persistence.initial)?.draft ?? {} : loadDraft(uni, curriculum), semesters));
+  const [draft, setDraft] = useState<Draft>(() => persistence ? fromBody(persistence.initial)?.draft ?? {} : loadDraft(uni, curriculum));
   const [query, setQuery] = useState("");
   const [block, setBlock] = useState("");
   const [errors, setErrors] = useState<RowErrors>({});
@@ -139,14 +138,15 @@ export function TranscriptEntry({
   }
 
   async function submit() {
-    const missing = incompleteRows(draft);
+    const activeDraft = persistence ? draft : clampDraft(draft, semesters);
+    const missing = incompleteRows(activeDraft);
     if (missing.length) {
       setErrors(Object.fromEntries(missing.map((code) => [code, { score: "Nhập điểm hoặc tick Miễn." }])));
       setSummary({ state: "idle" });
       document.getElementById(`row-${missing[0]}`)?.scrollIntoView?.({ block: "center" });
       return;
     }
-    const { body, codes } = toBody(draft, courses, semesters);
+    const { body, codes } = toBody(activeDraft, courses, semesters);
     setErrors({});
     setSummary({ state: "loading" });
     try {
@@ -177,7 +177,7 @@ export function TranscriptEntry({
 
   /** WEB-8: tải bảng điểm về máy, cùng dạng body §6.10. Dòng chưa có điểm và chưa "Miễn" không được ghi. */
   function exportFile() {
-    const { body } = toBody(draft, courses, semesters);
+    const { body } = toBody(persistence ? draft : clampDraft(draft, semesters), courses, semesters);
     const url = URL.createObjectURL(new Blob([JSON.stringify(body, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;

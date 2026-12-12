@@ -46,6 +46,7 @@ describe("WEB-9 account flow", () => {
     const api = createMockAccountClient(); at("/dang-ky", api);
     await userEvent.type(await screen.findByLabelText("Email"), credentials.email);
     await userEvent.type(screen.getByLabelText("Mật khẩu"), credentials.password);
+    await userEvent.click(screen.getByRole("checkbox", { name: /Tôi đồng ý/ }));
     await userEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
     await screen.findByRole("heading", { name: "Khung chương trình của tôi" });
     await screen.findByRole("option", { name: new RegExp(CODE) });

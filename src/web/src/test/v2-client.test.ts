@@ -67,13 +67,13 @@ describe("v2 stateful mock boundary", () => {
     expect((await api.transcript()).results).toEqual([]);
     await api.deleteAccount({ password: credentials.password });
     await expect(api.login({ ...credentials, email: "second@example.test" })).rejects.toMatchObject({ code: "invalid_credentials" });
-    await api.login(credentials); expect((await api.transcript()).results[0].score).toBe(9);
+    await api.login(credentials); expect((await api.transcript()).results?.[0]?.score).toBe(9);
   });
   it("422 does not change saved data;409 requires explicit clearing before curriculum change", async () => {
     const api = createMockAccountClient(); await api.register(credentials); await api.profile({ curriculum_code: CODE });
     await api.saveTranscript({ semesters_completed: 1, results: [{ course_code: "MAT2400", semester: 1, score: 8 }] });
     await expect(api.saveTranscript({ semesters_completed: 1, results: [{ course_code: "MAT2400", semester: 1, score: 12 }] })).rejects.toBeInstanceOf(ApiError);
-    expect((await api.transcript()).results[0].score).toBe(8);
+    expect((await api.transcript()).results?.[0]?.score).toBe(8);
     await expect(api.profile({ curriculum_code: "HUS-7460108-2022" })).rejects.toMatchObject({ code: "transcript_not_empty" });
     await api.saveTranscript({ semesters_completed: 1, results: [] });
     // §6.7: changing curriculum keeps semesters_completed

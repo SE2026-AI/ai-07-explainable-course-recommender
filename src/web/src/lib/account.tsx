@@ -69,6 +69,7 @@ export function AccountNav() {
   }
   return <>
     <Link to="/cua-toi">Bảng điểm của tôi</Link>
+    {session.user.role === "admin" && <Link to="/quan-tri">Quản trị</Link>}
     <Link to="/tai-khoan" title={session.user.email}>Tài khoản</Link>
     <button className="ghost" onClick={() => void logout()}>Đăng xuất</button>
     {error && <span role="alert">Chưa đăng xuất được. Hãy thử lại.</span>}

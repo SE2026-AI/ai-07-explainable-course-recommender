@@ -7,6 +7,9 @@ import { ErrorBanner } from "./components/ErrorBanner";
 import { useApi } from "./lib/useApi";
 import { AccountNav, AccountProvider, RequireAccount } from "./lib/account";
 import { AccountPage, LoginPage, MyProgressPage, MyTranscriptPage } from "./pages/AccountPages";
+import { MyRecommendationsPage, MyPlanPage } from "./pages/MyPlanPages";
+import { AdminPage } from "./pages/AdminPage";
+import { DataPolicyPage } from "./pages/DataPolicyPage";
 import { CatalogPage } from "./pages/CatalogPage";
 import { DataIssuesPage } from "./pages/DataIssuesPage";
 import { StudentPickerPage } from "./pages/StudentPickerPage";
@@ -21,7 +24,7 @@ import { RecommendationsPage } from "./pages/student/RecommendationsPage";
 import { StudentLayout } from "./pages/student/StudentLayout";
 
 const defaultClient = createApiClient();
-const defaultAccountClient = import.meta.env.VITE_API_MODE === "live" ? createLiveAccountClient() : createMockAccountClient();
+const defaultAccountClient = (import.meta.env.PROD || import.meta.env.VITE_API_MODE === "live") ? createLiveAccountClient() : createMockAccountClient();
 
 export default function App({ client = defaultClient, accountClient = defaultAccountClient }: { client?: ApiClient; accountClient?: AccountClient }) {
   const [meta, retryMeta] = useApi((s) => client.meta(s), [client]);
@@ -41,23 +44,27 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
             <NavLink to="/" end>
               Tự nhập bảng điểm
             </NavLink>
-            <NavLink to="/students">Sinh viên mẫu</NavLink>
+            {!import.meta.env.PROD && <NavLink to="/students">Sinh viên mẫu</NavLink>}
             <NavLink to="/catalog">Khung chương trình</NavLink>
             <NavLink to="/data-issues">Vấn đề dữ liệu</NavLink>
             <AccountNav />
-            {client.mode === "mock" && <span className="badge mock">mock</span>}
+            {!import.meta.env.PROD && client.mode === "mock" && <span className="badge mock">mock</span>}
           </nav>
         </div>
       </header>
       <main className="main app-main" id="main">
         {meta.state === "error" && <ErrorBanner error={meta.error} onRetry={retryMeta} />}
-        {client.mode === "mock" && (
+        {!import.meta.env.PROD && client.mode === "mock" && (
           <p className="banner info">
             Chế độ mock: phát lại nguyên văn ví dụ trong api-contract.md, không phụ thuộc mã sinh viên, học kỳ hay trọng
             số đã chọn.
           </p>
         )}
         <Routes>
+          <Route path="/quan-tri" element={<RequireAccount><AdminPage /></RequireAccount>} />
+          <Route path="/chinh-sach-du-lieu" element={<DataPolicyPage />} />
+          <Route path="/cua-toi/goi-y" element={<RequireAccount><MyRecommendationsPage /></RequireAccount>} />
+          <Route path="/cua-toi/ke-hoach" element={<RequireAccount><MyPlanPage client={client} /></RequireAccount>} />
           <Route path="/dang-nhap" element={<LoginPage />} />
           <Route path="/dang-ky" element={<LoginPage register />} />
           <Route path="/tai-khoan" element={<RequireAccount><AccountPage client={client} /></RequireAccount>} />
@@ -66,6 +73,7 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
           <Route path="/" element={<TranscriptWizardPage client={client} />} />
           <Route path="/bang-diem" element={<TranscriptEntryPage client={client} />} />
           <Route path="/goi-y" element={<TranscriptRecommendationsPage client={client} />} />
+          {!import.meta.env.PROD && <>
           <Route path="/students" element={<StudentPickerPage client={client} />} />
           <Route path="/students/:uni/:student" element={<StudentLayout client={client} />}>
             <Route index element={<Navigate to="profile" replace />} />
@@ -75,6 +83,7 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
             <Route path="plan" element={<PlanPage />} />
             <Route path="graph" element={<GraphPage />} />
           </Route>
+          </>}
           <Route path="/catalog" element={<CatalogPage client={client} />} />
           <Route path="/data-issues" element={<DataIssuesPage client={client} />} />
           <Route
@@ -87,11 +96,12 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
             }
           />
         </Routes>
-        {accountClient.mode === "mock" && <p className="banner info account-mock-note">Tài khoản v2 đang dùng mock: chỉ nhập thông tin giả, không dùng mật khẩu thật. Mock không kiểm tra mật khẩu khi đăng nhập và không lưu dữ liệu sau khi tải lại trang. Tiến trình là phản hồi mẫu, không phải kết quả tính từ bảng điểm vừa lưu.</p>}
+        {!import.meta.env.PROD && accountClient.mode === "mock" && <p className="banner info account-mock-note">Tài khoản v2 đang dùng mock: chỉ nhập thông tin giả, không dùng mật khẩu thật. Mock không kiểm tra mật khẩu khi đăng nhập và không lưu dữ liệu sau khi tải lại trang. Tiến trình, gợi ý và kiểm tra kế hoạch là phản hồi mẫu, không phải kết quả tính từ bảng điểm vừa lưu.</p>}
       </main>
       <footer className="foot">
         <div className="foot-inner">
-          <span>AI-07 · V1 dùng sinh viên giả lập. V2 lưu bảng điểm theo tài khoản; không dùng để đăng ký học phần thật.</span>
+          <span>AI-07 · Không phải hệ thống chính thức của trường. Chỉ hỗ trợ lập kế hoạch học tập.</span>
+          <Link to="/chinh-sach-du-lieu">Chính sách dữ liệu</Link>
           {/* §6.1: hiện algorithm_version để truy được nguyên nhân khi kết quả gợi ý thay đổi. */}
           {meta.state === "ok" && (
             <span className="mono" data-testid="meta">
