@@ -12,6 +12,7 @@ database luôn lấy từ `DATABASE_URL`.
 
 | Script | Đọc | Ghi | Ghi vào database |
 | --- | --- | --- | --- |
+| `build_seed.py` | `data/curricula`, `data/seed` (khoa, chủ đề, kỹ năng, thang điểm) | 9 CSV khung chương trình trong `data/seed` | Không |
 | `build_db.py` | `data/seed`, `data/synthetic` | – | Có: tạo lại bảng tham chiếu, giữ bảng người dùng |
 | `migrate.py` | `migrations/` | – | Có: nâng lược đồ lên bản mới nhất, không mất dữ liệu |
 | `new_migration.py` | `src/data/db/schema.py` | `migrations/versions/*.py` | Không: tự tạo database tạm rồi xóa |
@@ -19,6 +20,27 @@ database luôn lấy từ `DATABASE_URL`.
 | `generate_fixtures.py` | `data/seed`, `test/fixtures/seed_demo` | `test/fixtures/students/*.csv` | Không: tự tạo database tạm rồi xóa |
 | `export_schema.py` | `src/data/db/` | `data/schema/schema_postgresql.sql` | Không |
 | `export_excel.py` | database đang trỏ tới | `data/xem_du_lieu.xlsx` | Không |
+
+---
+
+## `build_seed.py` — sinh CSV khung chương trình từ gói CTĐT
+
+```bash
+python -m tools.build_seed            # kiểm mọi gói trong data/curricula rồi ghi lại CSV
+python -m tools.build_seed --check    # chỉ kiểm và so, không ghi; lệch thì thoát mã 1
+```
+
+Mỗi khung là một file `data/curricula/HUS/<curriculum_code>.json` theo định dạng gói CTĐT (hợp đồng v2 mục
+6.14), thêm `status` (`draft`, `active` hoặc `retired`). Thêm khung mới:
+
+1. Tạo file gói, `status` là `draft` cho tới khi có người thứ hai dò xong với văn bản gốc.
+2. Thêm mã khung vào **cuối** `curricula` trong `data/curricula/HUS/index.json`.
+3. Chạy `python -m tools.build_seed`, rồi `pytest`. Lỗi in ra kèm đường dẫn tới chỗ sai trong gói.
+4. Commit cả gói lẫn CSV sinh ra. Xung đột CSV khi rebase thì không sửa tay: chạy lại lệnh này.
+
+Học phần dùng chung giữa các khung phải khai báo giống nhau ở mọi gói (tên, tín chỉ, giờ học, ngôn ngữ, chủ
+đề, kỹ năng). Khoa, chủ đề, kỹ năng, thang điểm vẫn sửa tay trong `data/seed`; công cụ chỉ kiểm mã tham chiếu tới
+chúng. Văn bản dùng chung cho nhiều khung (quy chế, giả định của nhóm) ghi ở `shared_sources` của `index.json`.
 
 ---
 

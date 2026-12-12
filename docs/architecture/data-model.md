@@ -251,7 +251,8 @@ database không mất dữ liệu.
 
 | Thư mục | Nội dung |
 | --- | --- |
-| `data/seed/` | Dữ liệu chương trình đào tạo, lấy từ văn bản của trường |
+| `data/curricula/` | Gói CTĐT: mỗi khung một file JSON, lấy từ văn bản của trường (hợp đồng v2 mục 6.14) |
+| `data/seed/` | Dữ liệu tham chiếu. Các CSV về khung, ngành, học phần, tiên quyết sinh từ `data/curricula`; phần còn lại sửa tay |
 | `data/synthetic/` | Sinh viên giả lập, sinh bằng `tools/generate_synthetic.py` |
 | `test/fixtures/seed_demo/` | Một trường giả lập có thang điểm riêng, để lộ chỗ viết cứng |
 | `test/fixtures/students/` | Sinh viên kiểm thử cố định kèm đáp án |
@@ -262,6 +263,13 @@ sang `id` của bảng đích. Thứ tự nạp do `LOAD_ORDER` trong `build.py`
 
 Khối kiến thức nạp hai bước: chèn mọi khối trước, gán `parent_block_id` sau, vì khối cha và khối con nằm
 trong cùng một file.
+
+Một khung chương trình nằm trọn trong một file gói `data/curricula/HUS/<curriculum_code>.json`, đúng định dạng
+gói CTĐT của hợp đồng v2 mục 6.14, thêm `status` (`draft`, `active` hoặc `retired`). `python -m tools.build_seed`
+kiểm mọi gói rồi sinh lại `curricula.csv`, `majors.csv`, `data_sources.csv`, `courses.csv`, `curriculum_blocks.csv`,
+`curriculum_courses.csv`, `prerequisites.csv`, `course_topics.csv`, `course_skills.csv`; chạy lại ra y hệt từng
+byte, và CI so kết quả với bản đã commit. Không sửa tay các file đó: sửa gói rồi chạy lại lệnh. Thêm khung thì
+thêm file gói và thêm mã khung vào cuối `curricula` của `index.json`.
 
 ```bash
 python -m tools.build_db                      # dựng lại bảng tham chiếu từ CSV, giữ bảng người dùng

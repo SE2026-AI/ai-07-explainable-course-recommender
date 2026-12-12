@@ -1,0 +1,22 @@
+{
+  "curricula": [
+    "HUS-7480113QTD-2022",
+    "HUS-7460108-2022"
+  ],
+  "shared_sources": [
+    {
+      "code": "QD3626_2022",
+      "title": "Quy chế đào tạo đại học tại ĐHQGHN",
+      "document_number": "3626/QĐ-ĐHQGHN",
+      "issued_date": "2022-10-21",
+      "issuer": "Giám đốc ĐHQGHN",
+      "note": "Được dẫn trong 2 văn bản CTĐT; thang điểm chữ trong grade_conversions cần đối chiếu với văn bản gốc"
+    },
+    {
+      "code": "TEAM_ASSUMPTION",
+      "title": "Giả định của nhóm dự án",
+      "issuer": "Nhóm AI-07",
+      "note": "Dùng cho dữ liệu văn bản không có: kỳ dự kiến, kỹ năng và chủ đề của học phần"
+    }
+  ]
+}
