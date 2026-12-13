@@ -20,6 +20,7 @@ database luôn lấy từ `DATABASE_URL`.
 | `generate_fixtures.py` | `data/seed`, `test/fixtures/seed_demo` | `test/fixtures/students/*.csv` | Không: tự tạo database tạm rồi xóa |
 | `export_schema.py` | `src/data/db/` | `data/schema/schema_postgresql.sql` | Không |
 | `export_excel.py` | database đang trỏ tới | `data/xem_du_lieu.xlsx` | Không |
+| `import_curricula.py` | một file gói CTĐT | file gói (khi `--export`) | Có: thêm hoặc thay một khung `draft`, giữ mọi thứ khác |
 
 ---
 
@@ -63,7 +64,26 @@ python -m tools.build_db --production                      # migrate, rồi nạ
 python -m tools.build_db --production --reload-reference   # thay dữ liệu tham chiếu bằng data/seed
 ```
 
-Chi tiết: `docs/architecture/data-model.md` mục 8.
+`--reload-reference` từ chối khi database có khung mà `data/seed` không có, hoặc khung có trạng thái khác
+`data/seed` (admin đã thêm, kích hoạt hay ngừng qua API). Lệnh in danh sách đó kèm số tài khoản đang chọn từng
+khung; xuất các khung ấy về repo bằng `import_curricula --export` rồi nạp lại, hoặc thêm `--discard-admin-changes`
+nếu chắc chắn bỏ. Chi tiết: `docs/architecture/data-model.md` mục 8.
+
+---
+
+## `import_curricula.py` — nạp gói CTĐT vào database đang chạy
+
+```bash
+python -m tools.import_curricula goi.json                  # khung mới, vào trạng thái draft
+python -m tools.import_curricula goi.json --replace        # thay một khung draft đã có cùng mã
+python -m tools.import_curricula goi.json --activate       # nạp rồi kích hoạt luôn (gói đã được dò)
+python -m tools.import_curricula --export HUS-7460108-2022 goi.json   # xuất một khung ra file gói, kèm status
+```
+
+Cùng tầng dữ liệu với API admin (`src/data/curriculum_store.py`, hợp đồng v2 mục 6.14–6.15): gói sai thì in mọi
+lỗi kèm đường dẫn, không ghi gì và thoát mã 1; `status` trong file gói bị bỏ qua khi nạp. Dùng sau phát hành để
+thêm khung mà không phải nạp lại `data/seed`. Khung đã kích hoạt trên production nên được xuất về
+`data/curricula` và commit, để repo vẫn là nguồn duy nhất của dữ liệu tham chiếu.
 
 ---
 

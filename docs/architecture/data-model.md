@@ -301,6 +301,20 @@ transaction trên đúng các bảng tham chiếu (`reload_reference()` trong `b
 chiếu thì lệnh từ chối nạp lại khi thiếu `--reload-reference`, vì khung admin thêm qua API (hợp đồng v2 mục 6.14)
 không có trong `data/seed` và sẽ mất.
 
+Có `--reload-reference` mà database có khung `data/seed` không có, hoặc khung có trạng thái khác `data/seed`
+(admin đã thêm, kích hoạt, ngừng), lệnh vẫn từ chối và in danh sách các khung đó kèm số tài khoản đang chọn
+(`reference_drift()` trong `tools/build_db.py`). Nạp lại lúc đó sẽ xóa khung admin thêm và các học phần, ngành đi
+kèm, còn tài khoản đang chọn khung ấy thì trỏ vào một mã không còn tồn tại. Cách đúng là đưa khung về repo:
+`python -m tools.import_curricula --export <mã> data/curricula/HUS/<mã>.json`, thêm mã vào `index.json`, chạy
+`tools.build_seed`, commit, rồi mới nạp lại. Chỉ khi chắc chắn bỏ thay đổi của admin mới thêm
+`--discard-admin-changes`.
+
+Khung admin nhập đi qua `CurriculumStore` (`src/data/curriculum_store.py`): thêm khung mới ở trạng thái `draft`,
+thay toàn bộ một khung `draft`, kích hoạt (kiểm lại gói bằng RULES-10), ngừng, và liệt kê khung kèm
+`student_count`. Mỗi thao tác là một transaction; gói sai thì không ghi gì. Học phần đang thuộc một khung khác giữ
+nguyên tên và tín chỉ (gói khác thì báo lỗi); học phần mới, hoặc chỉ thuộc khung `draft` đang được thay, ghi theo
+gói. API admin (API-8) và `tools.import_curricula` dùng chung lớp này.
+
 ## 9. Đổi lược đồ
 
 1. Sửa `src/data/db/schema.py` — đây là nguồn sự thật duy nhất.
