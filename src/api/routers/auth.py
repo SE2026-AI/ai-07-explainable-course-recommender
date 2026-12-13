@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from datetime import UTC, datetime
+from typing import Any
 
 from fastapi import APIRouter, Body, Cookie, Depends, Request, Response
 
@@ -50,6 +52,11 @@ def _user_out(user: dict) -> UserOut:
         role=user["role"],
         created_at=user["created_at"],
     )
+
+
+def me_profile_out(profile: Mapping[str, Any]) -> MeProfileOut:
+    """Chuyển bản ghi hồ sơ từ `UserDataStore` sang schema `MeProfileOut` (§6.4 và §6.7)."""
+    return MeProfileOut(**profile)
 
 
 def _enforce_rate_limit(accounts: AccountStore, email: str, ip_hashed: str | None) -> None:
@@ -183,7 +190,7 @@ def get_me(
 ) -> MeOut:
     """GET /v2/me (mục 6.4)."""
     profile = user_store.profile(user.id)
-    profile_out = MeProfileOut(**profile) if profile is not None else None
+    profile_out = me_profile_out(profile) if profile is not None else None
     return MeOut(
         user=UserOut(
             user_id=user.user_id,

@@ -264,40 +264,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/universities/{uni}/students/{student_code}/plan/remove": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Post Plan Remove */
-        post: operations["post_plan_remove_v1_universities__uni__students__student_code__plan_remove_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/universities/{uni}/students/{student_code}/plan/undo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Post Plan Undo */
-        post: operations["post_plan_undo_v1_universities__uni__students__student_code__plan_undo_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/universities/{uni}/students/{student_code}/profile": {
         parameters: {
             query?: never;
@@ -500,7 +466,7 @@ export interface paths {
         get: operations["get_me_plan_v2_me_plans__semester__get"];
         /**
          * Tạo hoặc cập nhật kế hoạch học kỳ
-         * @description Lưu phiên bản mới của kế hoạch kỳ kế tiếp kèm `expected_version` chống ghi đè đồng thời (mục 6.11).
+         * @description Lưu phiên bản mới của kế hoạch kỳ kế tiếp kèm `version` chống ghi đè đồng thời (mục 6.11).
          */
         put: operations["put_me_plan_v2_me_plans__semester__put"];
         post?: never;
@@ -1000,11 +966,6 @@ export interface components {
             /** Text */
             text: string;
         };
-        /** HTTPValidationError */
-        HTTPValidationError: {
-            /** Detail */
-            detail?: components["schemas"]["ValidationError"][];
-        };
         /**
          * LastAttemptOut
          * @description Thông tin lần học gần nhất (mục 6.5).
@@ -1240,20 +1201,6 @@ export interface components {
             /** Plans */
             plans?: components["schemas"]["PlanSummaryV2Out"][];
         };
-        /** PlanRemoveBodyIn */
-        PlanRemoveBodyIn: {
-            /**
-             * Course Codes
-             * @description Danh sách mã học phần cần bỏ
-             */
-            course_codes?: string[];
-            /**
-             * Term
-             * @description Mã học kỳ (mặc định 20261)
-             * @default 20261
-             */
-            term: string;
-        };
         /**
          * PlanRemoveV2In
          * @description Body cho `POST /v2/me/plans/{semester}/remove` (mục 6.12).
@@ -1292,20 +1239,6 @@ export interface components {
             updated_at: string;
             /** Version */
             version: number;
-        };
-        /** PlanUndoBodyIn */
-        PlanUndoBodyIn: {
-            /**
-             * Term
-             * @description Mã học kỳ (mặc định 20261)
-             * @default 20261
-             */
-            term: string;
-            /**
-             * Undo Token
-             * @description Token hoàn tác (None nếu Quick-Undo)
-             */
-            undo_token?: string | null;
         };
         /**
          * PlanUndoV2In
@@ -1882,19 +1815,6 @@ export interface components {
             role: "student" | "admin";
             /** User Id */
             user_id: string;
-        };
-        /** ValidationError */
-        ValidationError: {
-            /** Context */
-            ctx?: Record<string, never>;
-            /** Input */
-            input?: unknown;
-            /** Location */
-            loc: (string | number)[];
-            /** Message */
-            msg: string;
-            /** Error Type */
-            type: string;
         };
     };
     responses: never;
@@ -2683,86 +2603,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    post_plan_remove_v1_universities__uni__students__student_code__plan_remove_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Actor-Student-Code"?: string;
-            };
-            path: {
-                uni: string;
-                student_code: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PlanRemoveBodyIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    post_plan_undo_v1_universities__uni__students__student_code__plan_undo_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Actor-Student-Code"?: string;
-            };
-            path: {
-                uni: string;
-                student_code: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PlanUndoBodyIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

@@ -1,15 +1,17 @@
 """Router các endpoint dữ liệu học tập và kế hoạch `/v2/me/*` (hợp đồng v2 mục 6.7–6.12)."""
 from __future__ import annotations
 
-from typing import NoReturn
+from typing import Any
 
 from fastapi import APIRouter, Depends
 
-from src.api.deps import AuthenticatedUser, current_user, get_plan_undo_service
+from src.api.deps import AuthenticatedUser, current_user, get_plan_undo_service, get_repo, get_user_store
 from src.api.errors import ApiError
+from src.api.routers.auth import me_profile_out
 from src.api.schemas.auth import MeProfileOut
 from src.api.schemas.common import V2_ERROR_RESPONSES
 from src.api.schemas.me import (
+    GraduationConditionOut,
     MeProfileUpdateIn,
     MeProgressOut,
     MeRecommendationsIn,
@@ -24,20 +26,37 @@ from src.api.schemas.plan_undo import (
     PlanUndoV2Out,
     PlanUpsertV2In,
 )
-from src.api.schemas.transcript import TranscriptIn, TranscriptRecommendationsOut
-from src.api.services.plan_undo import PlanUndoV2Service
+from src.api.schemas.transcript import (
+    TranscriptIn,
+    TranscriptOut,
+    TranscriptRecommendationIn,
+    TranscriptRecommendationsOut,
+)
+from src.api.services.plan_undo import PlanUndoV2Service, profile_required
+from src.api.services.transcript_pipeline import (
+    run_recommendation_pipeline,
+    run_transcript_pipeline,
+    transcript_value_error,
+)
+from src.data.repository import Repository
+from src.data.user_data import UNIVERSITY_CODE, ProfileRequired, UserDataStore
+from src.explain import graduation_condition_text
+from src.rules.status import graduation_conditions
+from src.rules.transcript import normalize_transcript
 
 router = APIRouter(prefix="/me", tags=["Hồ sơ & Kế hoạch v2"])
 
 
-def _not_implemented(operation: str) -> NoReturn:
-    """TODO(API-7b): Khai báo trước schema/route để sinh OpenAPI; logic nghiệp vụ sẽ nối ở API-7b."""
-    raise ApiError(
-        code="not_implemented",
-        message=f"Chức năng {operation} chưa được triển khai (API-7b).",
-        status=501,
-        details={},
-    )
+def _require_profile_and_transcript(
+    user_store: UserDataStore,
+    user_id: int,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Đọc hồ sơ và bảng điểm đã lưu; chưa chọn khung -> `409 profile_required`."""
+    profile = user_store.profile(user_id)
+    transcript = user_store.transcript(user_id) if profile is not None else None
+    if profile is None or transcript is None:
+        raise profile_required()
+    return profile, transcript
 
 
 @router.put(
@@ -50,11 +69,52 @@ def _not_implemented(operation: str) -> NoReturn:
 def put_me_profile(
     body: MeProfileUpdateIn,
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    repo: Repository = Depends(get_repo),  # noqa: B008
+    user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
 ) -> MeProfileOut:
     """PUT /v2/me/profile (mục 6.7)."""
-    _ = (body, user)
-    # TODO(API-7b): nối UserDataStore.save_profile và kiểm tra active/transcript_not_empty
-    _not_implemented("cập nhật hồ sơ")
+    curricula = repo.curricula()
+    matched = curricula[
+        (curricula["university_code"] == UNIVERSITY_CODE)
+        & (curricula["curriculum_code"] == body.curriculum_code)
+    ]
+    if matched.empty:
+        raise ApiError(
+            code="curriculum_not_found",
+            message=f"Không tìm thấy chương trình đào tạo '{body.curriculum_code}' của trường {UNIVERSITY_CODE}.",
+            status=404,
+            details={"curriculum_code": body.curriculum_code},
+        )
+
+    status = str(matched.iloc[0]["status"])
+    if status != "active":
+        raise ApiError(
+            code="curriculum_not_active",
+            message=f"Khung chương trình '{body.curriculum_code}' đang ở trạng thái '{status}', không thể chọn.",
+            status=409,
+            details={"curriculum_code": body.curriculum_code, "status": status},
+        )
+
+    with user_store.transaction() as conn:
+        current = user_store.profile(user.id, conn=conn)
+        if current is not None and str(current["curriculum_code"]) != body.curriculum_code:
+            saved_transcript = user_store.transcript(user.id, conn=conn)
+            result_count = len(saved_transcript["results"]) if saved_transcript is not None else 0
+            if result_count > 0:
+                raise ApiError(
+                    code="transcript_not_empty",
+                    message="Bạn cần xóa bảng điểm hiện tại trước khi đổi sang khung chương trình khác.",
+                    status=409,
+                    details={"results": result_count},
+                )
+        updated = user_store.save_profile(
+            user.id,
+            body.curriculum_code,
+            cohort_year=body.cohort_year,
+            conn=conn,
+        )
+
+    return me_profile_out(updated)
 
 
 @router.get(
@@ -66,11 +126,13 @@ def put_me_profile(
 )
 def get_me_transcript(
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
 ) -> SavedTranscriptOut:
     """GET /v2/me/transcript (mục 6.8)."""
-    _ = user
-    # TODO(API-7b): nối UserDataStore.transcript
-    _not_implemented("đọc bảng điểm đã lưu")
+    saved = user_store.transcript(user.id)
+    if saved is None:
+        raise profile_required()
+    return SavedTranscriptOut(**saved)
 
 
 @router.put(
@@ -83,11 +145,40 @@ def get_me_transcript(
 def put_me_transcript(
     body: TranscriptIn,
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    repo: Repository = Depends(get_repo),  # noqa: B008
+    user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
 ) -> SavedTranscriptOut:
     """PUT /v2/me/transcript (mục 6.8)."""
-    _ = (body, user)
-    # TODO(API-7b): nối normalize_transcript + UserDataStore.save_transcript
-    _not_implemented("lưu bảng điểm")
+    profile = user_store.profile(user.id)
+    if profile is None:
+        raise profile_required()
+
+    curriculum_code = str(profile["curriculum_code"])
+    curriculum = repo.curriculum(curriculum_code)
+    courses_df = repo.curriculum_courses(curriculum_code)
+    conversions = repo.grade_conversions(curriculum_code)
+
+    raw_transcript = {
+        "semesters_completed": body.semesters_completed,
+        "results": [item.to_rule_dict() for item in body.results],
+    }
+    try:
+        normalized = normalize_transcript(curriculum, courses_df, conversions, raw_transcript)
+    except ValueError as exc:
+        api_err = transcript_value_error(exc)
+        if api_err is None:
+            raise
+        raise api_err from exc
+
+    try:
+        saved = user_store.save_transcript(
+            user.id,
+            normalized["semesters_completed"],
+            normalized["results"],
+        )
+    except ProfileRequired as exc:
+        raise profile_required() from exc
+    return SavedTranscriptOut(**saved)
 
 
 @router.get(
@@ -99,11 +190,44 @@ def put_me_transcript(
 )
 def get_me_progress(
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    repo: Repository = Depends(get_repo),  # noqa: B008
+    user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
 ) -> MeProgressOut:
     """GET /v2/me/progress (mục 6.9)."""
-    _ = user
-    # TODO(API-7b): nối pipeline tiến độ và điều kiện tốt nghiệp từ bảng điểm đã lưu
-    _not_implemented("xem tiến trình học tập")
+    profile, saved_transcript = _require_profile_and_transcript(user_store, user.id)
+    curriculum_code = str(profile["curriculum_code"])
+    uni = str(profile["university_code"])
+    curriculum = repo.curriculum(curriculum_code)
+    courses_df = repo.curriculum_courses(curriculum_code)
+
+    transcript_in = TranscriptIn(
+        semesters_completed=int(saved_transcript["semesters_completed"]),
+        results=list(saved_transcript["results"]),
+    )
+    progress = run_transcript_pipeline(repo, uni, curriculum_code, curriculum, courses_df, transcript_in)
+
+    blocks_df = repo.blocks(curriculum_code)
+    passed_codes = [item.course_code for item in progress.courses if item.status == "passed"]
+    names = dict(zip(courses_df["course_code"].astype(str), courses_df["course_name"].astype(str), strict=True))
+    raw_conditions = sorted(
+        graduation_conditions(blocks_df, courses_df, passed_codes),
+        key=lambda cond: str(cond["block_code"]),
+    )
+    grad_conditions = [
+        GraduationConditionOut(
+            block_code=str(cond["block_code"]),
+            block_name=str(cond["block_name"]),
+            met=bool(cond["met"]),
+            missing_courses=[str(c) for c in cond["missing_courses"]],
+            text=graduation_condition_text(cond, names, progress.total_credits),
+        )
+        for cond in raw_conditions
+    ]
+
+    return MeProgressOut(
+        **{field: getattr(progress, field) for field in TranscriptOut.model_fields},
+        graduation_conditions=grad_conditions,
+    )
 
 
 @router.post(
@@ -116,11 +240,26 @@ def get_me_progress(
 def post_me_recommendations(
     body: MeRecommendationsIn,
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    repo: Repository = Depends(get_repo),  # noqa: B008
+    user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
 ) -> TranscriptRecommendationsOut:
     """POST /v2/me/recommendations (mục 6.10)."""
-    _ = (body, user)
-    # TODO(API-7b): nối pipeline gợi ý v2 từ bảng điểm đã lưu
-    _not_implemented("gợi ý học phần /v2")
+    profile, saved_transcript = _require_profile_and_transcript(user_store, user.id)
+    curriculum_code = str(profile["curriculum_code"])
+    uni = str(profile["university_code"])
+    curriculum = repo.curriculum(curriculum_code)
+    courses_df = repo.curriculum_courses(curriculum_code)
+
+    rec_in = TranscriptRecommendationIn(
+        semesters_completed=int(saved_transcript["semesters_completed"]),
+        results=list(saved_transcript["results"]),
+        min_credits=body.min_credits,
+        max_credits=body.max_credits,
+        skip=list(body.skip),
+        include=list(body.include),
+        weights=body.weights,
+    )
+    return run_recommendation_pipeline(repo, uni, curriculum_code, curriculum, courses_df, rec_in)
 
 
 @router.get(
@@ -132,11 +271,10 @@ def post_me_recommendations(
 )
 def get_me_plans(
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    plan_undo_svc: PlanUndoV2Service = Depends(get_plan_undo_service),  # noqa: B008
 ) -> PlanListV2Out:
     """GET /v2/me/plans (mục 6.11)."""
-    _ = user
-    # TODO(API-7b): nối UserDataStore.plans
-    _not_implemented("đọc danh sách kế hoạch")
+    return plan_undo_svc.list_plans(user.id)
 
 
 @router.get(
@@ -159,18 +297,17 @@ def get_me_plan(
     "/plans/{semester}",
     response_model=PlanDetailV2Out,
     summary="Tạo hoặc cập nhật kế hoạch học kỳ",
-    description="Lưu phiên bản mới của kế hoạch kỳ kế tiếp kèm `expected_version` chống ghi đè đồng thời (mục 6.11).",
+    description="Lưu phiên bản mới của kế hoạch kỳ kế tiếp kèm `version` chống ghi đè đồng thời (mục 6.11).",
     responses={**V2_ERROR_RESPONSES},
 )
 def put_me_plan(
     semester: int,
     body: PlanUpsertV2In,
     user: AuthenticatedUser = Depends(current_user),  # noqa: B008
+    plan_undo_svc: PlanUndoV2Service = Depends(get_plan_undo_service),  # noqa: B008
 ) -> PlanDetailV2Out:
     """PUT /v2/me/plans/{semester} (mục 6.11)."""
-    _ = (semester, body, user)
-    # TODO(API-7b): nối validate_saved_course_codes + UserDataStore.save_plan + evaluate_plan_check
-    _not_implemented("lưu kế hoạch học kỳ")
+    return plan_undo_svc.upsert_plan(user.id, semester, body)
 
 
 @router.post(

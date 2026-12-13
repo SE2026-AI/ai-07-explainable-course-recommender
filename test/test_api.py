@@ -2888,19 +2888,32 @@ def test_transcript_recommendations_weights_error_names_each_bad_key(api_client_
 
 
 # =====================================================================
-# 24. plan_undo (Feat/vt097 plan undo, #35) phải còn được đăng ký trong app thật
+# 24. Tập path /v1 khớp đúng 16 path trong hợp đồng v1 1.2.0 (đã gỡ VT-097 khỏi /v1)
 # =====================================================================
 
 
-def test_plan_undo_router_is_registered_in_app():
-    """Mọi path của `plan_undo.router` có trong app thật, để gỡ router khỏi `create_app()` không bị bỏ sót.
-
-    `test_plan_undo.py` tự dựng app riêng nên không bắt được lỗi này.
-    """
-    from src.api.routers import plan_undo
-    from src.api.version import API_VERSION
-
-    expected = {f"/{API_VERSION}{route.path}" for route in plan_undo.router.routes}
-    assert expected, "plan_undo.router không có route nào"
-    app_paths = set(create_app().openapi()["paths"])
-    assert expected <= app_paths, f"Thiếu path của plan_undo trong app: {sorted(expected - app_paths)}"
+def test_v1_openapi_paths_match_contract():
+    """App chỉ đăng ký đúng 16 path /v1 (17 thao tác) theo hợp đồng v1 1.2.0; không còn route VT-097 ở /v1."""
+    expected_v1_paths = {
+        "/v1/health": {"get"},
+        "/v1/meta": {"get"},
+        "/v1/universities": {"get"},
+        "/v1/universities/{uni}/terms": {"get"},
+        "/v1/universities/{uni}/curricula": {"get"},
+        "/v1/universities/{uni}/curricula/{curriculum_code}": {"get"},
+        "/v1/universities/{uni}/curricula/{curriculum_code}/courses": {"get"},
+        "/v1/universities/{uni}/curricula/{curriculum_code}/prerequisite-graph": {"get"},
+        "/v1/universities/{uni}/students/{student_code}/profile": {"get"},
+        "/v1/universities/{uni}/students/{student_code}/course-status": {"get"},
+        "/v1/universities/{uni}/students/{student_code}/recommendations": {"get", "post"},
+        "/v1/universities/{uni}/students/{student_code}/plan-check": {"post"},
+        "/v1/universities/{uni}/curricula/{curriculum_code}/transcript": {"post"},
+        "/v1/universities/{uni}/curricula/{curriculum_code}/recommendations": {"post"},
+        "/v1/universities/{uni}/curricula/{curriculum_code}/plan-check": {"post"},
+        "/v1/data-issues": {"get"},
+    }
+    paths = create_app().openapi()["paths"]
+    v1_paths = {p: set(ops.keys()) for p, ops in paths.items() if p.startswith("/v1/")}
+    assert len(v1_paths) == 16
+    assert sum(len(ops) for ops in v1_paths.values()) == 17
+    assert v1_paths == expected_v1_paths

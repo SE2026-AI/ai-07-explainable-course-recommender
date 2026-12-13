@@ -130,11 +130,11 @@ def test_v2_me_routes_require_authentication(v2_me_app, method: str, path: str, 
     assert "request_id" not in err
 
 
-def test_v2_me_stub_routes_validate_schema_and_return_501_when_authenticated(v2_me_app):
-    """Các route chưa nối nghiệp vụ (hồ sơ, bảng điểm, tiến trình, gợi ý, danh sách/lưu kế hoạch) trả 501."""
-    client, _, _ = _register_client(v2_me_app, prefix="stub")
+def test_v2_me_routes_validate_csrf_schema_and_execute_live(v2_me_app):
+    """Mọi endpoint `/v2/me/*` kiểm CSRF, validate schema và nối logic thật (không còn 501 stub)."""
+    client, _, _ = _register_client(v2_me_app, prefix="liveflow")
 
-    # Kiểm tra CSRF vẫn áp dụng trên các route mới
+    # Kiểm tra CSRF vẫn áp dụng trên các route `/v2/me/*`
     assert client.put("/v2/me/profile", data={"curriculum_code": CURRICULUM_HUS}).status_code == 403
     assert client.post(
         "/v2/me/recommendations",
@@ -142,7 +142,7 @@ def test_v2_me_stub_routes_validate_schema_and_return_501_when_authenticated(v2_
         headers={"Origin": "https://attacker.example"},
     ).status_code == 403
 
-    # Schema 422 hoạt động trước khi chạm 501 stub
+    # Schema 422 hoạt động trước tầng nghiệp vụ
     assert client.put("/v2/me/profile", json={"curriculum_code": CURRICULUM_HUS, "cohort_year": 1999}).status_code == 422
     assert client.post("/v2/me/recommendations", json={"min_credits": 22, "max_credits": 18}).status_code == 422
     assert client.put(
@@ -150,22 +150,53 @@ def test_v2_me_stub_routes_validate_schema_and_return_501_when_authenticated(v2_
         json={"course_codes": [f"M{i:02d}" for i in range(31)]},
     ).status_code == 422
 
-    # Hợp lệ schema -> trả 501 not_implemented theo API-7a
-    stub_calls = [
-        ("PUT", "/v2/me/profile", {"curriculum_code": CURRICULUM_HUS, "cohort_year": 2024}),
+    # Chưa chọn khung -> 409 profile_required
+    for method, path, payload in (
         ("GET", "/v2/me/transcript", None),
         ("PUT", "/v2/me/transcript", {"semesters_completed": 1, "results": []}),
         ("GET", "/v2/me/progress", None),
         ("POST", "/v2/me/recommendations", {}),
         ("GET", "/v2/me/plans", None),
-        ("PUT", "/v2/me/plans/2", {"course_codes": ["PHI1006"]}),
-    ]
-    for method, path, payload in stub_calls:
+        ("PUT", "/v2/me/plans/1", {"course_codes": ["PHI1006"]}),
+    ):
         resp = client.request(method, path, json=payload) if payload is not None else client.request(method, path)
-        assert resp.status_code == 501, f"{method} {path}: {resp.text}"
-        err = resp.json()["error"]
-        assert err["code"] == "not_implemented"
-        assert "request_id" not in err
+        assert resp.status_code == 409, f"{method} {path}: {resp.text}"
+        assert resp.json()["error"]["code"] == "profile_required"
+
+    # Chọn khung -> lưu bảng điểm -> xem tiến độ -> gợi ý -> lưu và liệt kê kế hoạch
+    r_prof = client.put("/v2/me/profile", json={"curriculum_code": CURRICULUM_HUS, "cohort_year": 2024})
+    assert r_prof.status_code == 200, r_prof.text
+    assert r_prof.json()["curriculum_code"] == CURRICULUM_HUS
+
+    r_tr_init = client.get("/v2/me/transcript")
+    assert r_tr_init.status_code == 200, r_tr_init.text
+    assert r_tr_init.json() == {"curriculum_code": CURRICULUM_HUS, "semesters_completed": 0, "results": []}
+
+    r_tr_put = client.put(
+        "/v2/me/transcript",
+        json={"semesters_completed": 1, "results": [{"course_code": "PHI1006", "semester": 1, "score": 7.5}]},
+    )
+    assert r_tr_put.status_code == 200, r_tr_put.text
+    assert r_tr_put.json()["updated_at"].endswith("+07:00")
+
+    r_prog = client.get("/v2/me/progress")
+    assert r_prog.status_code == 200, r_prog.text
+    assert "graduation_conditions" in r_prog.json()
+
+    r_rec = client.post("/v2/me/recommendations", json={})
+    assert r_rec.status_code == 200, r_rec.text
+    assert r_rec.json()["target_semester"] == 2
+    assert r_rec.json()["credit_window"]["min_credits"] == 10
+
+    r_plan = client.put("/v2/me/plans/2", json={"course_codes": ["MAT2505", "MAT2400"]})
+    assert r_plan.status_code == 200, r_plan.text
+    assert r_plan.json()["version"] == 1
+    assert r_plan.json()["course_codes"] == ["MAT2505", "MAT2400"]
+
+    r_plans = client.get("/v2/me/plans")
+    assert r_plans.status_code == 200, r_plans.text
+    assert len(r_plans.json()["plans"]) == 1
+    assert "check" not in r_plans.json()["plans"][0]
 
 
 def test_v2_me_plan_get_remove_undo_live_over_http(v2_me_app, v2_me_repo):

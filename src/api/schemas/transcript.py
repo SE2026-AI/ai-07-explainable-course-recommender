@@ -172,11 +172,8 @@ def _validate_credit_window_order(model_name: str, min_credits: int, max_credits
         )
 
 
-class TranscriptRecommendationIn(TranscriptIn):
-    """Body đầu vào cho POST /v1/universities/{uni}/curricula/{curriculum_code}/recommendations (mục 6.11).
-
-    Không nhận `limit`, `assumptions`, `swap` (extra='forbid' tự từ chối với 422 validation_error).
-    """
+class RecommendationOptionsIn(BaseModel):
+    """Các tùy chọn gợi ý theo khoảng tín chỉ dùng chung cho `/v1` (§6.11) và `/v2` (§6.10)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -187,9 +184,18 @@ class TranscriptRecommendationIn(TranscriptIn):
     weights: dict[StrictStr, _StrictFloatDict] | None = Field(default=None)
 
     @model_validator(mode="after")
-    def _check_credit_window(self) -> TranscriptRecommendationIn:
+    def _check_credit_window(self) -> RecommendationOptionsIn:
         _validate_credit_window_order(self.__class__.__name__, self.min_credits, self.max_credits)
         return self
+
+
+class TranscriptRecommendationIn(RecommendationOptionsIn, TranscriptIn):
+    """Body đầu vào cho POST /v1/universities/{uni}/curricula/{curriculum_code}/recommendations (mục 6.11).
+
+    Không nhận `limit`, `assumptions`, `swap` (extra='forbid' tự từ chối với 422 validation_error).
+    """
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class CreditWindowOut(BaseModel):

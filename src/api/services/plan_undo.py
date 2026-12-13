@@ -22,19 +22,24 @@ from src.api.errors import ApiError, validation_error
 from src.api.schemas.plan_undo import (
     PlanCheckDetailV2Out,
     PlanDetailV2Out,
+    PlanListV2Out,
     PlanRemoveV2In,
     PlanRemoveV2Out,
+    PlanSummaryV2Out,
     PlanUndoV2In,
     PlanUndoV2Out,
+    PlanUpsertV2In,
     UndoSnapshotV2Out,
 )
 from src.api.services.auth import hash_token
-from src.api.services.plan_check import evaluate_plan_check
+from src.api.services.plan_check import check_credit_window, evaluate_plan_check
 from src.data.repository import Repository
 from src.data.user_data import PlanVersionConflict, UserDataStore
 from src.rules.saved_plan import (
     SEMESTER_EDITABLE,
+    SEMESTER_FUTURE,
     SEMESTER_OUT_OF_RANGE,
+    SEMESTER_READ_ONLY,
     UNDO_REASON_CONSUMED,
     UNDO_REASON_EXPIRED,
     UNDO_REASON_NONE,
@@ -44,6 +49,7 @@ from src.rules.saved_plan import (
     next_semester,
     undo_unavailable_reason,
     validate_remove_codes,
+    validate_saved_course_codes,
 )
 from src.rules.transcript import build_student
 
@@ -65,8 +71,8 @@ def _undo_unavailable(reason: str) -> ApiError:
     )
 
 
-def _check_semester_range(semester: int) -> None:
-    """`semester` phải là số nguyên 1–12; sai → `422 validation_error` ở `semester`. Chưa cần hồ sơ."""
+def check_semester_range(semester: int) -> None:
+    """`semester` phải là số nguyên 1–12; sai -> `422 validation_error` ở `semester`. Chưa cần hồ sơ."""
     if classify_plan_semester(semester, 0) == SEMESTER_OUT_OF_RANGE:
         raise ApiError(
             code="validation_error",
@@ -76,12 +82,22 @@ def _check_semester_range(semester: int) -> None:
         )
 
 
-def _profile_required() -> ApiError:
+def profile_required() -> ApiError:
+    """Lỗi `409 profile_required` dùng chung cho mọi endpoint `/v2/me/*` khi chưa chọn khung."""
     return ApiError(
         code="profile_required",
         message="Bạn cần chọn khung chương trình đào tạo trước khi thao tác kế hoạch.",
         status=409,
         details={},
+    )
+
+
+def _plan_read_only(semester: int, target: int) -> ApiError:
+    return ApiError(
+        code="plan_read_only",
+        message=f"Kế hoạch của kỳ {semester} chỉ được đọc: chỉ sửa được kế hoạch của kỳ kế tiếp (kỳ {target}).",
+        status=409,
+        details={"semester": semester, "next_semester": target},
     )
 
 
@@ -105,22 +121,16 @@ class PlanUndoV2Service:
         cả hai trả `409 plan_read_only` (hợp đồng v2 §6.12, quy định 6). Lỗi `422` ở `semester` cho kỳ sau kỳ
         kế tiếp chỉ áp dụng cho `PUT /v2/me/plans/{semester}` (§6.11).
         """
-        _check_semester_range(semester)
+        check_semester_range(semester)
         profile = self.user_store.profile(user_id, conn=conn)
         if profile is None:
-            raise _profile_required()
+            raise profile_required()
         completed = int(profile["semesters_completed"])
         if classify_plan_semester(semester, completed) != SEMESTER_EDITABLE:
-            target = next_semester(completed)
-            raise ApiError(
-                code="plan_read_only",
-                message=f"Kế hoạch của kỳ {semester} chỉ được đọc: chỉ sửa được kế hoạch của kỳ kế tiếp (kỳ {target}).",
-                status=409,
-                details={"semester": semester, "next_semester": target},
-            )
+            raise _plan_read_only(semester, next_semester(completed))
         return profile
 
-    def _build_plan_detail(
+    def build_plan_detail(
         self,
         profile: Mapping[str, Any],
         transcript: Mapping[str, Any] | None,
@@ -165,12 +175,93 @@ class PlanUndoV2Service:
             check=check_out,
         )
 
-    def get_plan_detail(self, user_id: int, semester: int) -> PlanDetailV2Out:
-        """Đọc kế hoạch của `semester` và tính phần `check` từ bảng điểm đã lưu (mục 6.11)."""
-        _check_semester_range(semester)
+    def list_plans(self, user_id: int) -> PlanListV2Out:
+        """Trả danh sách mọi kế hoạch đã lưu của `user_id` theo thứ tự `semester` tăng dần (§6.11)."""
         profile = self.user_store.profile(user_id)
         if profile is None:
-            raise _profile_required()
+            raise profile_required()
+        completed = int(profile["semesters_completed"])
+        rows = self.user_store.plans(user_id)
+        return PlanListV2Out(
+            plans=[
+                PlanSummaryV2Out(
+                    semester=int(row["semester"]),
+                    editable=classify_plan_semester(int(row["semester"]), completed) == SEMESTER_EDITABLE,
+                    version=int(row["version"]),
+                    course_codes=list(row["course_codes"]),
+                    min_credits=row["min_credits"],
+                    max_credits=row["max_credits"],
+                    updated_at=row["updated_at"],
+                )
+                for row in rows
+            ]
+        )
+
+    def upsert_plan(self, user_id: int, semester: int, body: PlanUpsertV2In) -> PlanDetailV2Out:
+        """Tạo mới hoặc lưu phiên bản kế tiếp cho kế hoạch kỳ `semester` kèm kiểm tra tuần tự (§6.11)."""
+        check_semester_range(semester)
+
+        with self.user_store.transaction() as conn:
+            profile = self.user_store.profile(user_id, conn=conn)
+            if profile is None:
+                raise profile_required()
+
+            completed = int(profile["semesters_completed"])
+            sem_kind = classify_plan_semester(semester, completed)
+            target = next_semester(completed)
+            if sem_kind == SEMESTER_READ_ONLY:
+                raise _plan_read_only(semester, target)
+            if sem_kind == SEMESTER_FUTURE:
+                raise ApiError(
+                    code="validation_error",
+                    message="Dữ liệu gửi lên không hợp lệ.",
+                    status=422,
+                    details={"fields": {"semester": f"Chỉ sửa được kế hoạch của kỳ kế tiếp (kỳ {target})."}},
+                )
+
+            curriculum_code = str(profile["curriculum_code"])
+            curriculum = self.repo.curriculum(curriculum_code)
+            courses_df = self.repo.curriculum_courses(curriculum_code)
+            curriculum_codes = courses_df["course_code"].astype(str).tolist()
+            code_errors = validate_saved_course_codes(body.course_codes, curriculum_codes)
+            if code_errors:
+                raise ApiError(
+                    code="validation_error",
+                    message="Dữ liệu gửi lên không hợp lệ.",
+                    status=422,
+                    details={"fields": code_errors},
+                )
+
+            check_credit_window(curriculum, body.min_credits, body.max_credits)
+
+            try:
+                saved_plan = self.user_store.save_plan(
+                    user_id,
+                    semester,
+                    body.course_codes,
+                    min_credits=body.min_credits,
+                    max_credits=body.max_credits,
+                    expected_version=body.version,
+                    conn=conn,
+                )
+            except PlanVersionConflict as exc:
+                raise ApiError(
+                    code="plan_version_conflict",
+                    message="Kế hoạch đã được cập nhật ở thao tác khác.",
+                    status=409,
+                    details={"version": exc.current},
+                ) from exc
+
+            transcript = self.user_store.transcript(user_id, conn=conn)
+
+        return self.build_plan_detail(profile, transcript, saved_plan, editable=True)
+
+    def get_plan_detail(self, user_id: int, semester: int) -> PlanDetailV2Out:
+        """Đọc kế hoạch của `semester` và tính phần `check` từ bảng điểm đã lưu (mục 6.11)."""
+        check_semester_range(semester)
+        profile = self.user_store.profile(user_id)
+        if profile is None:
+            raise profile_required()
         plan = self.user_store.plan(user_id, semester)
         if plan is None:
             raise ApiError(
@@ -181,7 +272,7 @@ class PlanUndoV2Service:
             )
         transcript = self.user_store.transcript(user_id)
         editable = classify_plan_semester(semester, int(profile["semesters_completed"])) == SEMESTER_EDITABLE
-        return self._build_plan_detail(profile, transcript, plan, editable=editable)
+        return self.build_plan_detail(profile, transcript, plan, editable=editable)
 
     def remove_planned_courses(
         self,
@@ -253,7 +344,7 @@ class PlanUndoV2Service:
             )
             transcript = self.user_store.transcript(user_id, conn=conn)
 
-        plan_detail = self._build_plan_detail(profile, transcript, updated_plan, editable=True)
+        plan_detail = self.build_plan_detail(profile, transcript, updated_plan, editable=True)
         return PlanRemoveV2Out(
             plan=plan_detail,
             undo=UndoSnapshotV2Out(
@@ -315,7 +406,7 @@ class PlanUndoV2Service:
 
             transcript = self.user_store.transcript(user_id, conn=conn)
 
-        plan_detail = self._build_plan_detail(profile, transcript, restored_plan, editable=True)
+        plan_detail = self.build_plan_detail(profile, transcript, restored_plan, editable=True)
         return PlanUndoV2Out(
             plan=plan_detail,
             restored_codes=list(snap["removed_codes"]),

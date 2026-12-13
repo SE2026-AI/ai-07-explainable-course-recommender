@@ -2,17 +2,14 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 
 from src.api.schemas.auth import _to_vn_timezone
 from src.api.schemas.transcript import (
+    RecommendationOptionsIn,
     TranscriptOut,
-    _StrictFloatDict,
-    _validate_credit_window_order,
 )
-from src.recommender import DEFAULT_MIN_CREDITS, MIN_CREDITS_FLOOR
 
 
 class MeProfileUpdateIn(BaseModel):
@@ -63,18 +60,5 @@ class MeProgressOut(TranscriptOut):
     graduation_conditions: list[GraduationConditionOut] = Field(default_factory=list)
 
 
-class MeRecommendationsIn(BaseModel):
+class MeRecommendationsIn(RecommendationOptionsIn):
     """Body cho `POST /v2/me/recommendations` (mục 6.10): như §6.11 v1 nhưng bỏ `semesters_completed` và `results`."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    min_credits: StrictInt = Field(default=DEFAULT_MIN_CREDITS, ge=MIN_CREDITS_FLOOR, le=40)
-    max_credits: StrictInt | None = Field(default=None, ge=MIN_CREDITS_FLOOR, le=40)
-    skip: list[Annotated[StrictStr, Field(min_length=1, max_length=32)]] = Field(default_factory=list, max_length=200)
-    include: list[Annotated[StrictStr, Field(min_length=1, max_length=32)]] = Field(default_factory=list, max_length=200)
-    weights: dict[StrictStr, _StrictFloatDict] | None = Field(default=None)
-
-    @model_validator(mode="after")
-    def _check_credit_window(self) -> MeRecommendationsIn:
-        _validate_credit_window_order(self.__class__.__name__, self.min_credits, self.max_credits)
-        return self

@@ -16,11 +16,36 @@ import pandas as pd
 import src.recommender
 import src.rules.plan
 from src import explain
+from src.api.errors import ApiError
 from src.api.schemas.recommendations import PlanViolationOut
 from src.api.schemas.transcript import TranscriptPlanCheckIn, TranscriptWarningOut
 from src.data.repository import Repository
 
 DEFAULT_PLAN_CHECK_MIN_CREDITS = int(TranscriptPlanCheckIn.model_fields["min_credits"].default)
+
+
+def check_credit_window(
+    curriculum: Mapping[str, Any] | pd.Series,
+    min_credits: int | None,
+    max_credits: int | None,
+) -> None:
+    """Kiểm tra `min_credits` và `max_credits` không vượt `max_credits_per_term` của khung."""
+    cap = int(curriculum["max_credits_per_term"])
+    for field_name, value in (("min_credits", min_credits), ("max_credits", max_credits)):
+        if value is not None and value > cap:
+            raise ApiError(
+                code="validation_error",
+                message="Dữ liệu gửi lên không hợp lệ.",
+                status=422,
+                details={
+                    "fields": {
+                        field_name: (
+                            f"không được vượt {cap} tín chỉ, mức tối đa một học kỳ của khung, "
+                            f"nhận được {value}"
+                        )
+                    }
+                },
+            )
 
 
 @dataclass(frozen=True)
