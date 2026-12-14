@@ -270,6 +270,32 @@ describe("WEB-8: xuất và nhập file JSON", () => {
   });
 });
 
+describe("bản nháp không mất khi đổi số kỳ", () => {
+  const KEY = `ai07.transcript.${UNI}.${CODE}`;
+  const stored = () => JSON.parse(localStorage.getItem(KEY)!).results;
+
+  it("giảm kỳ rồi tăng lại: kỳ học đã lưu không bị ghi đè", async () => {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ semesters_completed: 6, results: [{ course_code: "PHI1006", semester: 5, score: 8 }] }),
+    );
+    const three = renderAt(3);
+    expect(await screen.findByLabelText("Kỳ học PHI1006")).toHaveValue("3");
+    three.unmount();
+    expect(stored()).toEqual([{ course_code: "PHI1006", semester: 5, score: 8 }]);
+    renderAt(6);
+    expect(await screen.findByLabelText("Kỳ học PHI1006")).toHaveValue("5");
+  });
+
+  it("ky=0 không xoá bản nháp đã lưu", async () => {
+    const body = { semesters_completed: 2, results: [{ course_code: "PHI1006", semester: 2, score: 8 }] };
+    localStorage.setItem(KEY, JSON.stringify(body));
+    renderAt(0);
+    await screen.findByText(/chưa học xong kỳ nào/);
+    expect(stored()).toEqual(body.results);
+  });
+});
+
 describe("transcriptDraft", () => {
   it("parseScore nhận dấu phẩy và dấu chấm, từ chối chuỗi rỗng", () => {
     expect(parseScore("7,5")).toBe(7.5);
