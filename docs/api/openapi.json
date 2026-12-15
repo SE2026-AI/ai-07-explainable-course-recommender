@@ -586,7 +586,7 @@
         "type": "object"
       },
       "CurriculumSummaryOut": {
-        "description": "Tóm tắt chương trình đào tạo.",
+        "description": "Tóm tắt chương trình đào tạo kèm khoa quản lý ngành (mục 6.13).",
         "properties": {
           "curriculum_code": {
             "title": "Curriculum Code",
@@ -606,6 +606,28 @@
               }
             ],
             "title": "Effective To Cohort"
+          },
+          "faculty_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faculty Code"
+          },
+          "faculty_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faculty Name"
           },
           "major_code": {
             "title": "Major Code",
