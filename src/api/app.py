@@ -15,7 +15,7 @@ from fastapi import FastAPI, Request
 
 from src.api.deps import dispose_repo
 from src.api.errors import register_handlers
-from src.api.routers import auth, catalog, me, plan_undo, recommendations, students, system, transcript
+from src.api.routers import auth, catalog, me, recommendations, students, system, transcript
 from src.api.serialization import CleanJSONResponse
 from src.api.services.auth import validate_startup_config, verify_v2_csrf
 from src.api.version import API_V2_VERSION, API_VERSION, CONTRACT_VERSION
@@ -68,7 +68,6 @@ def create_app() -> FastAPI:
     app.include_router(students.router, prefix=prefix)
     app.include_router(recommendations.router, prefix=prefix)
     app.include_router(transcript.router, prefix=prefix)
-    app.include_router(plan_undo.router, prefix=prefix)
 
     # Đăng ký các endpoint v2
     app.include_router(auth.router, prefix=f"/{API_V2_VERSION}")

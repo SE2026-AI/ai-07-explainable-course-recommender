@@ -6,14 +6,6 @@ from __future__ import annotations
 
 import unittest
 
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-
-from src.api.errors import register_handlers
-from src.api.routers import plan_undo
-from src.api.routers.plan_undo import undo_service
-from src.api.serialization import CleanJSONResponse
-from src.api.version import API_VERSION
 from src.rules.plan_undo import (
     PlanUndoConflictError,
     PlanUndoService,
@@ -53,10 +45,6 @@ class TestPlanUndoVT097(unittest.TestCase):
             self.base_courses[:10],
             max_credits_per_term=24,
         )
-        test_app = FastAPI(default_response_class=CleanJSONResponse)
-        register_handlers(test_app)
-        test_app.include_router(plan_undo.router, prefix=f"/{API_VERSION}")
-        self.client = TestClient(test_app, raise_server_exceptions=False)
 
     def test_tc01_unit_bva_min_valid_remove_1_course_and_undo(self) -> None:
         """TC-01 [Unit/BVA]: Biên dưới hợp lệ N=1 (min), mã môn L=3 ('ABC', min) và dt=0.0s (min)."""
@@ -267,71 +255,6 @@ class TestPlanUndoVT097(unittest.TestCase):
                 actor_student_code=self.student_code,
                 undo_token=res["undo_token"],
             )
-
-    def test_tc10_api_integration_whitespace_course_code_rejected_422(self) -> None:
-        """TC-10 [API/Integration - Negative]: Gửi course_codes chứa '   ' qua HTTP -> 422 validation_error."""
-        undo_service._plans.clear()
-        undo_service.seed_plan("HUS", "22001597", "20261", [{"course_code": "MAT3514", "credits": 3}])
-        resp = self.client.post(
-            "/v1/universities/HUS/students/22001597/plan/remove",
-            json={"term": "20261", "course_codes": ["   "]},
-            headers={"X-Actor-Student-Code": "22001597"},
-        )
-        self.assertEqual(resp.status_code, 422)
-        self.assertEqual(resp.json()["error"]["code"], "validation_error")
-
-    def test_tc11_api_quick_undo_without_token_rejects_unauthorized_actor(self) -> None:
-        """TC-11 [API/Security - Path 1 Auth]: Gọi Quick-Undo (undo_token=None) bởi SV khác -> 403 Forbidden."""
-        undo_service._plans.clear()
-        undo_service._latest_snapshot.clear()
-        undo_service._snapshots_by_token.clear()
-        undo_service.seed_plan("HUS", "22001597", "20261", [{"course_code": "MAT3514", "credits": 3}])
-        self.client.post(
-            "/v1/universities/HUS/students/22001597/plan/remove",
-            json={"term": "20261", "course_codes": ["MAT3514"]},
-            headers={"X-Actor-Student-Code": "22001597"},
-        )
-        resp = self.client.post(
-            "/v1/universities/HUS/students/22001597/plan/undo",
-            json={"term": "20261", "undo_token": None},
-            headers={"X-Actor-Student-Code": "22009999"},
-        )
-        self.assertEqual(resp.status_code, 403)
-        self.assertEqual(resp.json()["error"]["code"], "forbidden_plan_access")
-
-    def test_tc12_api_undo_by_explicit_token_rejects_cross_user_idor(self) -> None:
-        """TC-12 [API/Security - Path 2 Auth]: SV khác dùng undo_token bị lộ -> 403 Forbidden."""
-        undo_service._plans.clear()
-        undo_service._latest_snapshot.clear()
-        undo_service._snapshots_by_token.clear()
-        undo_service.seed_plan("HUS", "22001597", "20261", [{"course_code": "MAT3514", "credits": 3}])
-
-        rem_resp = self.client.post(
-            "/v1/universities/HUS/students/22001597/plan/remove",
-            json={"term": "20261", "course_codes": ["MAT3514"]},
-            headers={"X-Actor-Student-Code": "22001597"},
-        )
-        self.assertEqual(rem_resp.status_code, 200)
-        stolen_token = rem_resp.json()["undo_token"]
-
-        # Kẻ tấn công (22009999) truyền trực tiếp stolen_token vào Đường đi 2 (Explicit Token)
-        attack_resp = self.client.post(
-            "/v1/universities/HUS/students/22001597/plan/undo",
-            json={"term": "20261", "undo_token": stolen_token},
-            headers={"X-Actor-Student-Code": "22009999"},
-        )
-        self.assertEqual(attack_resp.status_code, 403)
-        self.assertEqual(attack_resp.json()["error"]["code"], "forbidden_plan_access")
-
-        # Đảm bảo token của chủ sở hữu thật vẫn chưa bị tiêu thụ (consumed=False)
-        owner_resp = self.client.post(
-            "/v1/universities/HUS/students/22001597/plan/undo",
-            json={"term": "20261", "undo_token": stolen_token},
-            headers={"X-Actor-Student-Code": "22001597"},
-        )
-        self.assertEqual(owner_resp.status_code, 200)
-        self.assertEqual(owner_resp.json()["total_credits"], 3)
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
