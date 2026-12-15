@@ -846,7 +846,7 @@ export interface components {
         };
         /**
          * CurriculumSummaryOut
-         * @description Tóm tắt chương trình đào tạo.
+         * @description Tóm tắt chương trình đào tạo kèm khoa quản lý ngành (mục 6.13).
          */
         CurriculumSummaryOut: {
             /** Curriculum Code */
@@ -855,6 +855,10 @@ export interface components {
             effective_from_cohort: number;
             /** Effective To Cohort */
             effective_to_cohort?: number | null;
+            /** Faculty Code */
+            faculty_code?: string | null;
+            /** Faculty Name */
+            faculty_name?: string | null;
             /** Major Code */
             major_code: string;
             /** Major Name */

@@ -40,8 +40,8 @@ class CurriculumBlockOut(BaseModel):
     note: str | None = None
 
 
-class CurriculumSummaryOut(BaseModel):
-    """Tóm tắt chương trình đào tạo."""
+class CurriculumBaseOut(BaseModel):
+    """Thông tin chung của chương trình đào tạo dùng cho danh sách (§6.13) và chi tiết (§6.2)."""
     curriculum_code: str
     university_code: str
     major_code: str
@@ -58,7 +58,13 @@ class CurriculumSummaryOut(BaseModel):
     status: str
 
 
-class CurriculumDetailOut(CurriculumSummaryOut):
+class CurriculumSummaryOut(CurriculumBaseOut):
+    """Tóm tắt chương trình đào tạo kèm khoa quản lý ngành (mục 6.13)."""
+    faculty_code: str | None = None
+    faculty_name: str | None = None
+
+
+class CurriculumDetailOut(CurriculumBaseOut):
     """Chi tiết chương trình đào tạo kèm cây khối kiến thức phẳng (mục 6.2)."""
     blocks: list[CurriculumBlockOut] = Field(default_factory=list)
 
