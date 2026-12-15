@@ -2398,3 +2398,9 @@ select {
 .account-metrics { display: flex; gap: 2rem; flex-wrap: wrap; }
 .danger-zone { border-left: .25rem solid #a02230; }
 .account-mock-note { margin-top: 1.5rem; font-size: .9rem; }
+
+/* Public curriculum selection and account policy. */
+.curriculum-picker { display: flex; flex-direction: column; gap: 14px; }
+.policy-consent { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.policy-consent input { width: auto; }
+.data-policy { max-width: 850px; margin: auto; }

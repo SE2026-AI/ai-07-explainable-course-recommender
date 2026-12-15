@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import type { ApiClient } from "../api/client";
 import { ApiError } from "../api/errors";
 import type { Profile, ProfileIn, SavedTranscript } from "../api/v2/types";
+import { CurriculumPicker } from "../components/CurriculumPicker";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { ProgressBar } from "../components/ProgressBar";
 import { safeReturnTo, useAccount } from "../lib/account";
@@ -21,12 +22,13 @@ export function LoginPage({ register = false }: { register?: boolean }) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const next = safeReturnTo(params.get("next"));
   if (session) return <Navigate to={next} replace />;
   async function submit(event: FormEvent) {
-    event.preventDefault(); setError(null); setBusy(true);
+    event.preventDefault(); if (register && !consent) return; setError(null); setBusy(true);
     try {
       await api[register ? "register" : "login"]({ email, password });
       setPassword(""); await refresh(); navigate(next, { replace: true });
@@ -42,6 +44,7 @@ export function LoginPage({ register = false }: { register?: boolean }) {
       <FieldError error={error} field="email" />
       <label>Mật khẩu<input type="password" autoComplete={register ? "new-password" : "current-password"} minLength={8} maxLength={128} required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
       <FieldError error={error} field="password" />
+      {register && <label className="policy-consent"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />Tôi đồng ý với <Link to="/chinh-sach-du-lieu" target="_blank" rel="noopener noreferrer">chính sách dữ liệu</Link>.</label>}
       {error !== null && <ErrorBanner error={error} />}
       {error instanceof ApiError && error.code === "too_many_attempts" && typeof error.details.retry_after_seconds === "number" && <p>Thử lại sau khoảng {error.details.retry_after_seconds} giây.</p>}
       <button className="primary" disabled={busy}>{busy ? "Đang xử lý…" : register ? "Đăng ký" : "Đăng nhập"}</button>
@@ -88,10 +91,7 @@ export function AccountPage({ client }: { client: ApiClient }) {
       <h3>Khung chương trình của tôi</h3>
       {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retry} />}
       <form onSubmit={(e) => void choose(e)}>
-        <label>Chương trình đào tạo<select required disabled={catalog.state !== "ok"} value={curriculum} onChange={(e) => setCurriculum(e.target.value)}>
-          <option value="">Chọn khung của HUS</option>
-          {catalog.state === "ok" && catalog.data.filter((c) => c.university_code === "HUS" && c.status === "active").map((c) => <option key={c.curriculum_code} value={c.curriculum_code}>{c.name} · {c.curriculum_code}</option>)}
-        </select></label>
+        {catalog.state === "ok" && <CurriculumPicker curricula={catalog.data.filter((c) => c.university_code === "HUS")} value={curriculum} onChange={setCurriculum} />}
         <FieldError error={error} field="curriculum_code" />
         <label>Khóa nhập học (không bắt buộc)<input type="number" min={2000} max={2100} step={1} value={cohort} onChange={(e) => setCohort(e.target.value)} /></label>
         <FieldError error={error} field="cohort_year" />
