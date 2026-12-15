@@ -156,8 +156,7 @@ def undo_unavailable_reason(
     4. `current_version != snapshot["version_after"]` -> `"plan_changed"`
 
     Quy ước biên 300 giây: đúng `300,0` giây (`now == expires_at`) đã tính là hết hạn để khớp điều kiện
-    `expires_at > now` của `UserDataStore.consume_undo_snapshot()`. Bản v1 (`src/rules/plan_undo.py`) dùng
-    `now > snap.expires_at` nên còn cho phép đúng `300,0` giây; v1 sẽ bị gỡ ở API-7 nên không sửa theo.
+    `expires_at > now` của `UserDataStore.consume_undo_snapshot()`.
     """
     if snapshot is None or current_version is None:
         return UNDO_REASON_NONE
