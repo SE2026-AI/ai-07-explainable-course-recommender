@@ -6,6 +6,17 @@
 - **Nhánh làm việc:** `feat/vt097-plan-undo` (tách từ baseline `main@30fd287`, ngày 06/11/2026)
 - **Trạng thái PR:** Chờ nhóm review (Không tự merge vào `main` khi chưa có review của thành viên khác).
 
+> **Cập nhật (API-7b, #92):** VT-097 của v1 đã được gỡ khỏi `main`. Router `src/api/routers/plan_undo.py`, hai route
+> `/v1/universities/{uni}/students/{student_code}/plan/remove` và `.../plan/undo`, load test `test/load_test_vt097.py`
+> và ba ca qua HTTP TC-10..TC-12 của `test/test_plan_undo.py` không còn nữa. Bỏ môn và hoàn tác nay là
+> `POST /v2/me/plans/{semester}/remove` và `.../undo` (hợp đồng v2 mục 6.12), với đủ 12 ca TC-01..TC-12 ở
+> `test/test_plan_undo_v2.py`. Phần dưới đây là bản ghi Bài tập cá nhân 3 tại commit `04ec086`: các lệnh ở mục 2 chỉ
+> chạy được trên commit đó. Trên `main`, chạy:
+>
+> ```bash
+> pytest test/test_plan_undo_v2.py test/test_v2_me_routes.py -v
+> ```
+
 ## 1. Chuỗi 3 Commits tái lập đúng vòng lặp TDD & Mutation Testing trên nhánh `feat/vt097-plan-undo`
 1. **Commit 1 (`test(vt097): add baseline plan_undo stub, mount router in create_app, and add 11 BVA tests`)**:
    - Đăng ký `plan_undo.router` vào bên trong `create_app()` của `src/api/app.py` với `prefix=prefix` (`1 file changed, 2 insertions(+), 1 deletion(-)`).
