@@ -45,7 +45,8 @@ router = APIRouter(tags=["Xác thực & Tài khoản v2"])
 _INVALID_CREDENTIALS_MESSAGE = "Email hoặc mật khẩu không đúng."
 
 
-def _user_out(user: dict) -> UserOut:
+def user_out(user: Mapping[str, Any]) -> UserOut:
+    """Chuyển bản ghi tài khoản từ `AccountStore` sang schema `UserOut`."""
     return UserOut(
         user_id=str(user["user_id"]),
         email=str(user["email"]),
@@ -104,7 +105,7 @@ def post_register(
 
     set_session_cookie(response, raw_token)
     logger.info("Đăng ký tài khoản mới thành công: %s", mask_email(user["email"]))
-    return AuthSessionOut(user=_user_out(user))
+    return AuthSessionOut(user=user_out(user))
 
 
 @router.post(
@@ -154,7 +155,7 @@ def post_login(
 
     set_session_cookie(response, raw_token)
     logger.info("Đăng nhập thành công: %s", mask_email(creds["email"]))
-    return AuthSessionOut(user=_user_out(creds))
+    return AuthSessionOut(user=user_out(creds))
 
 
 @router.post(

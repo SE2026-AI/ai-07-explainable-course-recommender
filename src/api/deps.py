@@ -17,6 +17,7 @@ from src.api.errors import ApiError
 from src.api.services.auth import SESSION_COOKIE_NAME, hash_token
 from src.api.services.plan_undo import PlanUndoV2Service
 from src.data.accounts import AccountStore
+from src.data.curriculum_store import CurriculumStore
 from src.data.repository import Repository
 from src.data.user_data import UserDataStore
 
@@ -52,6 +53,11 @@ def get_account_store(repo: Repository = Depends(get_repo)) -> AccountStore:  # 
 def get_user_store(repo: Repository = Depends(get_repo)) -> UserDataStore:  # noqa: B008
     """Trả `UserDataStore` dùng chung engine của `Repository`."""
     return UserDataStore(repo.engine)
+
+
+def get_curriculum_store(repo: Repository = Depends(get_repo)) -> CurriculumStore:  # noqa: B008
+    """Trả `CurriculumStore` dùng chung engine và tự xóa cache của `Repository` sau khi ghi."""
+    return CurriculumStore(repo.engine, after_write=repo.clear_cache)
 
 
 def get_plan_undo_service(
