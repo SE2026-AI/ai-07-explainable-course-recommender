@@ -194,7 +194,7 @@ class CurriculumStore:
                        (SELECT count(*) FROM student_profiles sp
                         WHERE sp.curriculum_code = cu.code AND sp.university_code = u.code) AS student_count
                 FROM curricula cu JOIN majors m ON m.id = cu.major_id JOIN universities u ON u.id = m.university_id
-                WHERE u.code = :u ORDER BY cu.code"""), {"u": self.university_code}).mappings().all()
+                WHERE u.code = :u ORDER BY cu.code COLLATE ucs_basic"""), {"u": self.university_code}).mappings().all()
         return [dict(r) for r in rows]
 
     def package(self, curriculum_code: str) -> dict[str, Any]:
@@ -462,7 +462,7 @@ class CurriculumStore:
                 SELECT b.code AS block_code, p.code AS parent_block_code, b.name AS block_name, b.selection_rule,
                        b.required_credits, b.counts_toward_total, b.sort_order, b.note
                 FROM curriculum_blocks b LEFT JOIN curriculum_blocks p ON p.id = b.parent_block_id
-                WHERE b.curriculum_id = :i ORDER BY b.sort_order, b.code"""), {"i": curriculum_id}).mappings():
+                WHERE b.curriculum_id = :i ORDER BY b.sort_order, b.code COLLATE ucs_basic"""), {"i": curriculum_id}).mappings():
             blocks.append({k: v for k, v in b.items() if v is not None})
         prereq: dict[str, dict[int, list[str]]] = {}
         for p in conn.execute(text("""
@@ -475,7 +475,8 @@ class CurriculumStore:
         for r in conn.execute(text("""
                 SELECT c.code AS course_code, s.code FROM curriculum_courses cc JOIN courses c ON c.id = cc.course_id
                 JOIN course_skills cs ON cs.course_id = c.id JOIN skills s ON s.id = cs.skill_id
-                WHERE cc.curriculum_id = :i ORDER BY c.code, s.code"""), {"i": curriculum_id}):
+                WHERE cc.curriculum_id = :i
+                ORDER BY c.code COLLATE ucs_basic, s.code COLLATE ucs_basic"""), {"i": curriculum_id}):
             skills.setdefault(r.course_code, []).append(r.code)
         courses = []
         for c in conn.execute(text("""
@@ -488,7 +489,7 @@ class CurriculumStore:
                 FROM curriculum_courses cc JOIN courses c ON c.id = cc.course_id
                 JOIN curriculum_blocks b ON b.id = cc.block_id
                 LEFT JOIN data_sources s ON s.id = cc.recommended_semester_source_id
-                WHERE cc.curriculum_id = :i ORDER BY cc.sort_no, c.code"""), {"i": curriculum_id}).mappings():
+                WHERE cc.curriculum_id = :i ORDER BY cc.sort_no, c.code COLLATE ucs_basic"""), {"i": curriculum_id}).mappings():
             item = {k: v for k, v in c.items() if v is not None}
             if c["course_code"] in skills:
                 item["skills"] = skills[c["course_code"]]
