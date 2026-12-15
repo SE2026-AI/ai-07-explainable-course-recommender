@@ -37,7 +37,10 @@ COOKIE_SECURE_ENV = "COOKIE_SECURE"
 
 logger = logging.getLogger(__name__)
 
-_PASSWORD_HASHER = PasswordHasher(type=Type.ID)
+# Tham số argon2id tối thiểu OWASP khuyến nghị: 19 MiB bộ nhớ, 2 vòng, 1 luồng. Mặc định của argon2-cffi (64 MiB,
+# 3 vòng, 4 luồng) làm 50 lần đăng nhập cùng lúc mất gần 4 giây trên máy 12 lõi, vì mỗi lần kiểm chiếm 64 MiB và
+# 4 luồng; mức này còn khoảng 0,5 giây. Hash cũ vẫn kiểm được: tham số nằm trong chính chuỗi hash.
+_PASSWORD_HASHER = PasswordHasher(time_cost=2, memory_cost=19 * 1024, parallelism=1, type=Type.ID)
 # Hash giả dựng sẵn để xác thực giả khi email không tồn tại, tránh lộ tài khoản qua sai lệch thời gian phản hồi.
 _DUMMY_PASSWORD_HASH = _PASSWORD_HASHER.hash("ai07-constant-time-dummy-password")
 _WRITE_METHODS = frozenset({"POST", "PUT", "DELETE", "PATCH"})

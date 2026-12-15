@@ -10,6 +10,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
+from argon2 import PasswordHasher, Type
 from fastapi import Depends
 from fastapi.testclient import TestClient
 from sqlalchemy import text
@@ -25,6 +26,7 @@ from src.api.services.auth import (
     hash_password,
     hash_token,
     mask_email,
+    needs_rehash,
     verify_dummy_password,
     verify_password,
 )
@@ -67,8 +69,11 @@ def auth_app(auth_repo):
 
 def test_password_hashing_and_token_helpers(monkeypatch: pytest.MonkeyPatch):
     hashed = hash_password("mat-khau-du-dai")
-    assert hashed.startswith("$argon2id$")
+    assert hashed.startswith("$argon2id$v=19$m=19456,t=2,p=1$"), "tham số tối thiểu OWASP cho argon2id"
     assert verify_password("mat-khau-du-dai", hashed) is True
+    # Hash dựng bằng tham số mặc định cũ (64 MiB, 3 vòng, 4 luồng) vẫn kiểm được.
+    old_hash = PasswordHasher(type=Type.ID).hash("mat-khau-du-dai")
+    assert verify_password("mat-khau-du-dai", old_hash) is True and needs_rehash(old_hash) is True
     assert verify_password("mat-khau-khac", hashed) is False
     assert verify_password("bat-ky", "khong-phai-hash") is False
     verify_dummy_password("bat-ky")
