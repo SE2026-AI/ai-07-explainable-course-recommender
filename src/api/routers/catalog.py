@@ -7,7 +7,6 @@ import pandas as pd
 from fastapi import APIRouter, Depends
 
 from src.api.deps import get_repo
-from src.api.errors import ApiError
 from src.api.schemas.catalog import (
     CourseItemOut,
     CurriculumBlockOut,
@@ -197,20 +196,8 @@ def get_prerequisite_graph(
     validate_university(repo, uni)
     validate_curriculum(repo, uni, curriculum_code)
 
-    # TODO(DATA-2): Repository.prerequisite_graph(curriculum_code) -> (nodes_df, edges_df) chưa merge.
-    # API không tự dựng đồ thị từ nguồn khác: `group_no` phải là giá trị gốc của bảng prerequisites
-    # (§6.9), nên khi chưa có hàm này thì báo lỗi rõ ràng thay vì trả dữ liệu có thể lệch.
-    if not hasattr(repo, "prerequisite_graph"):
-        raise ApiError(
-            code="internal_error",
-            message="Lỗi máy chủ nội bộ.",
-            status=500,
-            details={},
-        )
+    # `nodes` đã theo `sort_no` của khung (DATA-2); `group_no` là giá trị gốc của bảng prerequisites (§6.9).
     nodes_df, edges_df = repo.prerequisite_graph(curriculum_code)
-
-    if "sort_no" in nodes_df.columns:
-        nodes_df = nodes_df.sort_values(by="sort_no")
 
     nodes_list: list[PrerequisiteGraphNode] = []
     for _, r in nodes_df.iterrows():

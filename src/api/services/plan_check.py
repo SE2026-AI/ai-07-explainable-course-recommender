@@ -1,7 +1,8 @@
 """Dịch vụ kiểm tra kế hoạch học kỳ dùng chung cho `/v1` (`plan-check`) và `/v2` (`PlanUndoV2Service`).
 
 Tập trung một chỗ duy nhất cho:
-- Giải quyết mặc định `min_credits` (theo `TranscriptPlanCheckIn`) và `max_credits` (`min(max(20, min), cap)`).
+- Kiểm `min_credits`, `max_credits` bằng `src.recommender.credit_window()` và lấy mặc định bằng
+  `src.recommender.default_max_credits()`, đúng luật của gợi ý.
 - Tính `total_credits` qua `src.rules.plan.plan_total_credits()` (tính cả học phần không tính tốt nghiệp như `HUS1012`).
 - Gọi `src.rules.plan.check_plan()` và dựng thông điệp giải thích `violations` / `warnings`.
 """
@@ -18,10 +19,8 @@ import src.rules.plan
 from src import explain
 from src.api.errors import ApiError
 from src.api.schemas.recommendations import PlanViolationOut
-from src.api.schemas.transcript import TranscriptPlanCheckIn, TranscriptWarningOut
+from src.api.schemas.transcript import TranscriptWarningOut
 from src.data.repository import Repository
-
-DEFAULT_PLAN_CHECK_MIN_CREDITS = int(TranscriptPlanCheckIn.model_fields["min_credits"].default)
 
 
 def check_credit_window(
@@ -29,23 +28,20 @@ def check_credit_window(
     min_credits: int | None,
     max_credits: int | None,
 ) -> None:
-    """Kiểm tra `min_credits` và `max_credits` không vượt `max_credits_per_term` của khung."""
-    cap = int(curriculum["max_credits_per_term"])
-    for field_name, value in (("min_credits", min_credits), ("max_credits", max_credits)):
-        if value is not None and value > cap:
-            raise ApiError(
-                code="validation_error",
-                message="Dữ liệu gửi lên không hợp lệ.",
-                status=422,
-                details={
-                    "fields": {
-                        field_name: (
-                            f"không được vượt {cap} tín chỉ, mức tối đa một học kỳ của khung, "
-                            f"nhận được {value}"
-                        )
-                    }
-                },
-            )
+    """Kiểm khoảng tín chỉ bằng chính luật của gợi ý (`src.recommender.credit_window`).
+
+    Sai -> `422 validation_error` ở đúng trường người gọi đã gửi (`min_credits` hoặc `max_credits`).
+    """
+    try:
+        src.recommender.credit_window(min_credits, max_credits, int(curriculum["max_credits_per_term"]))
+    except ValueError as exc:
+        field, _, reason = str(exc).partition(": ")
+        raise ApiError(
+            code="validation_error",
+            message="Dữ liệu gửi lên không hợp lệ.",
+            status=422,
+            details={"fields": {field: reason}},
+        ) from exc
 
 
 @dataclass(frozen=True)
@@ -59,14 +55,6 @@ class PlanCheckEvaluation:
     valid: bool
     violations: list[PlanViolationOut]
     warnings: list[TranscriptWarningOut]
-
-
-def default_plan_check_max_credits(curriculum: Mapping[str, Any] | pd.Series, min_credits: int) -> int:
-    """Mặc định `max_credits` của plan-check: `min(max(20, min_credits), max_credits_per_term)` (§6.11–6.12)."""
-    return min(
-        max(src.recommender.DEFAULT_MAX_CREDITS, min_credits),
-        int(curriculum["max_credits_per_term"]),
-    )
 
 
 def format_warnings(raw_warnings: Any, names: Mapping[str, str]) -> list[TranscriptWarningOut]:
@@ -98,11 +86,11 @@ def evaluate_plan_check(
     max_credits: int | None = None,
 ) -> PlanCheckEvaluation:
     """Chạy lõi kiểm tra kế hoạch cho cả endpoint `/v1/.../plan-check` và dịch vụ `/v2`."""
-    resolved_min = min_credits if min_credits is not None else DEFAULT_PLAN_CHECK_MIN_CREDITS
-    resolved_max = (
-        max_credits if max_credits is not None else default_plan_check_max_credits(curriculum, resolved_min)
-    )
     cap = int(curriculum["max_credits_per_term"])
+    # Chỉ lấy mặc định, không kiểm: người gọi kiểm lúc ghi bằng `check_credit_window()`, còn kế hoạch đã lưu
+    # thì luôn phải đọc được.
+    resolved_min = src.recommender.DEFAULT_MIN_CREDITS if min_credits is None else min_credits
+    resolved_max = src.recommender.default_max_credits(resolved_min, cap) if max_credits is None else max_credits
     total_credits = src.rules.plan.plan_total_credits(courses_df, course_codes)
 
     violations_raw = src.rules.plan.check_plan(
