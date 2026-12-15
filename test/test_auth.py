@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
@@ -249,10 +250,12 @@ def test_create_admin_cli_creates_admin_who_can_login_and_access_admin(
 
     # --password phải bị ẩn khỏi docstring và --help; nhập ẩn bằng getpass là mặc định
     assert "--password" not in (create_admin_mod.__doc__ or "")
+    # Tiến trình con chạy UTF-8: trên Windows, stdout qua pipe mặc định là cp1252, in tiếng Việt sẽ lỗi.
     help_proc = subprocess.run(
         [sys.executable, "-m", "tools.create_admin", "--help"],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
         check=True,
     )
     assert "--password" not in help_proc.stdout
