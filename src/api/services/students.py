@@ -32,9 +32,18 @@ def validate_university(repo: Repository, university_code: str) -> None:
         )
 
 
-def validate_curriculum(repo: Repository, university_code: str, curriculum_code: str) -> pd.Series:
-    """Kiểm tra khung CTĐT tồn tại và thuộc trường. Nếu không -> 404 curriculum_not_found."""
+V1_VISIBLE_CURRICULUM_STATUSES = ("active", "retired")
+
+
+def visible_v1_curricula(repo: Repository) -> pd.DataFrame:
+    """Lọc danh sách khung CTĐT hiển thị trên `/v1` (`active` và `retired`, ẩn khung `draft` theo mục 6)."""
     curricula = repo.curricula()
+    return curricula[curricula["status"].isin(V1_VISIBLE_CURRICULUM_STATUSES)]
+
+
+def validate_curriculum(repo: Repository, university_code: str, curriculum_code: str) -> pd.Series:
+    """Kiểm tra khung CTĐT tồn tại, hiển thị trên `/v1` (không ở `draft`) và thuộc trường. Nếu không -> 404."""
+    curricula = visible_v1_curricula(repo)
     matched = curricula[
         (curricula["curriculum_code"] == curriculum_code)
         & (curricula["university_code"] == university_code)

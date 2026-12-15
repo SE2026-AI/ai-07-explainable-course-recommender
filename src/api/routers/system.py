@@ -12,6 +12,7 @@ from src.api.schemas.catalog import UniversityOut
 from src.api.schemas.common import ERROR_RESPONSES, ErrorResponse
 from src.api.schemas.data_issues import DataIssueItemOut, DataIssuesOut
 from src.api.schemas.meta import MetaOut
+from src.api.services.students import visible_v1_curricula
 from src.api.version import CONTRACT_VERSION
 from src.data.repository import Repository
 from src.recommender import ALGORITHM, ALGORITHM_VERSION
@@ -71,7 +72,7 @@ def get_meta(repo: Repository = Depends(get_repo)) -> MetaOut:  # noqa: B008
     """GET /v1/meta (mục 6.1)"""
     schema_version = repo.setting("schema_version")
     default_term = repo.setting("target_term_code")
-    curricula_df = repo.curricula()
+    curricula_df = visible_v1_curricula(repo)
     curriculum_codes = sorted(curricula_df["curriculum_code"].tolist())
 
     return MetaOut(

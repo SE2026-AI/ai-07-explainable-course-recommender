@@ -1,6 +1,8 @@
 """Router catalog: lịch học kỳ, khung CTĐT, học phần và sơ đồ tiên quyết của trường."""
 from __future__ import annotations
 
+from typing import Any
+
 import pandas as pd
 from fastapi import APIRouter, Depends
 
@@ -18,10 +20,32 @@ from src.api.schemas.catalog import (
     TermOut,
 )
 from src.api.schemas.common import ERROR_RESPONSES
-from src.api.services.students import validate_curriculum, validate_university
+from src.api.services.students import validate_curriculum, validate_university, visible_v1_curricula
 from src.data.repository import Repository
 
 router = APIRouter(tags=["Danh mục & Chương trình đào tạo"])
+
+
+def _common_curriculum_fields(row: pd.Series) -> dict[str, Any]:
+    """Dựng các trường chung của khung CTĐT từ dữ liệu `Repository.curricula()` (§6.2, §6.13)."""
+    return {
+        "curriculum_code": str(row["curriculum_code"]),
+        "university_code": str(row["university_code"]),
+        "major_code": str(row["major_code"]),
+        "major_name": str(row["major_name"]),
+        "name": str(row["name"]),
+        "program_type": str(row["program_type"]),
+        "effective_from_cohort": int(row["effective_from_cohort"]),
+        "effective_to_cohort": (
+            int(row["effective_to_cohort"]) if not pd.isna(row.get("effective_to_cohort")) else None
+        ),
+        "total_credits": int(row["total_credits"]),
+        "standard_semesters": int(row["standard_semesters"]),
+        "max_credits_per_term": int(row["max_credits_per_term"]),
+        "pass_score": float(row["pass_score"]),
+        "max_score": float(row["max_score"]),
+        "status": str(row["status"]),
+    }
 
 
 @router.get(
@@ -61,29 +85,18 @@ def get_terms(uni: str, repo: Repository = Depends(get_repo)) -> list[TermOut]: 
     responses={**ERROR_RESPONSES},
 )
 def get_curricula(uni: str, repo: Repository = Depends(get_repo)) -> list[CurriculumSummaryOut]:  # noqa: B008
-    """GET /v1/universities/{uni}/curricula"""
+    """GET /v1/universities/{uni}/curricula (mục 6.13)."""
     validate_university(repo, uni)
-    curricula_df = repo.curricula()
+    curricula_df = visible_v1_curricula(repo)
     matched = curricula_df[curricula_df["university_code"] == uni].sort_values(by="curriculum_code")
 
     data: list[CurriculumSummaryOut] = []
     for _, r in matched.iterrows():
         data.append(
             CurriculumSummaryOut(
-                curriculum_code=str(r["curriculum_code"]),
-                university_code=str(r["university_code"]),
-                major_code=str(r["major_code"]),
-                major_name=str(r["major_name"]),
-                name=str(r["name"]),
-                program_type="standard",
-                effective_from_cohort=int(r["effective_from_cohort"]),
-                effective_to_cohort=int(r["effective_to_cohort"]) if not pd.isna(r.get("effective_to_cohort")) else None,
-                total_credits=int(r["total_credits"]),
-                standard_semesters=int(r["standard_semesters"]),
-                max_credits_per_term=int(r["max_credits_per_term"]),
-                pass_score=float(r["pass_score"]),
-                max_score=float(r["max_score"]),
-                status=str(r["status"]),
+                **_common_curriculum_fields(r),
+                faculty_code=str(r["faculty_code"]) if not pd.isna(r.get("faculty_code")) else None,
+                faculty_name=str(r["faculty_name"]) if not pd.isna(r.get("faculty_name")) else None,
             )
         )
     return data
@@ -120,20 +133,7 @@ def get_curriculum_detail(
         )
 
     return CurriculumDetailOut(
-        curriculum_code=str(cur_info["curriculum_code"]),
-        university_code=str(cur_info["university_code"]),
-        major_code=str(cur_info["major_code"]),
-        major_name=str(cur_info["major_name"]),
-        name=str(cur_info["name"]),
-        program_type="standard",
-        effective_from_cohort=int(cur_info["effective_from_cohort"]),
-        effective_to_cohort=int(cur_info["effective_to_cohort"]) if not pd.isna(cur_info.get("effective_to_cohort")) else None,
-        total_credits=int(cur_info["total_credits"]),
-        standard_semesters=int(cur_info["standard_semesters"]),
-        max_credits_per_term=int(cur_info["max_credits_per_term"]),
-        pass_score=float(cur_info["pass_score"]),
-        max_score=float(cur_info["max_score"]),
-        status=str(cur_info["status"]),
+        **_common_curriculum_fields(cur_info),
         blocks=blocks_data,
     )
 

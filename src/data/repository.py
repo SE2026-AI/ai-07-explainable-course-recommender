@@ -221,10 +221,13 @@ class Repository:
     @_cached
     def curricula(self):
         return self._q("""SELECT cu.id AS curriculum_id, cu.code AS curriculum_code, u.code AS university_code,
-                                 m.code AS major_code, m.name AS major_name, cu.name, cu.total_credits,
+                                 m.code AS major_code, m.name AS major_name,
+                                 f.code AS faculty_code, f.name AS faculty_name,
+                                 cu.name, cu.program_type, cu.total_credits,
                                  cu.standard_semesters, cu.max_credits_per_term, g.pass_score, g.max_score,
                                  cu.effective_from_cohort, cu.effective_to_cohort, cu.status
                           FROM curricula cu JOIN majors m ON m.id = cu.major_id
+                          LEFT JOIN faculties f ON f.id = m.faculty_id
                           JOIN universities u ON u.id = m.university_id
                           JOIN grading_schemes g ON g.id = cu.grading_scheme_id ORDER BY cu.code""")
 
