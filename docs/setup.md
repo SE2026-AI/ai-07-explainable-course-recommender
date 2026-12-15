@@ -41,15 +41,24 @@ cp build/deploy/.env.example build/deploy/.env
 chmod 600 build/deploy/.env
 ```
 
-Điền `POSTGRES_PASSWORD` bằng một mật khẩu sinh ngẫu nhiên, và đặt `APP_VERSION` bằng tag hoặc commit đang
-triển khai. Các biến còn lại có giá trị mặc định dùng được.
+Điền `POSTGRES_PASSWORD` bằng một mật khẩu sinh ngẫu nhiên, `IP_HASH_KEY` bằng một khóa sinh ngẫu nhiên khác
+(`openssl rand -base64 48`), và đặt `APP_VERSION` bằng tag hoặc commit đang triển khai. Thiếu `IP_HASH_KEY` thì
+`docker compose` dừng ngay và báo tên biến. Các biến còn lại có giá trị mặc định dùng được.
 
 | Biến | Ý nghĩa |
 | --- | --- |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Tài khoản và database được tạo ở lần khởi động đầu tiên của `db` |
+| `IP_HASH_KEY` | Bắt buộc, ít nhất 32 ký tự. Khóa HMAC băm IP của các lần đăng nhập sai (hợp đồng v2 mục 2.3); mỗi môi trường một khóa |
+| `COOKIE_SECURE` | `1` (mặc định): cookie phiên chỉ gửi qua HTTPS. Chỉ đặt `0` khi thử không có TLS |
+| `WEB_ORIGIN` | Địa chỉ web, cho kiểm tra `Origin` chống CSRF. Để trống khi web và API dùng chung một tên miền |
+| `WEB_CONCURRENCY` | Số tiến trình uvicorn, mặc định 2; đặt bằng số vCPU |
+| `FORWARDED_ALLOW_IPS` | IP hoặc dải IP của reverse proxy được tin header `X-Forwarded-For`. Sai thì mọi người dùng chung một IP và giới hạn đăng nhập sai khóa tất cả |
 | `APP_VERSION` | Nhãn gắn vào tên image `ai07-api`, để biết máy chủ đang chạy phiên bản nào |
 | `API_BIND` | Địa chỉ và cổng `api` lắng nghe trên máy chủ |
 | `TZ` | Múi giờ của cả hai container |
+
+`db` khởi tạo database với locale `C.UTF-8` (`POSTGRES_INITDB_ARGS`), giống nhau trên mọi máy chủ. Thứ tự các
+danh sách mã trong API không phụ thuộc locale, vì truy vấn đã sắp bằng `COLLATE ucs_basic`.
 
 `.env` không bao giờ được commit; `.gitignore` đã chặn. Mật khẩu không nằm trong image, vì `api` nhận
 `DATABASE_URL` qua biến môi trường lúc chạy.
@@ -73,6 +82,9 @@ docker compose -f build/deploy/docker-compose.prod.yml run --rm api python -m to
 
 # 4. Khởi động API
 docker compose -f build/deploy/docker-compose.prod.yml up -d api
+
+# 5. Tạo tài khoản quản trị đầu tiên; mật khẩu nhập ẩn, không hiện trên màn hình hay trong lịch sử lệnh
+docker compose -f build/deploy/docker-compose.prod.yml run --rm api python -m tools.create_admin --email <email>
 ```
 
 Bước 3 chạy migration (`python -m tools.migrate`) rồi nạp `data/seed`. Lệnh **không bao giờ** nạp dữ liệu sinh

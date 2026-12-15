@@ -58,3 +58,40 @@ jobs:
       - name: Kiểu API sinh từ openapi.json khớp với code
         run: npm run check:api
       - run: npm run build
+  deploy:
+    # Dựng đúng như docs/setup.md mục 4 với cấu hình mẫu, rồi gọi thử API qua cổng của máy chủ.
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE: docker compose -f build/deploy/docker-compose.prod.yml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cấu hình mẫu (build/deploy/.env)
+        run: |
+          {
+            echo "POSTGRES_USER=ai07"
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
+            echo "POSTGRES_DB=course_recommender"
+            echo "IP_HASH_KEY=$(openssl rand -hex 32)"
+            echo "COOKIE_SECURE=0"
+            echo "APP_VERSION=ci"
+          } > build/deploy/.env
+      - name: Thiếu IP_HASH_KEY thì compose dừng ngay
+        run: "! IP_HASH_KEY= $COMPOSE config -q"
+      - run: $COMPOSE build api
+      - run: $COMPOSE up -d --wait db
+      - name: Migration và nạp dữ liệu chương trình đào tạo
+        run: $COMPOSE run --rm api python -m tools.build_db --production
+      - run: $COMPOSE up -d api
+      - name: API trả lời, database đúng locale, đăng ký được tài khoản v2
+        run: |
+          for i in $(seq 30); do curl -sf localhost:8000/v1/health && break; sleep 2; done
+          curl -sf localhost:8000/v1/health | grep -q '"database":"up"'
+          curl -sf localhost:8000/v1/meta | grep -q '"schema_version"'
+          $COMPOSE exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc \
+            "SELECT datcollate FROM pg_database WHERE datname = current_database()"' | grep -qx 'C.UTF-8'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/v2/auth/register \
+            -H 'Content-Type: application/json' -H 'Origin: http://localhost:8000' \
+            -d '{"email": "ci@hus.edu.vn", "password": "mat-khau-du-dai"}')" = 201
+      - name: Log của các container khi lỗi
+        if: failure()
+        run: $COMPOSE logs

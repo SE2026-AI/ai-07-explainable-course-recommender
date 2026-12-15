@@ -13,6 +13,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       TZ: ${TZ:-Asia/Ho_Chi_Minh}
       PGTZ: ${TZ:-Asia/Ho_Chi_Minh}
+      # Locale cố định cho database mới tạo, giống nhau trên mọi máy chủ. Chỉ có tác dụng ở lần khởi động đầu tiên.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
     # Không mở cổng ra ngoài: chỉ các service trong cùng network truy cập được.
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -31,6 +33,14 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      APP_ENV: production
+      # Bắt buộc: API dừng ngay lúc khởi động nếu thiếu khóa băm IP (hợp đồng v2 mục 2.3).
+      IP_HASH_KEY: ${IP_HASH_KEY:?Đặt IP_HASH_KEY (ít nhất 32 ký tự) trong build/deploy/.env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-1}
+      WEB_ORIGIN: ${WEB_ORIGIN:-}
+      # Uvicorn đọc hai biến này: số tiến trình, và IP của reverse proxy được tin header X-Forwarded-*.
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
     depends_on:
       db:
         condition: service_healthy
