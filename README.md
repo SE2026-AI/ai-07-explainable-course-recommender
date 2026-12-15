@@ -38,6 +38,13 @@ Các công cụ gợi ý thông thường chỉ trả về một danh sách mà 
 - **Kiểm tra kế hoạch học kỳ.** Khi sinh viên tự chọn một nhóm môn, hệ thống báo nếu vượt số tín chỉ tối đa hoặc có môn chưa đủ điều kiện.
 - **Xem quan hệ tiên quyết.** Một sơ đồ cho thấy môn nào mở khóa môn nào, giúp sinh viên nhìn ra những môn "then chốt".
 
+Từ v2, sinh viên có tài khoản để không phải nhập lại mỗi lần:
+
+- **Tự nhập và lưu bảng điểm.** Sinh viên chọn khung chương trình, nhập các môn đã học kèm điểm theo từng kỳ; hệ thống kiểm tra như lúc gợi ý rồi lưu lại. Tiến độ và gợi ý tính thẳng từ bảng điểm đã lưu.
+- **Lưu kế hoạch học kỳ.** Mỗi lần lưu là một phiên bản mới, có kiểm tra tín chỉ và tiên quyết. Bỏ bớt môn thì hoàn tác được trong 5 phút.
+- **Quản trị.** Quản trị viên thêm khung chương trình mới dưới dạng nháp, kích hoạt hay ngừng dùng, và đặt lại mật khẩu cho tài khoản.
+- **Quyền riêng tư.** Mật khẩu băm bằng argon2id, phiên đăng nhập bằng cookie, sinh viên tự xóa được tài khoản cùng toàn bộ dữ liệu. Không dữ liệu nào được gửi tới dịch vụ AI bên ngoài.
+
 ## Gợi ý được tạo ra như thế nào
 
 Hệ thống đi qua ba bước, mỗi bước có trách nhiệm riêng.
@@ -111,7 +118,11 @@ Hệ thống theo hướng **API-first**. Toàn bộ logic gợi ý nằm ở ba
 
 Backend là một khối duy nhất nhưng chia thành các phần độc lập: truy cập dữ liệu, luật học vụ, xếp hạng, giải thích và lớp API. Các phần nghiệp vụ không phụ thuộc vào web server, nên có thể kiểm thử riêng từng phần. Cách chia này đủ đơn giản cho một nhóm sinh viên, nhưng vẫn cho phép thay một phần, ví dụ đổi cách xếp hạng, mà không ảnh hưởng phần còn lại.
 
-Công nghệ dự kiến:
+API có hai phiên bản chạy song song. `/v1` công khai, không lưu gì: ứng dụng gửi bảng điểm, nhận gợi ý. `/v2` thêm
+tài khoản, lưu bảng điểm và kế hoạch trên server, cùng các chức năng quản trị. Hai phiên bản dùng chung tầng luật,
+xếp hạng và giải thích, nên cùng một bảng điểm luôn cho cùng một kết quả.
+
+Công nghệ:
 
 | Phần | Công nghệ |
 | --- | --- |
@@ -147,6 +158,33 @@ và chạy `npm run dev`. Vite chuyển tiếp `/v1` và `/v2` tới cổng 8000
 Chạy `python scripts/smoke_transcripts.py` để gửi bốn fixture tới tám request
 transcript/recommendation v1; mã thoát khác 0 là thất bại, kể cả 404.
 
-Backend v2 thuộc issue #62 và chưa có trong bản main dùng để phát triển này.
-Để thử giao diện tài khoản hiện tại, dùng `VITE_API_MODE=mock`; chỉ nhập dữ liệu giả.
-Xem [bằng chứng WEB-9–11](docs/ui/web-v2-account.md) và [hướng dẫn web](src/web/README.md).
+Backend `/v2` đã đủ trên `main`. Phía web, tài khoản và bảng điểm v2 đã có; kế hoạch học kỳ và trang quản trị đang
+ở PR #85 (#81). `VITE_API_MODE=mock` chạy giao diện mà không cần backend, chỉ với dữ liệu giả. Xem [bằng chứng WEB-9–11](docs/ui/web-v2-account.md) và
+[hướng dẫn web](src/web/README.md).
+
+Tạo tài khoản quản trị viên: `python -m tools.create_admin --email <email>` (mật khẩu nhập ẩn).
+
+## Kiểm thử
+
+```bash
+docker compose -f build/deploy/docker-compose.yml up -d     # PostgreSQL cho kiểm thử
+pytest                                                      # toàn bộ bộ kiểm thử backend
+ruff check .
+cd src/web && npm ci && npm test && npm run lint && npm run build
+PYTHONPATH=. python test/load_test_v2.py                    # load test /v2 có đăng nhập, 50 người dùng
+```
+
+CI chạy các bước trên ở mỗi pull request, cùng một job dựng thử `docker-compose.prod.yml` rồi gọi API.
+
+## Tài liệu
+
+| Tài liệu | Nội dung |
+| --- | --- |
+| [`docs/architecture/api-contract.md`](docs/architecture/api-contract.md) | Hợp đồng API v1 |
+| [`docs/architecture/api-contract-v2.md`](docs/architecture/api-contract-v2.md) | Hợp đồng API v2: tài khoản, bảng điểm, kế hoạch, quản trị |
+| [`docs/api/openapi.json`](docs/api/openapi.json) | OpenAPI sinh từ code, nguồn của kiểu TypeScript trong `src/web` |
+| [`docs/architecture/data-model.md`](docs/architecture/data-model.md) | Lược đồ dữ liệu và cách đọc qua `Repository` |
+| [`docs/architecture/ranking.md`](docs/architecture/ranking.md) | Sáu tiêu chí xếp hạng và cách dựng lời giải thích |
+| [`docs/architecture/README.md`](docs/architecture/README.md) | Các quyết định kỹ thuật và lý do |
+| [`docs/setup.md`](docs/setup.md) | Triển khai trên máy chủ, cập nhật, sao lưu |
+| [`src/web/README.md`](src/web/README.md) | Giao diện web |
