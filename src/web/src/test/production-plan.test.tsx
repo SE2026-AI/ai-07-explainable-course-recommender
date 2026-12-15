@@ -135,11 +135,6 @@ describe("WEB-12 saved plans", () => {
     await api.savePlan(3, { course_codes: [], version: second.plan.version });
     await expect(api.undoPlan(3, second.undo.undo_token)).rejects.toMatchObject({ code: "undo_unavailable", details: { reason: "plan_changed" } });
   });
-  it("does not silently drop an incomplete transcript when opening /goi-y directly", async () => {
-    localStorage.setItem(`ai07.transcript.HUS.${CODE}`, JSON.stringify({ semesters_completed: 2, results: [{ course_code: "MAT2505", semester: 2 }] }));
-    const recommend = vi.spyOn(publicClient, "recommendTranscript"); at(`/goi-y?uni=HUS&curriculum=${CODE}&ky=2`, await prepared());
-    await screen.findByText("Bảng điểm chưa hoàn thiện"); expect(recommend).not.toHaveBeenCalled();
-  });
   it("sends version, removal codes and undo token through live transport", async () => {
     const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async () => new Response("{}", { status: 200 })); vi.stubGlobal("fetch", fetch);
     const api = createLiveAccountClient();

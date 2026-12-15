@@ -13,7 +13,7 @@
 - Tài khoản có nút xuất JSON gồm email, hồ sơ, bảng điểm và các kế hoạch; không xuất mật khẩu hay cookie.
 - `/quan-tri`: chỉ mở giao diện cho admin. Tra email, đặt lại mật khẩu có xác nhận; danh sách khung kèm `student_count`, tải gói mới/thay gói nháp, kích hoạt/ngừng có xác nhận. `curriculum_invalid` hiển thị mọi dòng `details.errors`. Backend vẫn phải kiểm quyền độc lập.
 - Bỏ prompt `docs/prompts/WEB-9-11-v2.md` theo yêu cầu issue.
-- Bản nháp dùng thử không bị xóa khi giảm số kỳ về 0. Mở thẳng `/goi-y` với môn chưa có điểm sẽ yêu cầu sửa bảng điểm, không lặng lẽ bỏ môn.
+- Hai lỗi cũ của #46 (mất bản nháp khi đổi về 0 kỳ; /goi-y với môn đã tick nhưng chưa có điểm) không sửa ở PR này, đã chuyển sang PR 96.
 
 ## Những phụ thuộc chưa hoàn tất
 
