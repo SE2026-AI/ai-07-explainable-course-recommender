@@ -74,12 +74,17 @@ class UserDataStore:
                 yield own
 
     # ---------------- Hồ sơ ----------------
-    def profile(self, user_id, conn=None):
-        """Hồ sơ của người dùng, `None` khi chưa chọn khung."""
+    def profile(self, user_id, conn=None, for_update=False):
+        """Hồ sơ của người dùng, `None` khi chưa chọn khung.
+
+        `for_update=True` khóa dòng hồ sơ tới hết transaction của `conn`. Thao tác kiểm rồi mới ghi theo khung đang
+        chọn (đổi khung khi bảng điểm rỗng, lưu bảng điểm theo mã học phần của khung) khóa trước khi kiểm, để hai tab
+        cùng lúc đổi khung và lưu bảng điểm không lọt bảng điểm của khung cũ vào khung mới."""
+        lock = " FOR UPDATE" if for_update else ""
         with self._use(conn) as c:
-            row = c.execute(text("""SELECT university_code, curriculum_code, cohort_year, semesters_completed,
-                                           transcript_updated_at, updated_at
-                                    FROM student_profiles WHERE user_id = :u"""), {"u": user_id}).first()
+            row = c.execute(text(f"""SELECT university_code, curriculum_code, cohort_year, semesters_completed,
+                                            transcript_updated_at, updated_at
+                                     FROM student_profiles WHERE user_id = :u{lock}"""), {"u": user_id}).first()
         return None if row is None else dict(row._mapping)
 
     def save_profile(self, user_id, curriculum_code, cohort_year=None, conn=None):
@@ -119,7 +124,7 @@ class UserDataStore:
             if profile is None:
                 return None
             rows = c.execute(text("""SELECT course_code, semester, score, exempted FROM transcript_results
-                                     WHERE user_id = :u ORDER BY course_code"""), {"u": user_id}).all()
+                                     WHERE user_id = :u ORDER BY course_code COLLATE ucs_basic"""), {"u": user_id}).all()
         results = [{"course_code": r.course_code, "semester": r.semester, "exempted": True} if r.exempted
                    else {"course_code": r.course_code, "semester": r.semester, "score": _score(r.score)} for r in rows]
         return {"curriculum_code": profile["curriculum_code"], "semesters_completed": profile["semesters_completed"],

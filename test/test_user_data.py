@@ -8,7 +8,7 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 
 from src.data.db.build import build, reload_reference, scratch_build, temporary_database
 from src.data.db.schema import USER_TABLES, metadata
@@ -98,6 +98,20 @@ def test_switching_curriculum_keeps_the_semesters_and_drops_every_plan_of_the_ol
         for table in ("study_plan_versions", "plan_undo_snapshots"):
             left = c.execute(text(f"SELECT COUNT(*) FROM {table} WHERE plan_id = :p"), {"p": plan_id}).scalar()
             assert left == 0, f"{table} còn dòng của kế hoạch khung cũ"
+
+
+def test_a_locked_profile_makes_a_concurrent_transcript_save_wait(store, engine, user):
+    """`profile(for_update=True)` giữ khóa dòng hồ sơ tới hết transaction: `PUT /v2/me/profile` và `PUT
+    /v2/me/transcript` khóa trước khi kiểm, nên tab khác không lưu được bảng điểm theo khung cũ khi đang đổi khung."""
+    _with_profile(store, user)
+    with store.transaction() as conn:
+        assert store.profile(user, conn=conn, for_update=True)["curriculum_code"] == CURRICULUM
+        with engine.connect() as other:
+            other.execute(text("SET lock_timeout = '200ms'"))
+            with pytest.raises(OperationalError, match="lock"):
+                store.save_transcript(user, 1, [], conn=other)
+            other.rollback()
+    assert store.save_transcript(user, 1, [])["semesters_completed"] == 1, "khóa được nhả khi transaction kết thúc"
 
 
 def test_curriculum_user_counts(store, engine):
