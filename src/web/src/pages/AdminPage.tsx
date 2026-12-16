@@ -38,8 +38,8 @@ function AdminEditor() {
     <h2>Quản trị khung chương trình</h2>
     {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retry} />}
     {(catalog.state === "idle" || catalog.state === "loading") && <p role="status">Đang tải khung chương trình…</p>}
-    {catalog.state === "ok" && <div className="table-scroll"><table><thead><tr><th>Khung</th><th>Trạng thái</th><th>Số sinh viên</th><th>Thao tác</th></tr></thead><tbody>
-      {catalog.data.curricula.map((c) => <tr key={c.curriculum_code}><td>{c.name}<br />{c.curriculum_code}</td><td><span className={`status-tag status-${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></td><td>{c.student_count}</td><td>
+    {catalog.state === "ok" && <div className="table-scroll"><table className="admin-table"><thead><tr><th>Khung</th><th>Trạng thái</th><th>Số sinh viên</th><th>Thao tác</th></tr></thead><tbody>
+      {catalog.data.curricula.map((c) => <tr key={c.curriculum_code}><td><strong>{c.name}</strong> · ngành {c.major_code} · {c.total_credits} tín chỉ<br /><span className="mono">{c.curriculum_code}</span></td><td><span className={`status-tag status-${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></td><td>{c.student_count}</td><td>
         {c.status === "draft" && <><button disabled={busy} onClick={() => setReplace(c.curriculum_code)}>Thay gói {c.curriculum_code}</button><button disabled={busy} onClick={() => setConfirm({ curriculum: c, action: "activate" })}>Kích hoạt {c.curriculum_code}</button></>}
         {c.status === "active" && <button disabled={busy} onClick={() => setConfirm({ curriculum: c, action: "retire" })}>Ngừng {c.curriculum_code}</button>}
       </td></tr>)}

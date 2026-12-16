@@ -172,19 +172,19 @@ function PlanEditor({ semester, next, client, curriculum }: { semester: number; 
     {plan && !plan.editable && <p>{semester < next ? "Kế hoạch của kỳ đã qua chỉ được xem." : `Kỳ ${semester} chưa tới nên kế hoạch này chỉ được xem; chỉ sửa được kỳ kế tiếp (kỳ ${next}).`}</p>}
     {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retryCatalog} />}
     {(plan || editable) && <form onSubmit={save}>
-      <fieldset disabled={busy || !editable}>
+      <fieldset className="plan-editor" disabled={busy || !editable}>
         <legend>Các môn dự định học</legend>
         <ul>{codes.map((code) => <li key={code}>{names.get(code) ?? code} ({code}) <button type="button" aria-label={`Bỏ ${code}`} disabled={busy || (!!plan && dirty && plan.course_codes.includes(code))} onClick={() => {
           if (!plan || !plan.course_codes.includes(code)) setCodes((c) => c.filter((x) => x !== code));
           else void operation(async () => { const result = await api.removeCourses(semester, [code]); accept(result.plan); setUndo(result.undo); setUndoDeadline(Date.now() + UNDO_SECONDS * 1000); setNow(Date.now()); setNotice("Đã bỏ môn."); });
         }}>Bỏ môn</button></li>)}</ul>
         {dirty && plan && <p>Lưu các thay đổi trước khi bỏ một môn đã lưu.</p>}
-        <label>Thêm học phần<select value={add} disabled={catalog.state !== "ok"} onChange={(e) => setAdd(e.target.value)}>
+        <div className="plan-add"><label>Thêm học phần<select value={add} disabled={catalog.state !== "ok"} onChange={(e) => setAdd(e.target.value)}>
           <option value="">Chọn môn</option>{catalog.state === "ok" && catalog.data.courses.filter((c) => !codes.includes(c.course_code)).map((c) => <option key={c.course_code} value={c.course_code}>{c.course_name} ({c.course_code})</option>)}
         </select></label>
-        <button type="button" disabled={!add || codes.length >= 30} onClick={() => { setCodes((c) => [...c, add]); setAdd(""); }}>Thêm môn</button>
-        <label>Tín chỉ tối thiểu<input type="number" min={10} max={40} placeholder="Để trống: mặc định" value={min} onChange={(e) => setMin(e.target.value)} /></label>
-        <label>Tín chỉ tối đa<input type="number" min={min ? Number(min) : 10} max={40} placeholder="Để trống: mặc định" value={max} onChange={(e) => setMax(e.target.value)} /></label>
+        <button type="button" disabled={!add || codes.length >= 30} onClick={() => { setCodes((c) => [...c, add]); setAdd(""); }}>Thêm môn</button></div>
+        <div className="plan-credits"><label>Tín chỉ tối thiểu<input type="number" min={10} max={40} placeholder="Để trống: mặc định" value={min} onChange={(e) => setMin(e.target.value)} /></label>
+        <label>Tín chỉ tối đa<input type="number" min={min ? Number(min) : 10} max={40} placeholder="Để trống: mặc định" value={max} onChange={(e) => setMax(e.target.value)} /></label></div>
         <button className="primary">Lưu kế hoạch</button>
       </fieldset>
     </form>}
