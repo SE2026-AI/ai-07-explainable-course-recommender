@@ -39,7 +39,10 @@ test("đăng ký → bảng điểm → gợi ý → kế hoạch → đăng nh�
     await page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
     await page.getByLabel("Email", { exact: true }).fill(email);
     await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
+    // Chờ API trả lời trước khi đổi trang: goto ngay sau click sẽ hủy request đăng nhập đang gửi.
+    const login = page.waitForResponse((r) => r.url().endsWith("/v2/auth/login") && r.request().method() === "POST");
     await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+    expect((await login).status()).toBe(200);
     await page.goto("/cua-toi");
     await expect(page.getByLabel(`Điểm ${code}`, { exact: true })).toHaveValue("8");
     await page.goto("/cua-toi/ke-hoach?ky=2");
