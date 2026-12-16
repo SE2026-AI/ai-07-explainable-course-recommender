@@ -2561,3 +2561,5 @@ details.transcript-group, details.fold { display: block; }
 .policy-summary li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 .data-policy h3 { margin: 22px 0 6px; font-size: 1.02rem; }
 .data-policy p, .data-policy li { line-height: 1.6; }
+/* Gợi ý của tài khoản: trên màn hẹp, ô tổng tín chỉ và nút lưu kế hoạch vẫn ở đầu trang. */
+@media (max-width: 900px) { .split.account-recs > .controls { order: 0; } }
