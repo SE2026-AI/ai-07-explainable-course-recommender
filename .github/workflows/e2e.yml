@@ -1,0 +1,77 @@
+name: e2e
+# E2E-2 (#81): bản production của web (vite build + preview) nói chuyện với API và PostgreSQL thật,
+# không giả lập request nào ngoài bài kiểm giao diện trong e2e/production.spec.ts.
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: coursereco
+          POSTGRES_PASSWORD: coursereco
+          POSTGRES_DB: course_recommender
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U coursereco"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://coursereco:coursereco@localhost:5432/course_recommender
+      COOKIE_SECURE: "0"
+      E2E_BASE_URL: http://127.0.0.1:4173
+      E2E_ADMIN_EMAIL: admin-e2e@example.test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: src/web/package-lock.json
+      - name: Khóa băm IP và mật khẩu quản trị dùng một lần cho lần chạy này
+        run: |
+          key=$(openssl rand -hex 32); password=$(openssl rand -hex 16)
+          echo "::add-mask::$key"; echo "::add-mask::$password"
+          echo "IP_HASH_KEY=$key" >> "$GITHUB_ENV"
+          echo "E2E_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+      - run: pip install -r requirements.txt
+      - name: Migration, dữ liệu chương trình đào tạo và tài khoản quản trị
+        run: |
+          python -m tools.build_db --production
+          python -m tools.create_admin --email "$E2E_ADMIN_EMAIL" --password "$E2E_ADMIN_PASSWORD"
+      - name: Chạy API
+        run: |
+          nohup uvicorn src.api.main:app --host 127.0.0.1 --port 8000 > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 30); do curl -sf 127.0.0.1:8000/v1/health && break; sleep 1; done
+          curl -sf 127.0.0.1:8000/v1/health | grep -q '"database":"up"'
+      - name: Dựng web bản production và chạy vite preview (proxy /v1, /v2 giữ nguyên Host như production)
+        working-directory: src/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+          nohup npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/web.log" 2>&1 &
+          for i in $(seq 30); do curl -sf "$E2E_BASE_URL" > /dev/null && break; sleep 1; done
+          curl -sf "$E2E_BASE_URL/v1/health" | grep -q '"database":"up"'
+      - name: Playwright
+        working-directory: src/web
+        run: npm run test:e2e
+      - name: Báo cáo Playwright khi lỗi
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright
+          path: |
+            src/web/playwright-report
+            src/web/test-results
+          retention-days: 7
+      - name: Log của API và web khi lỗi
+        if: failure()
+        run: cat "$RUNNER_TEMP/api.log" "$RUNNER_TEMP/web.log"
