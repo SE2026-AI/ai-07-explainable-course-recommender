@@ -23,7 +23,7 @@ type Options = Omit<TranscriptRecommendationBody, "semesters_completed" | "resul
 const WEIGHTS = WEIGHT_KEYS.filter((k) => k !== "interest");
 
 const NOT_SELECTED_LABEL: Record<string, string> = {
-  skipped: "Bạn chọn chưa học kỳ này",
+  skipped: "Bạn để lại kỳ sau",
   block_full: "Khối tự chọn đã đủ tín chỉ",
   credit_budget: "Vượt số tín chỉ tối đa",
 };
@@ -139,13 +139,10 @@ function TranscriptRecs({
         <form className="panel controls sticky" onSubmit={apply}>
           <div className="controls-head">
             <IconSliders />
-            <div>
-              <h2>Điều chỉnh</h2>
-              <p className="hint">Đổi khoảng tín chỉ hoặc trọng số rồi bấm Áp dụng.</p>
-            </div>
+            <h2>Điều chỉnh</h2>
           </div>
           <label>
-            Tín chỉ tối thiểu (từ 10)
+            Tín chỉ tối thiểu
             <input
               type="number"
               min={10}
@@ -198,7 +195,7 @@ function TranscriptRecs({
               Áp dụng
             </button>
             <button type="button" className="secondary" onClick={reset}>
-              Về mặc định
+              Đặt lại
             </button>
           </div>
         </form>
@@ -322,8 +319,7 @@ export function Results({
     <>
       {data.what_if && (
         <p className="banner warn" role="status">
-          Đang xem <strong>kịch bản giả định</strong> với các môn bạn chọn học hoặc chưa học. Bảng điểm không bị thay
-          đổi.
+          Đang xem <strong>kịch bản giả định</strong> theo các môn bạn đánh dấu. Bảng điểm không thay đổi.
         </p>
       )}
       {warnings.length > 0 && (
@@ -341,7 +337,7 @@ export function Results({
         <div className="panel-head">
           <h2>Gợi ý cho kỳ {data.target_semester}</h2>
           <p>
-            {items.length} / {data.candidate_count} môn học được · thuật toán {data.algorithm_version}
+            {items.length} trong {data.candidate_count} môn đủ điều kiện
           </p>
         </div>
         <p className="rec-summary" data-testid="credit-window">
@@ -364,12 +360,27 @@ export function Results({
                     </div>
                   </div>
                   <div className="score-box">
-                    <span className="score">{vn(it.score, 4)}</span>
-                    <ScoreCheck reasons={it.reasons ?? []} score={it.score} />
+                    <span className="score">{vn(it.score, 2)}</span>
+                    <span className="score-label">điểm</span>
                   </div>
                 </div>
-                <ReasonList reasons={it.reasons ?? []} score={it.score} />
-                <div className="row">
+                {(it.reasons ?? []).length > 0 && (
+                  <ul className="reason-chips" aria-label={`Lý do gợi ý ${it.course_code}`}>
+                    {(it.reasons ?? []).map((r, i) => (
+                      <li key={`${r.code}-${i}`} className={`reason-${r.code}`}>
+                        {reasonLabel(r.code)} <span className="mono">+{vn(r.contribution, 2)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="rec-foot">
+                  <details className="rec-why">
+                    <summary>Vì sao gợi ý môn này</summary>
+                    <ReasonList reasons={it.reasons ?? []} score={it.score} />
+                    <p className="hint">
+                      Điểm {vn(it.score, 4)} <ScoreCheck reasons={it.reasons ?? []} score={it.score} />
+                    </p>
+                  </details>
                   {include.includes(it.course_code) ? (
                     <button type="button" className="ghost small" onClick={() => onUnset(it.course_code)}>
                       Bỏ chọn học
@@ -386,24 +397,26 @@ export function Results({
         )}
       </section>
 
-      <section className="panel">
-        <div className="panel-head">
-          <h2>Học được nhưng chưa xếp</h2>
-          <p>{not_selected.length} học phần</p>
-        </div>
-        {not_selected.length === 0 && <p className="muted">Mọi môn học được đều đã vào danh sách gợi ý.</p>}
+      <details className="panel fold" open={groups.some(([reason]) => reason === "skipped")}>
+        <summary>
+          <h2>Đủ điều kiện nhưng chưa xếp</h2>
+          <span className="count">{not_selected.length}</span>
+        </summary>
+        {not_selected.length === 0 && <p className="muted">Mọi môn đủ điều kiện đều đã có trong danh sách gợi ý.</p>}
         {groups.map(([reason, list]) => (
-          <details key={reason} className="why-group" open>
-            <summary>
+          <div key={reason} className="fold-group">
+            <h3>
               {NOT_SELECTED_LABEL[reason] ?? reason} <span className="count">{list.length}</span>
-            </summary>
+            </h3>
             <ul className="course-list compact">
               {list.map((c) => (
                 <li key={c.course_code}>
-                  <span className="mono">{c.course_code}</span> {c.text}{" "}
+                  <span>
+                    <span className="mono">{c.course_code}</span> {c.text}
+                  </span>
                   {reason === "skipped" ? (
                     <button type="button" className="ghost small" onClick={() => onUnset(c.course_code)}>
-                      Bỏ chọn chưa học
+                      Đưa lại vào gợi ý
                     </button>
                   ) : (
                     <button type="button" className="secondary small" onClick={() => onInclude(c.course_code)}>
@@ -413,29 +426,31 @@ export function Results({
                 </li>
               ))}
             </ul>
-          </details>
+          </div>
         ))}
-      </section>
+      </details>
 
-      <section className="panel">
-        <div className="panel-head">
-          <h2>Chưa học được hoặc đã xong</h2>
-          <p>{not_eligible.length} học phần</p>
-        </div>
+      <details className="panel fold">
+        <summary>
+          <h2>Chưa đủ điều kiện hoặc đã đạt</h2>
+          <span className="count">{not_eligible.length}</span>
+        </summary>
         <ul className="course-list compact">
           {not_eligible.map((c) => (
             <li key={c.course_code}>
-              <span className="mono">{c.course_code}</span> {c.text ?? c.course_name}
-              {c.missing_prerequisites && c.missing_prerequisites.length > 0 && (
-                <span className="hint">
-                  {" "}
-                  · còn thiếu <Prerequisites groups={c.missing_prerequisites} />
-                </span>
-              )}
+              <span>
+                <span className="mono">{c.course_code}</span> {c.text ?? c.course_name}
+                {c.missing_prerequisites && c.missing_prerequisites.length > 0 && (
+                  <span className="hint">
+                    {" "}
+                    · còn thiếu <Prerequisites groups={c.missing_prerequisites} />
+                  </span>
+                )}
+              </span>
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </>
   );
 }

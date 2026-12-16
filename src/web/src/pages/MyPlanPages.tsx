@@ -62,31 +62,42 @@ export function MyRecommendationsPage() {
       if (e instanceof ApiError && e.code === "plan_version_conflict") setOverwrite(null);
     } finally { setBusy(false); }
   }
-  return <div className="account-page">
-    <section className="panel"><h2>Gợi ý kỳ tới của tôi</h2>
-      <p className="row"><Link to="/cua-toi">Sửa bảng điểm đã lưu</Link><Link to="/cua-toi/ke-hoach">Kế hoạch học kỳ</Link></p>
-      <form className="row" onSubmit={(e) => {
+  const target = result.state === "ok" ? result.data.target_semester : null;
+  return <div className="split account-recs">
+    <aside className="panel controls sticky">
+      <h2>{target ? `Kỳ ${target}` : "Kỳ tới"}</h2>
+      {result.state === "ok" && <div className="plan-action">
+        {items.length > 0 ? <>
+          <p className="plan-figure"><strong>{result.data.credit_window.total_credits}</strong> tín chỉ</p>
+          <p className="plan-figure-meta">{items.length} môn được gợi ý</p>
+        </> : <p>Chưa có môn nào phù hợp với bảng điểm và khoảng tín chỉ này.</p>}
+        <button className="primary" disabled={busy || !items.length} onClick={() => void save()}>Lưu làm kế hoạch kỳ {target}</button>
+        {overwrite && <div role="alertdialog" aria-label="Thay kế hoạch hiện tại" className="confirm-box">
+          <p>Kỳ {target} đã có kế hoạch. Lưu danh sách này sẽ thay các môn đang có.</p>
+          <div className="row">
+            <button disabled={busy} onClick={() => void save(true)}>Thay kế hoạch</button>
+            <button className="ghost" disabled={busy} onClick={() => setOverwrite(null)}>Giữ kế hoạch hiện tại</button>
+          </div>
+        </div>}
+        {error !== null && <ErrorBanner error={error} />}
+      </div>}
+      <form className="credit-form" onSubmit={(e) => {
         e.preventDefault(); setOverwrite(null);
         setOpts((o) => ({ skip: o.skip, include: o.include, ...(min.trim() ? { min_credits: Number(min) } : {}), ...(max.trim() ? { max_credits: Number(max) } : {}) }));
       }}>
         <label>Tín chỉ tối thiểu<input type="number" min={10} max={40} placeholder={window ? String(window.min_credits) : ""} value={min} onChange={(e) => setMin(e.target.value)} /></label>
         <label>Tín chỉ tối đa<input type="number" min={min ? Number(min) : 10} max={40} placeholder={window ? String(window.max_credits) : ""} value={max} onChange={(e) => setMax(e.target.value)} /></label>
-        <button>Áp dụng</button>
-        <button type="button" className="ghost" onClick={() => { setMin(""); setMax(""); setOverwrite(null); setOpts({ skip: [], include: [] }); }}>Đặt lại</button>
+        <div className="row controls-actions">
+          <button className="secondary">Áp dụng</button>
+          <button type="button" className="ghost" onClick={() => { setMin(""); setMax(""); setOverwrite(null); setOpts({ skip: [], include: [] }); }}>Đặt lại</button>
+        </div>
       </form>
-      {result.state === "ok" && <div className="plan-action">
-        <p>{items.length > 0 ? `Kỳ ${result.data.target_semester}: ${items.length} môn, ${result.data.credit_window.total_credits} tín chỉ.` : "Chưa có môn nào phù hợp với bảng điểm và khoảng tín chỉ này."}</p>
-        <button className="primary" disabled={busy || !items.length} onClick={() => void save()}>Dùng danh sách gợi ý làm kế hoạch</button>
-        {overwrite && <div role="alertdialog" aria-label="Thay kế hoạch hiện tại"><p>Kỳ này đã có kế hoạch. Thay bằng danh sách gợi ý sẽ ghi đè các môn đang lưu.</p>
-          <button disabled={busy} onClick={() => void save(true)}>Xác nhận thay kế hoạch</button>
-          <button disabled={busy} onClick={() => setOverwrite(null)}>Giữ kế hoạch hiện tại</button>
-        </div>}
-        {error !== null && <ErrorBanner error={error} />}
-      </div>}
-    </section>
-    {result.state === "loading" && <p role="status">Đang tính gợi ý…</p>}
-    {result.state === "error" && <ErrorBanner error={result.error} onRetry={retry} />}
-    {result.state === "ok" && <Results data={result.data} include={opts.include} onSkip={choose("skip")} onInclude={choose("include")} onUnset={unset} />}
+    </aside>
+    <div className="results">
+      {result.state === "loading" && <p role="status">Đang tính gợi ý…</p>}
+      {result.state === "error" && <ErrorBanner error={result.error} onRetry={retry} />}
+      {result.state === "ok" && <Results data={result.data} include={opts.include} onSkip={choose("skip")} onInclude={choose("include")} onUnset={unset} />}
+    </div>
   </div>;
 }
 
@@ -137,7 +148,7 @@ function PlanEditor({ semester, next, client, curriculum }: { semester: number; 
   }, [undo]);
   const seconds = undo ? Math.max(0, Math.ceil((undoDeadline - now) / 1000)) : 0;
   const editable = plan ? plan.editable : semester === next;
-  const names = new Map(catalog.state === "ok" ? catalog.data.courses.map((c) => [c.course_code, c.course_name]) : []);
+  const byCode = new Map(catalog.state === "ok" ? catalog.data.courses.map((c) => [c.course_code, c]) : []);
   const dirty = JSON.stringify(codes) !== JSON.stringify(plan?.course_codes ?? []) || min !== (plan?.min_credits?.toString() ?? "") || max !== (plan?.max_credits?.toString() ?? "");
   async function operation(action: () => Promise<void>) {
     setBusy(true); setError(null); setNotice("");
@@ -146,7 +157,7 @@ function PlanEditor({ semester, next, client, curriculum }: { semester: number; 
       setError(e);
       if (e instanceof ApiError && e.code === "plan_version_conflict") {
         setUndo(null);
-        try { accept(await api.plan(semester)); setNotice("Kế hoạch đã được sửa ở tab khác. Đã tải bản mới nhất; hãy kiểm tra lại trước khi sửa."); }
+        try { accept(await api.plan(semester)); setNotice("Kế hoạch vừa được sửa ở nơi khác. Đã tải bản mới nhất, hãy xem lại trước khi sửa tiếp."); }
         catch (reloadError) { setError(reloadError); retry(); }
       }
       if (e instanceof ApiError && e.code === "undo_unavailable") { setUndo(null); retry(); }
@@ -162,39 +173,60 @@ function PlanEditor({ semester, next, client, curriculum }: { semester: number; 
   }
   if (loaded.state === "error") return <ErrorBanner error={loaded.error} onRetry={retry} />;
   if (loaded.state !== "ok") return <p role="status">Đang tải kế hoạch…</p>;
-  return <section className="panel">
-    <h2>Kế hoạch học kỳ {semester}</h2><Link to="/cua-toi/goi-y">Xem gợi ý kỳ tới</Link>
-    {list.state === "ok" && <nav aria-label="Kế hoạch các kỳ" className="row">{semesterLinks(list.data.plans ?? [], next).map((k) =>
-      <Link key={k} className="button-link" aria-current={k === semester ? "page" : undefined} to={`/cua-toi/ke-hoach?ky=${k}`}>Kỳ {k}{k === next ? " (kỳ kế tiếp)" : ""}</Link>)}</nav>}
-    {!plan && editable && <p>Chưa có kế hoạch. Thêm môn hoặc dùng danh sách gợi ý để bắt đầu.</p>}
-    {!plan && !editable && <p role="status">{semester < next ? `Kỳ ${semester} đã qua và không có kế hoạch đã lưu.` : `Kỳ ${semester} chưa tới. Chỉ lập được kế hoạch cho kỳ kế tiếp (kỳ ${next}).`}{" "}
-      {next <= MAX_SEMESTER && <Link to={`/cua-toi/ke-hoach?ky=${next}`}>Mở kế hoạch kỳ {next}</Link>}</p>}
-    {plan && !plan.editable && <p>{semester < next ? "Kế hoạch của kỳ đã qua chỉ được xem." : `Kỳ ${semester} chưa tới nên kế hoạch này chỉ được xem; chỉ sửa được kỳ kế tiếp (kỳ ${next}).`}</p>}
-    {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retryCatalog} />}
-    {(plan || editable) && <form onSubmit={save}>
-      <fieldset className="plan-editor" disabled={busy || !editable}>
-        <legend>Các môn dự định học</legend>
-        <ul>{codes.map((code) => <li key={code}>{names.get(code) ?? code} ({code}) <button type="button" aria-label={`Bỏ ${code}`} disabled={busy || (!!plan && dirty && plan.course_codes.includes(code))} onClick={() => {
-          if (!plan || !plan.course_codes.includes(code)) setCodes((c) => c.filter((x) => x !== code));
-          else void operation(async () => { const result = await api.removeCourses(semester, [code]); accept(result.plan); setUndo(result.undo); setUndoDeadline(Date.now() + UNDO_SECONDS * 1000); setNow(Date.now()); setNotice("Đã bỏ môn."); });
-        }}>Bỏ môn</button></li>)}</ul>
-        {dirty && plan && <p>Lưu các thay đổi trước khi bỏ một môn đã lưu.</p>}
-        <div className="plan-add"><label>Thêm học phần<select value={add} disabled={catalog.state !== "ok"} onChange={(e) => setAdd(e.target.value)}>
-          <option value="">Chọn môn</option>{catalog.state === "ok" && catalog.data.courses.filter((c) => !codes.includes(c.course_code)).map((c) => <option key={c.course_code} value={c.course_code}>{c.course_name} ({c.course_code})</option>)}
-        </select></label>
-        <button type="button" disabled={!add || codes.length >= 30} onClick={() => { setCodes((c) => [...c, add]); setAdd(""); }}>Thêm môn</button></div>
-        <div className="plan-credits"><label>Tín chỉ tối thiểu<input type="number" min={10} max={40} placeholder="Để trống: mặc định" value={min} onChange={(e) => setMin(e.target.value)} /></label>
-        <label>Tín chỉ tối đa<input type="number" min={min ? Number(min) : 10} max={40} placeholder="Để trống: mặc định" value={max} onChange={(e) => setMax(e.target.value)} /></label></div>
-        <button className="primary">Lưu kế hoạch</button>
-      </fieldset>
-    </form>}
-    {undo && <div className="banner info"><p>{seconds > 0 ? `Còn ${seconds} giây để hoàn tác.` : "Đã hết thời gian hoàn tác."}</p>
-      <button disabled={busy || seconds === 0 || dirty} onClick={() => void operation(async () => { const result = await api.undoPlan(semester, undo.undo_token); accept(result.plan); setUndo(null); setNotice("Đã hoàn tác bỏ môn."); })}>Hoàn tác bỏ môn</button>
+  const chosenCredits = codes.reduce((sum, code) => sum + (byCode.get(code)?.credits ?? 0), 0);
+  const status = editable ? (plan ? "Kỳ tới, có thể chỉnh sửa." : "Chưa có kế hoạch cho kỳ này.")
+    : plan ? (semester < next ? "Kỳ đã qua, kế hoạch chỉ để xem." : `Chưa tới kỳ này nên chỉ xem được; kỳ sửa được là kỳ ${next}.`) : "";
+  return <div className="account-page">
+    <section className="panel">
+      <div className="panel-head">
+        <div><h2>Kế hoạch học kỳ {semester}</h2>{status && <p className="muted">{status}</p>}</div>
+        {list.state === "ok" && <nav aria-label="Kế hoạch các kỳ" className="semester-tabs">{semesterLinks(list.data.plans ?? [], next).map((k) =>
+          <Link key={k} aria-current={k === semester ? "page" : undefined} to={`/cua-toi/ke-hoach?ky=${k}`}>Kỳ {k}{k === next ? " · kỳ tới" : ""}</Link>)}</nav>}
+      </div>
+      {!plan && !editable && <p role="status">{semester < next ? `Kỳ ${semester} đã qua và không có kế hoạch đã lưu.` : `Kỳ ${semester} chưa tới. Chỉ lập được kế hoạch cho kỳ kế tiếp (kỳ ${next}).`}{" "}
+        {next <= MAX_SEMESTER && <Link to={`/cua-toi/ke-hoach?ky=${next}`}>Mở kế hoạch kỳ {next}</Link>}</p>}
+      {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retryCatalog} />}
+    </section>
+    {undo && <div className="banner info undo-bar">
+      <span>{seconds > 0 ? `Còn ${seconds} giây để hoàn tác.` : "Đã hết thời gian hoàn tác."}</span>
+      <button className="secondary small" disabled={busy || seconds === 0 || dirty} onClick={() => void operation(async () => { const result = await api.undoPlan(semester, undo.undo_token); accept(result.plan); setUndo(null); setNotice("Đã hoàn tác bỏ môn."); })}>Hoàn tác</button>
     </div>}
-    {plan && <section aria-label="Kiểm tra kế hoạch"><h3>Kiểm tra kế hoạch đã lưu</h3>
-      <p>{plan.check.total_credits} tín chỉ · {plan.check.valid ? "Hợp lệ" : "Cần điều chỉnh"}</p>
-      <ul>{(plan.check.violations ?? []).map((v, i) => <li key={i}>{v.text}</li>)}{(plan.check.warnings ?? []).map((w, i) => <li key={`w${i}`}>{w.text}</li>)}</ul>
-    </section>}
-    {notice && <p role="status">{notice}</p>}{error !== null && <ErrorBanner error={error} />}
-  </section>;
+    {notice && <p role="status" className="banner info">{notice}</p>}{error !== null && <ErrorBanner error={error} />}
+    {(plan || editable) && <div className="plan-layout">
+      <form className="panel" onSubmit={save}>
+        <fieldset className="plan-editor" disabled={busy || !editable}>
+          <legend>Các môn dự định học</legend>
+          {codes.length === 0 && <p className="muted">Chưa có môn nào. Thêm môn ở dưới, hoặc <Link to="/cua-toi/goi-y">lấy danh sách từ trang Gợi ý</Link>.</p>}
+          <ul>{codes.map((code) => <li key={code}>
+            <span className="plan-course"><strong>{byCode.get(code)?.course_name ?? code}</strong> <span className="mono muted">{code}</span></span>
+            <span className="plan-course-credits">{byCode.get(code)?.credits ?? "–"} tín chỉ</span>
+            <button type="button" className="ghost small" aria-label={`Bỏ ${code}`} disabled={busy || (!!plan && dirty && plan.course_codes.includes(code))} onClick={() => {
+              if (!plan || !plan.course_codes.includes(code)) setCodes((c) => c.filter((x) => x !== code));
+              else void operation(async () => { const result = await api.removeCourses(semester, [code]); accept(result.plan); setUndo(result.undo); setUndoDeadline(Date.now() + UNDO_SECONDS * 1000); setNow(Date.now()); setNotice("Đã bỏ môn."); });
+            }}>Bỏ môn</button>
+          </li>)}</ul>
+          {dirty && plan && <p className="hint">Lưu các thay đổi trước khi bỏ một môn đã lưu.</p>}
+          {editable && <>
+            <div className="plan-add"><label>Thêm học phần<select value={add} disabled={catalog.state !== "ok"} onChange={(e) => setAdd(e.target.value)}>
+              <option value="">Chọn môn</option>{catalog.state === "ok" && catalog.data.courses.filter((c) => !codes.includes(c.course_code)).map((c) => <option key={c.course_code} value={c.course_code}>{c.course_name} ({c.course_code})</option>)}
+            </select></label>
+            <button type="button" className="secondary" disabled={!add || codes.length >= 30} onClick={() => { setCodes((c) => [...c, add]); setAdd(""); }}>Thêm môn</button></div>
+            <div className="plan-credits"><label>Tín chỉ tối thiểu<input type="number" min={10} max={40} placeholder="Mặc định" value={min} onChange={(e) => setMin(e.target.value)} /></label>
+            <label>Tín chỉ tối đa<input type="number" min={min ? Number(min) : 10} max={40} placeholder="Mặc định" value={max} onChange={(e) => setMax(e.target.value)} /></label></div>
+            <button className="primary">Lưu kế hoạch</button>
+          </>}
+        </fieldset>
+      </form>
+      <aside className="panel plan-check" aria-label="Kiểm tra kế hoạch">
+        <h3>Tổng tín chỉ</h3>
+        <p className="plan-figure"><strong>{plan && !dirty ? plan.check.total_credits : chosenCredits}</strong> tín chỉ</p>
+        {plan && !dirty && <p><span className={`status-tag ${plan.check.valid ? "status-active" : "status-draft"}`}>{plan.check.valid ? "Hợp lệ" : "Cần điều chỉnh"}</span></p>}
+        {(dirty || !plan) && <p className="hint">Tiên quyết và giới hạn tín chỉ được kiểm tra sau khi lưu.</p>}
+        {plan && !dirty && ((plan.check.violations ?? []).length > 0 || (plan.check.warnings ?? []).length > 0) && <ul className="check-list">
+          {(plan.check.violations ?? []).map((v, i) => <li key={i} className="violation">{v.text}</li>)}
+          {(plan.check.warnings ?? []).map((w, i) => <li key={`w${i}`}>{w.text}</li>)}
+        </ul>}
+      </aside>
+    </div>}
+  </div>;
 }

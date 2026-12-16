@@ -123,7 +123,7 @@ describe("WEB-7: gợi ý cho bảng điểm tự nhập (§6.11)", () => {
     const spy = setup();
     await screen.findByTestId("credit-window");
     expect(screen.queryByText("Chủ đề bạn quan tâm")).not.toBeInTheDocument();
-    await user.type(screen.getByLabelText("Tín chỉ tối thiểu (từ 10)"), "15");
+    await user.type(screen.getByLabelText("Tín chỉ tối thiểu"), "15");
     await user.type(screen.getByLabelText("Tín chỉ tối đa"), "18");
     await user.click(screen.getByRole("button", { name: "Áp dụng" }));
     await waitFor(() =>

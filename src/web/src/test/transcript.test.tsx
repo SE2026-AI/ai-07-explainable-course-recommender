@@ -80,12 +80,12 @@ describe("WEB-6: nhập bảng điểm", () => {
     renderAt(2);
     await screen.findByText("Triết học Mác - Lênin");
     const headings = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(headings).toEqual(["Kỳ 1 dự kiến", "Kỳ 2 dự kiến", "Kỳ 3 dự kiến", "Chưa xếp kỳ"]);
+    expect(headings).toEqual(["Kỳ 1", "Kỳ 2", "Kỳ 3", "Chưa xếp kỳ"]);
   });
 
   it("điền sẵn kỳ 1..N tick đúng môn, kỳ học = kỳ dự kiến; bỏ tick được từng môn", async () => {
     renderAt(2);
-    await userEvent.click(await screen.findByRole("button", { name: "Điền sẵn các môn kỳ 1..2" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Điền các môn kỳ 1–2" }));
     for (const code of ["PHI1006", "MAT2400", "FLF1107", "FLF1307"]) expect(pick(code)).toBeChecked();
     expect(pick("MAT2505")).not.toBeChecked();
     expect(pick("HUS9999")).not.toBeChecked();
@@ -94,7 +94,7 @@ describe("WEB-6: nhập bảng điểm", () => {
 
     await userEvent.click(pick("FLF1307"));
     expect(pick("FLF1307")).not.toBeChecked();
-    expect(screen.getByText(/Đã tick/).textContent).toBe("Đã tick 3 môn · 12 tín chỉ");
+    expect(screen.getByText(/Đã chọn/).textContent).toBe("Đã chọn 3 môn · 12 tín chỉ");
   });
 
   it("khối tự chọn hiện số tín chỉ đã chọn, không tự quyết đạt hay trượt", async () => {
@@ -121,13 +121,13 @@ describe("WEB-6: nhập bảng điểm", () => {
   it("môn đã tick mà chưa có điểm thì không gửi, đánh dấu đúng ô", async () => {
     const transcript = vi.fn(createMockClient().transcript);
     renderAt(2, client({ transcript }));
-    await userEvent.click(await screen.findByRole("button", { name: "Điền sẵn các môn kỳ 1..2" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Điền các môn kỳ 1–2" }));
     await userEvent.type(screen.getByLabelText("Điểm PHI1006"), "7.5");
     await userEvent.click(screen.getByRole("button", { name: "Xem tóm tắt" }));
     expect(transcript).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Điểm MAT2400")).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByLabelText("Điểm PHI1006")).not.toHaveAttribute("aria-invalid");
-    expect(screen.getByText(/Còn 3 môn đã tick chưa có điểm/)).toBeInTheDocument();
+    expect(screen.getByText(/Còn 3 môn đã chọn nhưng chưa có điểm/)).toBeInTheDocument();
   });
 
   it("gửi đúng body §6.10 (điểm, Miễn, kỳ học) và hiện tóm tắt từ server", async () => {
@@ -161,7 +161,7 @@ describe("WEB-6: nhập bảng điểm", () => {
     });
     expect(summary).toHaveTextContent("34 / 129");
     expect(summary).toHaveTextContent("2,76");
-    expect(summary).toHaveTextContent("Kỳ tới là kỳ 3");
+    expect(summary).toHaveTextContent("Kỳ tới: kỳ 3");
     expect(within(summary).getByText("MAT2505")).toBeInTheDocument();
     expect(summary).toHaveTextContent("Cần học lại Lập trình cơ bản: bạn chưa đạt môn này ở kỳ 2 (điểm 3,0).");
   });
@@ -225,8 +225,8 @@ describe("WEB-8: xuất và nhập file JSON", () => {
     renderAt(2);
     await screen.findByText("Triết học Mác - Lênin");
     await user.upload(screen.getByLabelText("Nhập file JSON"), file(namNhat));
-    expect(await screen.findByRole("button", { name: "Điền sẵn các môn kỳ 1..1" })).toBeInTheDocument();
-    expect(screen.getByText(/Đã tick/)).toHaveTextContent(`Đã tick ${namNhat.request.results.length} môn`);
+    expect(await screen.findByRole("button", { name: "Điền các môn kỳ 1" })).toBeInTheDocument();
+    expect(screen.getByText(/Đã chọn/)).toHaveTextContent(`Đã chọn ${namNhat.request.results.length} môn`);
   });
 
   it("từ chối file của khung khác hoặc sai dạng, giữ nguyên bản nháp", async () => {
@@ -240,7 +240,7 @@ describe("WEB-8: xuất và nhập file JSON", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("khung HUS-7460108-2022");
     await user.upload(screen.getByLabelText("Nhập file JSON"), file({ semesters_completed: 40, results: [] }));
     expect(await screen.findByRole("alert")).toHaveTextContent("semesters_completed");
-    expect(screen.getByText(/Đã tick/)).toHaveTextContent("Đã tick 0 môn");
+    expect(screen.getByText(/Đã chọn/)).toHaveTextContent("Đã chọn 0 môn");
   });
 
   it("xuất file là body §6.10 theo thứ tự khung", async () => {

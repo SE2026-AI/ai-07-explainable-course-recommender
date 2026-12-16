@@ -59,7 +59,7 @@ describe("WEB-14 production", () => {
 describe("WEB-12 saved plans", () => {
   it("saves recommendations as a plan and displays server check", async () => {
     const api = await prepared(); const save = vi.spyOn(api, "savePlan"); at("/cua-toi/goi-y", api);
-    await userEvent.click(await screen.findByRole("button", { name: "Dùng danh sách gợi ý làm kế hoạch" }));
+    await userEvent.click(await screen.findByRole("button", { name: /^Lưu làm kế hoạch kỳ/ }));
     await screen.findByRole("heading", { name: "Kế hoạch học kỳ 3" });
     expect(save).toHaveBeenCalledWith(3, expect.objectContaining({ course_codes: ["MAT2505", "MAT2407"], min_credits: 15, max_credits: 20 }));
     expect(await screen.findByText(/Kế hoạch có 17 tín chỉ/)).toBeInTheDocument();
@@ -70,7 +70,7 @@ describe("WEB-12 saved plans", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Bỏ MAT2407" }));
     expect(await screen.findByText(/Đã bỏ môn/)).toBeInTheDocument();
     expect((await api.plan(3)).course_codes).toEqual(["MAT2505"]);
-    await userEvent.click(screen.getByRole("button", { name: "Hoàn tác bỏ môn" }));
+    await userEvent.click(screen.getByRole("button", { name: "Hoàn tác" }));
     await screen.findByText("Đã hoàn tác bỏ môn.");
     expect(undo).toHaveBeenCalledWith(3, expect.any(String));
     expect((await api.plan(3)).course_codes).toEqual(["MAT2505", "MAT2407"]);
@@ -98,8 +98,8 @@ describe("WEB-12 saved plans", () => {
     const api = await prepared(); await api.savePlan(3, { course_codes: ["MAT2505"] });
     await api.saveTranscript({ semesters_completed: 3, results: [] });
     const save = vi.spyOn(api, "savePlan"); at("/cua-toi/ke-hoach?ky=3", api);
-    await screen.findByText("Kế hoạch của kỳ đã qua chỉ được xem.");
-    expect(screen.getByRole("button", { name: "Lưu kế hoạch" })).toBeDisabled();
+    await screen.findByText("Kỳ đã qua, kế hoạch chỉ để xem.");
+    expect(screen.queryByRole("button", { name: "Lưu kế hoạch" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Bỏ MAT2505" })).toBeDisabled(); expect(save).not.toHaveBeenCalled();
   });
   it("exports profile, transcript and plans without browser session storage", async () => {
@@ -112,8 +112,8 @@ describe("WEB-12 saved plans", () => {
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     try {
       at("/tai-khoan", api);
-      await userEvent.click(await screen.findByRole("button", { name: "Xuất dữ liệu tài khoản JSON" }));
-      await screen.findByText("Đã xuất dữ liệu tài khoản.");
+      await userEvent.click(await screen.findByRole("button", { name: "Tải dữ liệu tài khoản" }));
+      await screen.findByText("Đã tải dữ liệu tài khoản về máy.");
       const blob = create.mock.calls[0][0] as Blob;
       const text = await new Promise<string>((resolve) => { const r = new FileReader(); r.onload = () => resolve(String(r.result)); r.readAsText(blob); });
       const data = JSON.parse(text);
@@ -138,14 +138,15 @@ describe("WEB-12 saved plans", () => {
     at("/cua-toi/ke-hoach", await prepared());
     await screen.findByRole("heading", { name: "Kế hoạch học kỳ 3" });
     expect(screen.getByRole("button", { name: "Lưu kế hoạch" })).toBeEnabled();
-    expect(await screen.findByRole("link", { name: "Kỳ 3 (kỳ kế tiếp)" })).toHaveAttribute("aria-current", "page");
+    expect(await screen.findByRole("link", { name: "Kỳ 3 · kỳ tới" })).toHaveAttribute("aria-current", "page");
   });
   it("puts the save action above the explanations and sends skip and include", async () => {
     const api = await prepared(); const recommend = vi.spyOn(api, "recommendations"); at("/cua-toi/goi-y", api);
-    const save = await screen.findByRole("button", { name: "Dùng danh sách gợi ý làm kế hoạch" });
+    const save = await screen.findByRole("button", { name: /^Lưu làm kế hoạch kỳ/ });
     const firstReason = screen.getByRole("heading", { name: "Gợi ý cho kỳ 3" });
     expect(save.compareDocumentPosition(firstReason) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText("Kỳ 3: 2 môn, 20 tín chỉ.")).toBeInTheDocument();
+    expect(screen.getByText("2 môn được gợi ý")).toBeInTheDocument();
+    expect(save).toHaveAccessibleName("Lưu làm kế hoạch kỳ 3");
     await userEvent.click(screen.getAllByRole("button", { name: "Chưa học kỳ này" })[0]);
     await vi.waitFor(() => expect(recommend).toHaveBeenLastCalledWith(expect.objectContaining({ skip: ["MAT2505"], include: [] }), expect.anything()));
   });

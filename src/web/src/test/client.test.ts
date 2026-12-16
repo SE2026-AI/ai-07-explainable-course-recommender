@@ -145,7 +145,7 @@ describe("ApiError theo §5", () => {
     stubFetch(json({ error: { code, message: "server", details } }, status));
     const error = await caught(createLiveClient().meta());
     expect(error.isRoutingError).toBe(true);
-    expect(error.userMessage).toMatch(/^Lỗi lập trình/);
+    expect(error.userMessage).toMatch(/báo cho nhóm phát triển/);
     expect(error.details).toEqual(details);
   });
 

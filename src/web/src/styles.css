@@ -283,6 +283,8 @@ label {
 }
 input[type="number"],
 input[type="text"],
+input[type="email"],
+input[type="password"],
 input:not([type]),
 select {
   height: 40px;
@@ -2424,3 +2426,133 @@ nav[aria-label="Kế hoạch các kỳ"] a[aria-current="page"] { background: va
 .admin-table { border-collapse: collapse; width: 100%; }
 .admin-table th, .admin-table td { padding: 8px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line-soft); }
 .admin-table td button + button { margin-left: 8px; }
+
+/* ---------- Bố cục khu "của tôi": tab, lưới hai cột, ô số liệu, nhóm thu gọn ---------- */
+.study-area { display: flex; flex-direction: column; gap: 18px; }
+.study-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 16px; border-bottom: 1px solid var(--line); }
+.study-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.study-tabs a { padding: 10px 16px; font-weight: 600; font-size: .95rem; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.study-tabs a:hover { color: var(--ink); }
+.study-tabs a.active { color: var(--accent); border-bottom-color: var(--accent); }
+.study-meta { margin: 0 0 10px; font-size: .85rem; color: var(--faint); }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+.page-head h2 { margin: 0; }
+.page-head p { margin: 2px 0 0; }
+.account-page { display: flex; flex-direction: column; gap: 18px; }
+.account-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.account-side { display: flex; flex-direction: column; gap: 18px; }
+.account-grid .account-form { max-width: none; }
+.account-form h3 { margin: 0 0 10px; }
+.account-form .muted { margin: 0 0 12px; }
+.login-panel { width: 100%; max-width: 30rem; margin: 24px auto; }
+.danger-zone { border-left: 4px solid var(--err-line); }
+button.danger { background: var(--err-line); border-color: var(--err-line); color: #fff; }
+button.danger:hover:not(:disabled) { background: #a02230; border-color: #a02230; }
+.confirm-box { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.confirm-box p, .confirm-box h4 { margin: 0 0 10px; }
+.callout { border-left: 4px solid var(--accent); background: linear-gradient(90deg, var(--accent-soft), var(--panel) 60%); }
+
+/* Bảng điểm: kỳ chưa học thu gọn, thanh tổng cố định ở đáy. */
+.transcript-head .panel-head { align-items: flex-start; }
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.button-link.small { padding: 5px 12px; font-size: .85rem; }
+label.button-link { cursor: pointer; }
+label.button-link:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.semester-input { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.semester-input input { width: 64px; min-height: 32px; }
+details.transcript-group { padding: 0; }
+details.transcript-group > summary,
+details.fold > summary { display: flex; align-items: center; gap: 12px; padding: 14px 20px; cursor: pointer; list-style: none; }
+details.transcript-group > summary::-webkit-details-marker,
+details.fold > summary::-webkit-details-marker { display: none; }
+details.transcript-group > summary::before,
+details.fold > summary::before { content: ""; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(-45deg); transition: transform .15s; }
+details.transcript-group[open] > summary::before,
+details.fold[open] > summary::before { transform: rotate(45deg); }
+details.transcript-group[open] > summary,
+details.fold[open] > summary { border-bottom: 1px solid var(--line-soft); }
+details.transcript-group > summary h3 { margin: 0; flex: 1; font-size: 1rem; }
+details.transcript-group .course-rows { padding: 6px 12px 10px; }
+.group-count { font-size: .82rem; color: var(--faint); }
+.group-count.has { color: var(--accent-deep); font-weight: 600; }
+.transcript .course-row { padding: 8px 10px; }
+.elective-progress li.done { background: var(--ok-soft); color: var(--ok); }
+.transcript-bar { border-left: 4px solid var(--accent); }
+.transcript-bar strong { color: var(--accent-deep); font-size: 1.05rem; }
+.transcript-summary .block-progress { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.fold-inline { margin-top: 16px; }
+.fold-inline > summary { cursor: pointer; font-weight: 600; }
+.fold-inline > .course-texts { margin-top: 10px; }
+
+/* Gợi ý: lý do dạng nhãn, chi tiết điểm và các danh sách phụ thu gọn. */
+.reason-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.reason-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .82rem; background: var(--line-soft); color: var(--ink); }
+.reason-chips li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--rc, var(--c-interest)); }
+.reason-chips .mono { color: var(--muted); font-size: .78rem; }
+.rec-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; margin-top: 10px; }
+.rec-why { flex: 1 1 320px; min-width: 0; }
+.results .rec-why > summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--accent); }
+.rec-why[open] > summary { margin-bottom: 10px; }
+.score-label { font-size: .75rem; color: var(--faint); }
+details.fold { padding: 0; }
+details.fold > summary h2 { margin: 0; font-size: 1.05rem; }
+details.fold > :not(summary) { margin: 12px 20px; }
+.fold-group h3 { font-size: .9rem; margin: 0 0 6px; color: var(--muted); }
+details.fold .course-list.compact li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Gợi ý và kế hoạch của tài khoản: số tổng nổi bật ở cột bên. */
+.account-recs .controls h2 { margin: 0; }
+.plan-action { display: grid; gap: 8px; margin: 0; padding: 14px; border: 1px solid #cfe0f3; border-radius: 12px; background: var(--accent-soft); }
+.plan-action > button { justify-self: stretch; }
+.plan-figure { margin: 0; font-size: .95rem; color: var(--muted); }
+.plan-figure strong { font-size: 2rem; line-height: 1; color: var(--accent-deep); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.plan-figure-meta { margin: 0; font-size: .9rem; color: var(--muted); }
+.credit-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.credit-form .controls-actions { grid-column: 1 / -1; }
+.semester-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.semester-tabs a { padding: 6px 12px; border: 1px solid var(--control); border-radius: 999px; font-size: .88rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.semester-tabs a:hover { border-color: var(--accent); }
+.semester-tabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.plan-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.plan-check { position: sticky; top: 124px; }
+.plan-check h3 { margin: 0 0 6px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+.check-list { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .9rem; }
+.check-list .violation { color: var(--blocked-ink); }
+.plan-editor { max-width: none; border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
+.plan-editor legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; padding: 0; }
+.plan-editor > ul li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 0; }
+.plan-course-credits { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.undo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Tiến trình */
+.account-page .progress-overview { margin: 6px 0 14px; }
+.progress-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.progress-columns h3 { margin: 0 0 12px; }
+.block-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.block-bars li { display: grid; gap: 6px; }
+.block-bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; }
+.block-bars li.done .block-bar-head .mono { color: var(--ok); font-weight: 600; }
+.block-bars li.done .progress span { background: var(--ok); }
+.conditions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.conditions li { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-soft); background: #fafbfd; }
+.conditions li.unmet { background: var(--warn-bg); border-color: var(--warn-line); }
+.condition-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.conditions p { margin: 6px 0 0; font-size: .9rem; }
+
+@media (max-width: 900px) {
+  .account-grid, .plan-layout, .progress-columns { grid-template-columns: 1fr; }
+  .plan-check { position: static; }
+}
+@media (max-width: 640px) {
+  details.transcript-group > summary, details.fold > summary { padding: 12px 14px; }
+  details.fold > :not(summary) { margin: 10px 14px; }
+  .plan-editor > ul li { grid-template-columns: minmax(0, 1fr) auto; }
+  .plan-course-credits { grid-row: 2; }
+}
+
+/* Nhóm thu gọn hiển thị dạng khối: .panel là lưới có gap, phần nội dung ẩn của <details> vẫn chiếm một hàng gap. */
+details.transcript-group, details.fold { display: block; }
+.elective-progress { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 6px 10px; }
+.account-form > button { align-self: flex-start; }
+@media (max-width: 640px) { .elective-progress { grid-template-columns: 1fr; } }

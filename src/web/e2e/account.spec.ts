@@ -28,9 +28,9 @@ test("đăng ký → bảng điểm → gợi ý → kế hoạch → đăng nh�
     const code = (await row.locator(".course-meta .mono").innerText()).trim();
     await page.getByLabel(`Điểm ${code}`, { exact: true }).fill("8");
     await page.getByRole("button", { name: "Lưu bảng điểm", exact: true }).click();
-    await expect(page.getByText("Đã lưu bảng điểm trên tài khoản.")).toBeVisible();
+    await expect(page.getByText("Đã lưu bảng điểm.")).toBeVisible();
     await page.goto("/cua-toi/goi-y");
-    await page.getByRole("button", { name: "Dùng danh sách gợi ý làm kế hoạch" }).click();
+    await page.getByRole("button", { name: /^Lưu làm kế hoạch kỳ/ }).click();
     await expect(page.getByRole("heading", { name: "Kế hoạch học kỳ 2", exact: true })).toBeVisible();
     const plan = await page.request.get("/v2/me/plans/2");
     expect(plan.ok()).toBeTruthy();

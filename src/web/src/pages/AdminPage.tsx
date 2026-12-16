@@ -60,7 +60,7 @@ function AdminEditor() {
       <h3>{replace ? `Thay gói nháp ${replace}` : "Tải gói chương trình mới"}</h3>
       <label>Gói chương trình JSON<input key={notice} type="file" accept=".json,application/json" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
       <button disabled={busy || !file}>{replace ? "Lưu thay gói nháp" : "Tải gói lên"}</button>
-      {replace && <button type="button" disabled={busy} onClick={() => setReplace("")}>Chuyển sang thêm khung mới</button>}
+      {replace && <button type="button" disabled={busy} onClick={() => setReplace("")}>Hủy thay gói nháp</button>}
     </form>
   </section><section className="panel account-form">
     <h2>Tra cứu tài khoản</h2>

@@ -47,7 +47,7 @@ const USER_MESSAGES: Record<string, string> = {
   curriculum_exists: "Mã khung chương trình này đã tồn tại.",
   curriculum_not_draft: "Chỉ có thể sửa hoặc kích hoạt một khung đang ở trạng thái nháp.",
   curriculum_invalid: "Gói chương trình chưa hợp lệ. Hãy kiểm tra các dòng được báo lỗi.",
-  too_many_attempts: "Bạn đã đăng nhập sai quá nhiều lần. Hãy chờ hết thời gian giới hạn rồi thử lại.",
+  too_many_attempts: "Bạn đã nhập sai quá nhiều lần. Hãy chờ một lúc rồi thử lại.",
   university_not_found: "Không tìm thấy trường này. Hãy chọn lại trường.",
   student_not_found:
     "Không tìm thấy sinh viên với mã này trong trường đã chọn. Hãy kiểm tra lại mã sinh viên.",
@@ -55,16 +55,16 @@ const USER_MESSAGES: Record<string, string> = {
   course_not_found: "Không tìm thấy học phần này.",
   term_not_found: "Học kỳ này không có trong lịch của trường.",
   route_not_found:
-    "Lỗi lập trình: ứng dụng gọi một đường dẫn API không tồn tại. Hãy báo nhóm phát triển.",
+    "Trang gửi yêu cầu tới một địa chỉ không tồn tại. Hãy tải lại trang; nếu vẫn lỗi, báo cho nhóm phát triển.",
   method_not_allowed:
-    "Lỗi lập trình: ứng dụng gọi API bằng phương thức không được hỗ trợ. Hãy báo nhóm phát triển.",
-  http_error: "Lỗi lập trình: yêu cầu gửi tới API không hợp lệ. Hãy báo nhóm phát triển.",
+    "Trang gửi yêu cầu không được hỗ trợ. Hãy tải lại trang; nếu vẫn lỗi, báo cho nhóm phát triển.",
+  http_error: "Yêu cầu gửi đi không hợp lệ. Hãy tải lại trang; nếu vẫn lỗi, báo cho nhóm phát triển.",
   no_primary_program: "Sinh viên chưa có chương trình đào tạo chính đang hoạt động.",
   validation_error: "Dữ liệu gửi đi chưa hợp lệ. Hãy kiểm tra lại các trường được đánh dấu.",
-  internal_error: "Máy chủ gặp lỗi không lường trước. Hãy thử lại sau ít phút.",
-  service_unavailable: "Máy chủ API đang chạy nhưng không kết nối được cơ sở dữ liệu. Hãy thử lại sau.",
-  network_error: "Không kết nối được tới máy chủ API. Hãy kiểm tra mạng hoặc backend.",
-  bad_response: "Máy chủ API trả về dữ liệu không đúng định dạng.",
+  internal_error: "Máy chủ gặp lỗi. Hãy thử lại sau ít phút.",
+  service_unavailable: "Hệ thống đang tạm gián đoạn. Hãy thử lại sau ít phút.",
+  network_error: "Không kết nối được máy chủ. Hãy kiểm tra kết nối mạng rồi thử lại.",
+  bad_response: "Máy chủ trả về dữ liệu không đúng định dạng. Hãy thử lại sau.",
 };
 
 export type ErrorDetails = Record<string, unknown>;

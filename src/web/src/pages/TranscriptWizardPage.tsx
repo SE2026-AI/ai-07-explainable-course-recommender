@@ -42,8 +42,8 @@ export function TranscriptWizardPage({ client }: { client: ApiClient }) {
         <p className="eyebrow-pill">Cố vấn học tập · AI-07</p>
         <h2 className="landing-title">Kỳ tới nên học môn gì, và vì sao?</h2>
         <p className="landing-lead">
-          Tự nhập bảng điểm của bạn theo khung chương trình, hệ thống sẽ gợi ý học phần cho kỳ tới và nói rõ lý do. Bảng
-          điểm chỉ dùng để tính gợi ý, không được lưu lên máy chủ.
+          Nhập bảng điểm theo khung chương trình của bạn để nhận danh sách học phần cho kỳ tới, kèm lý do cho từng môn.
+          Không cần tài khoản; bảng điểm không được lưu trên máy chủ.
         </p>
         <ol className="wizard-steps" aria-label="Các bước">
           {["Chọn trường", "Chọn khung chương trình", "Số kỳ đã học", "Nhập bảng điểm"].map((label, i) => (
@@ -143,6 +143,9 @@ export function TranscriptWizardPage({ client }: { client: ApiClient }) {
         {!import.meta.env.PROD && <p className="hint wizard-alt">
           Chỉ muốn xem thử? <Link to="/students">Dùng sinh viên mẫu</Link>
         </p>}
+        <p className="hint wizard-alt">
+          Muốn lưu bảng điểm cho lần sau? <Link to="/dang-ky">Tạo tài khoản</Link> hoặc <Link to="/dang-nhap">đăng nhập</Link>.
+        </p>
       </section>
     </div>
   );
