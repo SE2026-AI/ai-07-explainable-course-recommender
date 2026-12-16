@@ -2556,3 +2556,8 @@ details.transcript-group, details.fold { display: block; }
 .elective-progress { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 6px 10px; }
 .account-form > button { align-self: flex-start; }
 @media (max-width: 640px) { .elective-progress { grid-template-columns: 1fr; } }
+.policy-summary { list-style: none; margin: 16px 0 8px; padding: 14px 18px; display: grid; gap: 6px; border-radius: 12px; background: var(--accent-soft); border: 1px solid #cfe0f3; }
+.policy-summary li { padding-left: 22px; position: relative; }
+.policy-summary li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.data-policy h3 { margin: 22px 0 6px; font-size: 1.02rem; }
+.data-policy p, .data-policy li { line-height: 1.6; }

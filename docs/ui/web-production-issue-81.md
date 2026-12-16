@@ -24,7 +24,7 @@
 
 1. **API-7b (#97), API-9 (#99):** đã merge vào `main`. Mọi kiểu `/v2/me/*` và danh sách khung (có `faculty_code`, `faculty_name`) sinh từ OpenAPI (`src/api/types.ts`).
 2. **API-8 (#102):** chưa merge. Trang quản trị đã chạy thử với API-8 thật (bài `e2e/admin.spec.ts`). Kiểu quản trị vẫn viết tay trong `src/api/v2/types.ts` và khớp `AdminCurriculumSummaryOut`; sau khi #102 merge thì chuyển sang kiểu sinh từ `openapi.json`.
-3. **DOC-1 / #78:** chính sách dựa trên §2.5 của hợp đồng. Thời hạn giữ bản sao lưu và đầu mối liên hệ riêng cần Hoàng xác nhận; trang ghi rõ phần đang chờ. Chưa coi đây là nội dung pháp lý đã duyệt.
+3. **DOC-1 / #78:** Hoàng đã chốt nội dung: sao lưu mỗi ngày, giữ 14 ngày, bản ngoài máy chủ mã hóa; xóa toàn bộ dữ liệu trong 30 ngày khi dự án dừng; liên hệ qua trang issue của dự án.
 4. **Thứ tự merge:** #102 → #101 (WEB-14, WEB-15) → #96 → PR này. PR này xây trên #101.
 
 ## Chạy kiểm tra

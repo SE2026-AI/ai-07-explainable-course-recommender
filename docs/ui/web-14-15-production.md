@@ -21,4 +21,4 @@ Phần tách từ PR #85, chỉ gồm hai hạng mục không phụ thuộc API 
 ## Phụ thuộc chưa hoàn tất
 
 - API-9 đã merge (#99): bộ lọc khoa dùng `faculty_code`, `faculty_name` của danh sách khung; khung chưa gán khoa (`null`) vào mục "Chưa có thông tin khoa".
-- DOC-1 (#78): thời hạn giữ bản sao lưu và đầu mối liên hệ riêng.
+- DOC-1 (#78): đã chốt trong PR #85 (thời gian lưu, sao lưu, liên hệ).
