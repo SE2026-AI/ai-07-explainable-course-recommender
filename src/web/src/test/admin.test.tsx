@@ -25,6 +25,12 @@ describe("WEB-13 admin", () => {
   it("does not request admin data for a student", async () => {
     const api = await account(); at(api); await screen.findByText("Bạn không có quyền quản trị."); expect(api.adminCurricula).not.toHaveBeenCalled();
   });
+  it("labels curriculum status in Vietnamese", async () => {
+    at(await account(true));
+    expect(await screen.findByText("Nháp")).toHaveClass("status-tag", "status-draft");
+    expect(screen.getByText("Đang dùng")).toHaveClass("status-active");
+    expect(screen.queryByText("draft")).not.toBeInTheDocument(); expect(screen.queryByText("active")).not.toBeInTheDocument();
+  });
   it("asks for confirmation with student count before retiring", async () => {
     const api = await account(true); const change = vi.fn(async () => ({ curriculum_code: "ACTIVE", status: "retired" })); api.curriculumStatus = change; at(api);
     await userEvent.click(await screen.findByRole("button", { name: "Ngừng ACTIVE" }));

@@ -5,6 +5,10 @@ import { ErrorBanner } from "../components/ErrorBanner";
 import { useAccount } from "../lib/account";
 import { useApi } from "../lib/useApi";
 
+/** Trạng thái khung theo hợp đồng v2 §7 (API-8): `draft` → `active` → `retired`. */
+const STATUS_LABEL: Record<string, string> = { draft: "Nháp", active: "Đang dùng", retired: "Ngừng dùng" };
+const ROLE_LABEL: Record<string, string> = { student: "Sinh viên", admin: "Quản trị viên" };
+
 export function AdminPage() {
   const { session } = useAccount();
   if (session?.user.role !== "admin") return <p role="alert">Bạn không có quyền quản trị.</p>;
@@ -33,9 +37,9 @@ function AdminEditor() {
   return <div className="account-page"><section className="panel">
     <h2>Quản trị khung chương trình</h2>
     {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retry} />}
-    {catalog.state === "loading" && <p role="status">Đang tải khung chương trình…</p>}
+    {(catalog.state === "idle" || catalog.state === "loading") && <p role="status">Đang tải khung chương trình…</p>}
     {catalog.state === "ok" && <div className="table-scroll"><table><thead><tr><th>Khung</th><th>Trạng thái</th><th>Số sinh viên</th><th>Thao tác</th></tr></thead><tbody>
-      {catalog.data.curricula.map((c) => <tr key={c.curriculum_code}><td>{c.name}<br />{c.curriculum_code}</td><td>{c.status}</td><td>{c.student_count}</td><td>
+      {catalog.data.curricula.map((c) => <tr key={c.curriculum_code}><td>{c.name}<br />{c.curriculum_code}</td><td><span className={`status-tag status-${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></td><td>{c.student_count}</td><td>
         {c.status === "draft" && <><button disabled={busy} onClick={() => setReplace(c.curriculum_code)}>Thay gói {c.curriculum_code}</button><button disabled={busy} onClick={() => setConfirm({ curriculum: c, action: "activate" })}>Kích hoạt {c.curriculum_code}</button></>}
         {c.status === "active" && <button disabled={busy} onClick={() => setConfirm({ curriculum: c, action: "retire" })}>Ngừng {c.curriculum_code}</button>}
       </td></tr>)}
@@ -64,7 +68,7 @@ function AdminEditor() {
       <label>Email cần tìm<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label><button disabled={busy}>Tìm tài khoản</button>
     </form>
     {searched && users.length === 0 && <p>Không tìm thấy tài khoản.</p>}
-    <ul>{users.map((u) => <li key={u.user_id}>{u.email} · {u.role} <button disabled={busy} onClick={() => { setReset(u); setPassword(""); }}>Đặt lại mật khẩu cho {u.email}</button></li>)}</ul>
+    <ul>{users.map((u) => <li key={u.user_id}>{u.email} · {ROLE_LABEL[u.role] ?? u.role} <button disabled={busy} onClick={() => { setReset(u); setPassword(""); }}>Đặt lại mật khẩu cho {u.email}</button></li>)}</ul>
     {reset && <form aria-label="Đặt lại mật khẩu" onSubmit={(e) => { e.preventDefault(); void operation(async () => { await api.resetPassword(reset.user_id, password); setPassword(""); setReset(null); setNotice("Đã đặt lại mật khẩu và đăng xuất mọi phiên của tài khoản."); }); }}>
       <p>Đặt lại mật khẩu cho {reset.email}. Mọi phiên đăng nhập của người này sẽ bị đăng xuất.</p>
       <label>Mật khẩu tạm thời<input type="password" autoComplete="new-password" minLength={8} maxLength={128} required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
