@@ -49,5 +49,9 @@ describe("WEB-14 production", () => {
   it("shows the data policy page", async () => {
     at("/chinh-sach-du-lieu", createMockAccountClient());
     await screen.findByRole("heading", { name: "Chính sách dữ liệu" });
+    // Hợp đồng v2 §2.5 và DOC-1: nêu rõ bản ghi đăng nhập, cookie phiên, và không gửi dữ liệu cho dịch vụ AI.
+    expect(screen.getByText(/địa chỉ IP đã băm/)).toBeInTheDocument();
+    expect(screen.getByText(/cookie phiên/)).toBeInTheDocument();
+    expect(screen.getByText(/không gửi dữ liệu của bạn tới bất kỳ dịch vụ AI/)).toBeInTheDocument();
   });
 });

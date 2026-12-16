@@ -90,6 +90,7 @@ export function AccountPage({ client }: { client: ApiClient }) {
     <section className="panel account-form">
       <h3>Khung chương trình của tôi</h3>
       {catalog.state === "error" && <ErrorBanner error={catalog.error} onRetry={retry} />}
+      {(catalog.state === "idle" || catalog.state === "loading") && <p role="status">Đang tải danh sách khung…</p>}
       <form onSubmit={(e) => void choose(e)}>
         {catalog.state === "ok" && <CurriculumPicker curricula={catalog.data.filter((c) => c.university_code === "HUS")} value={curriculum} onChange={setCurriculum} />}
         <FieldError error={error} field="curriculum_code" />

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { CurriculumSummary } from "../api/schema";
 
-// API-9 adds faculty metadata; older API responses can still be selected.
-export type SelectableCurriculum = CurriculumSummary & { faculty_code?: string; faculty_name?: string };
+// `faculty_code`/`faculty_name` có từ API-9 (hợp đồng v1 1.2.0); khung chưa gán khoa trả `null`.
+export type SelectableCurriculum = CurriculumSummary;
 const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
 
 export function CurriculumPicker({ curricula, value, onChange, cards = false }: {
