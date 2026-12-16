@@ -297,7 +297,8 @@ function RecsError({
   );
 }
 
-function Results({
+/** Kết quả gợi ý dùng chung cho luồng dùng thử (§6.11 v1) và gợi ý của tài khoản (§6.10 v2): cùng một pipeline. */
+export function Results({
   data,
   include,
   onSkip,

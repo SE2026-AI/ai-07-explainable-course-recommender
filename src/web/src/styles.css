@@ -2404,3 +2404,11 @@ select {
 .policy-consent { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .policy-consent input { width: auto; }
 .data-policy { max-width: 850px; margin: auto; }
+
+/* Gợi ý và kế hoạch của tài khoản (WEB-12). */
+.plan-action { display: grid; gap: .6rem; margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--accent-soft); }
+.plan-action > button { justify-self: start; }
+nav[aria-label="Kế hoạch các kỳ"] a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.status-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; background: var(--line-soft); color: var(--muted); }
+.status-tag.status-active { background: var(--ok-soft); color: var(--ok); }
+.status-tag.status-draft { background: var(--warn-bg); color: #6b4b00; }

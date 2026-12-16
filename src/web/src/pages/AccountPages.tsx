@@ -79,6 +79,10 @@ export function AccountPage({ client }: { client: ApiClient }) {
     const body: ProfileIn = { curriculum_code: curriculum, ...(cohort ? { cohort_year: Number(cohort) } : {}) };
     if (profile && body.curriculum_code !== profile.curriculum_code) {
       await operation(async () => {
+        // Bảng điểm còn kết quả thì API trả 409 `transcript_not_empty` (§6.3), nên hỏi xóa bảng điểm trước;
+        // hộp đó đã nói kế hoạch cũng bị xóa. Chỉ khi bảng điểm trống mới hỏi riêng về kế hoạch.
+        const { results = [] } = await api.transcript();
+        if (results.length) { setPending(body); return; }
         const { plans = [] } = await api.plans();
         if (plans.length) setConfirmedProfile(body);
         else await updateProfile(body);
