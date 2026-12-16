@@ -1,12 +1,20 @@
-# Triển khai AI-07 trên máy chủ. Hướng dẫn đầy đủ: docs/setup.md
+# Triển khai AI-07 trên máy chủ: db, api và caddy (web + HTTPS). Hướng dẫn đầy đủ: docs/setup.md
 # Cấu hình đọc từ file .env nằm cùng thư mục với file này, không commit vào repo.
 #   docker compose -f build/deploy/docker-compose.prod.yml up -d
 name: ai07
+
+# Docker giới hạn log mỗi container 5 file x 10 MB rồi ghi đè file cũ nhất, để log không làm đầy đĩa.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
 
 services:
   db:
     image: postgres:16
     restart: unless-stopped
+    logging: *logging
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -30,6 +38,7 @@ services:
       dockerfile: build/deploy/Dockerfile
     image: ai07-api:${APP_VERSION:-latest}
     restart: unless-stopped
+    logging: *logging
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       TZ: ${TZ:-Asia/Ho_Chi_Minh}
@@ -38,15 +47,45 @@ services:
       IP_HASH_KEY: ${IP_HASH_KEY:?Đặt IP_HASH_KEY (ít nhất 32 ký tự) trong build/deploy/.env}
       COOKIE_SECURE: ${COOKIE_SECURE:-1}
       WEB_ORIGIN: ${WEB_ORIGIN:-}
-      # Uvicorn đọc hai biến này: số tiến trình, và IP của reverse proxy được tin header X-Forwarded-*.
+      # Uvicorn đọc hai biến này: số tiến trình, và IP được tin header X-Forwarded-*. `api` không mở cổng ra
+      # máy chủ, chỉ `caddy` trong cùng network gọi được tới nó, nên tin mọi địa chỉ trong network là an toàn.
       WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
-      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+      FORWARDED_ALLOW_IPS: "*"
     depends_on:
       db:
         condition: service_healthy
-    # Chỉ lắng nghe trên localhost của máy chủ; TLS và tên miền do reverse proxy phía trước đảm nhiệm.
+    # Không mở cổng: mọi request từ ngoài đi qua `caddy`.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  caddy:
+    build:
+      context: ../..
+      dockerfile: build/deploy/Dockerfile.web
+    image: ai07-web:${APP_VERSION:-latest}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Đặt SITE_ADDRESS (tên miền của web) trong build/deploy/.env}
+      V1_RATE_LIMIT: ${V1_RATE_LIMIT:-300}
     ports:
-      - "${API_BIND:-127.0.0.1:8000}:8000"
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Chứng chỉ và khóa TLS: giữ qua các lần cập nhật để không phải xin lại chứng chỉ.
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:

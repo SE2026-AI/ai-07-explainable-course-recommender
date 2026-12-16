@@ -1,0 +1,61 @@
+# Caddy của AI-07: phục vụ web tĩnh và chuyển /v1, /v2 về service `api`, trên cùng một tên miền.
+# Cùng tên miền nên cookie phiên chạy thẳng, không cần CORS (hợp đồng v2 mục 2.2).
+# Hướng dẫn: docs/setup.md. Kiểm cú pháp: docker compose -f build/deploy/docker-compose.prod.yml exec caddy caddy validate --config /etc/caddy/Caddyfile
+
+{
+	order rate_limit before basic_auth
+}
+
+# SITE_ADDRESS là tên miền (ví dụ ai07.example.vn): Caddy tự xin và gia hạn chứng chỉ Let's Encrypt, và chuyển
+# http sang https. Đặt `localhost` khi thử trên máy cá nhân: Caddy dùng chứng chỉ tự ký của chính nó.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		# Web chỉ tải tài nguyên từ chính tên miền này: font tự host, không gọi dịch vụ ngoài nào.
+		# 'unsafe-inline' cho style vì React đặt thuộc tính style (thanh tiến trình); không áp cho script.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# API công khai /v1 không cần đăng nhập và mỗi lượt gợi ý tốn CPU, nên giới hạn số request mỗi phút theo IP.
+	# Vượt giới hạn thì trả 429 kèm Retry-After. /v2 có giới hạn đăng nhập sai riêng trong API.
+	rate_limit {
+		zone v1_per_ip {
+			match {
+				path /v1/*
+			}
+			key {remote_host}
+			events {$V1_RATE_LIMIT}
+			window 1m
+		}
+	}
+
+	# Caddy giữ nguyên Host và đặt X-Forwarded-For bằng IP thật của người dùng; X-Forwarded-For do người dùng tự
+	# gửi lên bị bỏ qua. API tin header này (FORWARDED_ALLOW_IPS) vì chỉ Caddy gọi được tới nó.
+	handle /v1/* {
+		reverse_proxy api:8000
+	}
+	handle /v2/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		# File trong /assets có hash trong tên nên cache lâu được; index.html thì không cache.
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@html not path /assets/*
+		header @html Cache-Control "no-cache"
+		# Các đường dẫn của web (/cua-toi, /tai-khoan...) đều trả index.html, để tải lại trang không bị 404.
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Không bật access log: không lưu IP hay đường dẫn từng request (chính sách dữ liệu, hợp đồng v2 mục 2.5).
+}

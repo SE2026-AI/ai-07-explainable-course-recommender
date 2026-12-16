@@ -59,39 +59,75 @@ jobs:
         run: npm run check:api
       - run: npm run build
   deploy:
-    # Dựng đúng như docs/setup.md mục 4 với cấu hình mẫu, rồi gọi thử API qua cổng của máy chủ.
+    # Dựng đúng như docs/setup.md mục 4 với cấu hình mẫu, rồi kiểm qua Caddy (HTTPS) như người dùng thật.
     runs-on: ubuntu-latest
     env:
       COMPOSE: docker compose -f build/deploy/docker-compose.prod.yml
+      SITE: https://localhost:8443
     steps:
       - uses: actions/checkout@v4
       - name: Cấu hình mẫu (build/deploy/.env)
         run: |
           {
+            echo "SITE_ADDRESS=localhost"
             echo "POSTGRES_USER=ai07"
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
             echo "POSTGRES_DB=course_recommender"
             echo "IP_HASH_KEY=$(openssl rand -hex 32)"
-            echo "COOKIE_SECURE=0"
             echo "APP_VERSION=ci"
+            echo "HTTP_PORT=8080"
+            echo "HTTPS_PORT=8443"
+            echo "V1_RATE_LIMIT=30"
+            echo "BACKUP_DIR=$RUNNER_TEMP/backups"
           } > build/deploy/.env
-      - name: Thiếu IP_HASH_KEY thì compose dừng ngay
-        run: "! IP_HASH_KEY= $COMPOSE config -q"
-      - run: $COMPOSE build api
+      - name: Thiếu IP_HASH_KEY hoặc SITE_ADDRESS thì compose dừng ngay
+        run: |
+          # `! lệnh` không làm bước lỗi khi chạy với `bash -e`, nên kiểm bằng if.
+          if IP_HASH_KEY= $COMPOSE config -q; then exit 1; fi
+          if SITE_ADDRESS= $COMPOSE config -q; then exit 1; fi
+      - run: $COMPOSE build
       - run: $COMPOSE up -d --wait db
       - name: Migration và nạp dữ liệu chương trình đào tạo
         run: $COMPOSE run --rm api python -m tools.build_db --production
-      - run: $COMPOSE up -d api
-      - name: API trả lời, database đúng locale, đăng ký được tài khoản v2
+      - run: $COMPOSE up -d --wait
+      - name: Web, API và header bảo mật qua Caddy; API và database không mở cổng
         run: |
-          for i in $(seq 30); do curl -sf localhost:8000/v1/health && break; sleep 2; done
-          curl -sf localhost:8000/v1/health | grep -q '"database":"up"'
-          curl -sf localhost:8000/v1/meta | grep -q '"schema_version"'
+          for i in $(seq 30); do curl -skf $SITE/v1/health && break; sleep 2; done
+          curl -skf $SITE/v1/health | grep -q '"database":"up"'
+          curl -skf $SITE/v1/meta | grep -q '"schema_version"'
+          headers=$(curl -skI $SITE/)
+          grep -qi '^strict-transport-security' <<< "$headers"
+          grep -qi "^content-security-policy: default-src 'self'" <<< "$headers"
+          test "$(curl -sk -o /dev/null -w '%{content_type}' $SITE/cua-toi/ke-hoach)" = "text/html; charset=utf-8"
+          test -z "$($COMPOSE port api 8000 2>/dev/null)"
+          test -z "$($COMPOSE port db 5432 2>/dev/null)"
           $COMPOSE exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc \
             "SELECT datcollate FROM pg_database WHERE datname = current_database()"' | grep -qx 'C.UTF-8'
-          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/v2/auth/register \
-            -H 'Content-Type: application/json' -H 'Origin: http://localhost:8000' \
-            -d '{"email": "ci@hus.edu.vn", "password": "mat-khau-du-dai"}')" = 201
+      - name: Đăng ký qua HTTPS nhận cookie Secure; Origin lạ bị chặn
+        run: |
+          body='{"email": "ci@hus.edu.vn", "password": "mat-khau-du-dai"}'
+          curl -sk -D headers.txt -o /dev/null $SITE/v2/auth/register \
+            -H 'Content-Type: application/json' -H "Origin: $SITE" -d "$body"
+          head -1 headers.txt | grep -q ' 201'
+          grep -i '^set-cookie: ai07_session=' headers.txt | grep -qi 'secure'
+          test "$(curl -sk -o /dev/null -w '%{http_code}' $SITE/v2/auth/login \
+            -H 'Content-Type: application/json' -H 'Origin: https://evil.example' -d "$body")" = 403
+      - name: Giới hạn tần suất /v1 theo IP
+        run: |
+          codes=$(for i in $(seq 40); do curl -sk -o /dev/null -w '%{http_code} ' $SITE/v1/meta; done)
+          echo "$codes"
+          grep -q 429 <<< "$codes"
+      - name: Diễn tập sao lưu và khôi phục
+        run: |
+          login() { curl -sk -o /dev/null -w '%{http_code}' -c cookies.txt $SITE/v2/auth/login \
+            -H 'Content-Type: application/json' -H "Origin: $SITE" -d '{"email": "ci@hus.edu.vn", "password": "mat-khau-du-dai"}'; }
+          bash build/deploy/backup.sh
+          test "$(login)" = 200
+          test "$(curl -sk -o /dev/null -w '%{http_code}' -b cookies.txt -X DELETE $SITE/v2/me \
+            -H 'Content-Type: application/json' -H "Origin: $SITE" -d '{"password": "mat-khau-du-dai"}')" = 204
+          test "$(login)" = 401
+          bash build/deploy/restore.sh "$(ls -t $RUNNER_TEMP/backups/ai07-*.dump | head -1)"
+          test "$(login)" = 200
       - name: Log của các container khi lỗi
         if: failure()
         run: $COMPOSE logs

@@ -2,3 +2,7 @@
 *.csv text eol=lf
 *.sql text eol=lf
 *.py  text eol=lf
+# Script và cấu hình chạy trong container Linux: luôn LF, kể cả khi clone trên Windows
+*.sh      text eol=lf
+Caddyfile text eol=lf
+Dockerfile* text eol=lf
