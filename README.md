@@ -129,8 +129,12 @@ Công nghệ:
 | Backend | Python, FastAPI |
 | Cơ sở dữ liệu | PostgreSQL |
 | Giao diện web | React, TypeScript |
-| Kiểm thử | pytest |
-| Đóng gói và chạy | Docker, GitHub Actions |
+| Kiểm thử | pytest, Vitest, Playwright |
+| Đóng gói và chạy | Docker Compose, Caddy (HTTPS, phục vụ web), GitHub Actions |
+
+Khi triển khai, Caddy là cổng duy nhất mở ra ngoài: phục vụ bản build của web, chuyển `/v1` và `/v2` tới API, tự
+xin chứng chỉ HTTPS và gắn header bảo mật. API và PostgreSQL chỉ nghe trong mạng nội bộ của Docker. Cách dựng,
+cập nhật, quay lại phiên bản trước và sao lưu nằm trong [`docs/setup.md`](docs/setup.md).
 
 ## Dữ liệu
 
@@ -174,7 +178,20 @@ cd src/web && npm ci && npm test && npm run lint && npm run build
 PYTHONPATH=. python test/load_test_v2.py                    # load test /v2 có đăng nhập, 50 người dùng
 ```
 
-CI chạy các bước trên ở mỗi pull request, cùng một job dựng thử `docker-compose.prod.yml` rồi gọi API.
+CI chạy các bước trên ở mỗi pull request, cùng hai job dựng thử:
+
+- `e2e`: API và PostgreSQL thật, chạy các bài Playwright trên bản build production của web (đăng ký, bảng điểm,
+  gợi ý, kế hoạch, quản trị).
+- `deploy`: dựng `docker-compose.prod.yml` đúng như `docs/setup.md`, kiểm qua Caddy (HTTPS, header bảo mật,
+  cookie `Secure`, chặn Origin lạ, giới hạn tần suất, cổng API và database không mở) rồi diễn tập sao lưu và
+  khôi phục.
+
+## Các phiên bản
+
+| Phiên bản | Nội dung |
+| --- | --- |
+| v1 | API công khai `/v1`: khung chương trình, tình trạng học phần, gợi ý có giải thích, kiểm tra kế hoạch; luồng tự nhập bảng điểm không cần tài khoản |
+| v2.0.0 | Tài khoản sinh viên, lưu bảng điểm, tiến trình, gợi ý và kế hoạch theo kỳ có hoàn tác (`/v2`); trang quản trị khung chương trình; chính sách dữ liệu; triển khai bằng Docker Compose và Caddy, sao lưu hằng ngày |
 
 ## Tài liệu
 
