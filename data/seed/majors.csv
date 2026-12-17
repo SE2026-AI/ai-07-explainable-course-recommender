@@ -1,3 +1,26 @@
 ﻿university_code,code,name,name_en,faculty_code,degree_level,is_pilot
-HUS,7480113QTD,Khoa học máy tính và thông tin,Computer and Information Science,MIM,bachelor,1
 HUS,7460108,Khoa học dữ liệu,Data Science,MIM,bachelor,0
+HUS,7480113QTD,Khoa học máy tính và thông tin,Computer and Information Science,MIM,bachelor,1
+HUS,7440102,Vật lý học,Physics,PHY,bachelor,0
+HUS,7440122,Khoa học vật liệu,Materials Science,PHY,bachelor,0
+HUS,7440217,Địa lý tự nhiên,Physical Geography,GEO,bachelor,0
+HUS,7850103,Quản lý đất đai,Land Management,GEO,bachelor,0
+HUS,TD-KHCNTP,Khoa học và công nghệ thực phẩm,Food Science and Technology,ENV,bachelor,1
+HUS,7859003QTD,"Môi trường, sức khỏe và an toàn","Environment, Health and Safety",ENV,bachelor,1
+HUS,TD-QLPTDTBDS,Quản lý phát triển đô thị và bất động sản,Urban Development and Real Estate Management,GEO,bachelor,1
+HUS,7440112,Hóa học,Chemistry,CHE,bachelor,0
+HUS,7510401,Công nghệ kỹ thuật hóa học,Chemical Engineering Technology,CHE,bachelor,0
+HUS,7720403,Hóa dược,Pharmaceutical Chemistry,CHE,bachelor,0
+HUS,7440301,Khoa học môi trường,Environmental Science,ENV,bachelor,0
+HUS,7510406,Công nghệ kỹ thuật môi trường,Environmental Engineering Technology,ENV,bachelor,0
+HUS,7440228,Hải dương học,Oceanography,HMO,bachelor,0
+HUS,7850101,Quản lý tài nguyên và môi trường,Management of Natural Resources and Environment,GLO,bachelor,0
+HUS,7510407,Công nghệ kỹ thuật hạt nhân,Nuclear Engineering Technology,PHY,bachelor,0
+HUS,TD-KTDTTH,Kỹ thuật điện tử và tin học,Electronic Engineering and Informatics,PHY,bachelor,1
+HUS,7420201,Công nghệ sinh học,Biotechnology,BIO,bachelor,0
+HUS,7429001QTD,Sinh dược học,Biopharmaceutical Science,BIO,bachelor,1
+HUS,TD-KHTTDKG,Khoa học thông tin địa không gian,Geospatial Information Science,GEO,bachelor,1
+HUS,7440201,Địa chất học,Geology,GLO,bachelor,0
+HUS,7420101,Sinh học,Biology,BIO,bachelor,0
+HUS,7460117,Toán tin,Mathematics and Computer Science,MIM,bachelor,0
+HUS,7440222,Khí tượng và khí hậu học,Meteorology and Climatology,HMO,bachelor,0

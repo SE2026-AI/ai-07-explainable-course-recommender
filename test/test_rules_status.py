@@ -57,9 +57,9 @@ def test_status_details_invariants_hold_for_all_synthetic_students(repo_all):
     students = repo_all.students()
     synthetic = students[students["is_synthetic"].astype(bool)]
     # The demo fixture also has synthetic students; this sweep is specifically over
-    # the 200 records loaded from data/synthetic/students.csv.
+    # the records loaded from data/synthetic/students.csv.
     synthetic = synthetic[synthetic["student_code"].astype(str).str.fullmatch(r"\d{8}")]
-    assert len(synthetic) == 200
+    assert len(synthetic) == len(pd.read_csv("data/synthetic/students.csv"))
 
     class _CachedRepo:
         def __init__(self, repository):

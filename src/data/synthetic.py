@@ -5,12 +5,16 @@ Không viết cứng mã khối, mã học phần hay mã CTĐT nào: mọi lu�
 """
 import random
 from itertools import combinations
+from math import comb
 
 from src.rules.plan import term_credits
 
 # Giả định khi sinh dữ liệu (không phải quy định của trường)
 PREFER_COURSE = {"FLF1107": 4.0}      # phần lớn sinh viên chọn Tiếng Anh B1
 EXEMPT_RATE = {"FLF1107": 0.10}       # 10% sinh viên chọn Tiếng Anh được miễn nhờ chứng chỉ
+# Khối tự chọn có quá số tổ hợp này thì không duyệt hết (khối 15/135 tín chỉ có hơn 60 triệu tổ hợp).
+EXACT_SEARCH_LIMIT = 20_000
+SEARCH_BUDGET = 200_000
 
 
 def term_code(cohort, t):
@@ -54,26 +58,67 @@ class Curriculum:
     def choose_electives(self, preference, rng, noise=1.0):
         """Mỗi khối tự chọn: bộ môn có tổng tín chỉ ĐÚNG bằng số cần, học được, được sinh viên ưa nhất.
 
+        Khối nhỏ duyệt hết các tổ hợp và lấy bộ có mức ưa trung bình cao nhất. Khối lớn hơn
+        `EXACT_SEARCH_LIMIT` tổ hợp thì lấy bộ hợp lệ đầu tiên khi xét môn theo mức ưa giảm dần.
+
         preference: dict mã môn -> mức ưa (ví dụ từ điểm mạnh theo chủ đề và sở thích); môn thiếu = 0."""
         chosen = set()
         for b in self.blocks:
             ds = sorted(m for m, blk in self.block_of.items() if blk == b.block_code)
             score = {m: preference.get(m, 0.0) + PREFER_COURSE.get(m, 0) + rng.random() * noise for m in ds}
-            best, best_score = None, None
-            for k in range(1, b.required_credits // min(self.credits[m] for m in ds) + 1):
-                for bo in combinations(ds, k):
-                    if sum(self.credits[m] for m in bo) != b.required_credits:
-                        continue
-                    can = self.required | chosen | set(bo)
-                    if not all(any(x in can for x in g) for m in bo for g in self.groups[m]):
-                        continue
-                    s = sum(score[m] for m in bo) / len(bo)
-                    if best_score is None or s > best_score:
-                        best, best_score = bo, s
+            max_k = b.required_credits // min(self.credits[m] for m in ds)
+            if sum(comb(len(ds), k) for k in range(1, max_k + 1)) > EXACT_SEARCH_LIMIT:
+                best = self._first_fit(sorted(ds, key=lambda m: (-score[m], m)), b.required_credits, chosen)
+            else:
+                best = self._best_exact(ds, score, max_k, b.required_credits, chosen)
             if best is None:
                 raise ValueError(f"{self.code}: khối {b.block_code} không có bộ môn nào đủ đúng {b.required_credits} TC")
             chosen |= set(best)
         return chosen
+
+    def _learnable(self, bo, chosen):
+        can = self.required | chosen | set(bo)
+        return all(any(x in can for x in g) for m in bo for g in self.groups[m])
+
+    def _best_exact(self, ds, score, max_k, need, chosen):
+        best, best_score = None, None
+        for k in range(1, max_k + 1):
+            for bo in combinations(ds, k):
+                if sum(self.credits[m] for m in bo) != need or not self._learnable(bo, chosen):
+                    continue
+                s = sum(score[m] for m in bo) / len(bo)
+                if best_score is None or s > best_score:
+                    best, best_score = bo, s
+        return best
+
+    def _first_fit(self, order, need, chosen):
+        """Thử trước các môn học được ngay (tiên quyết nằm ở môn bắt buộc hoặc môn đã chọn ở khối trước): mọi bộ
+        của chúng đều hợp lệ, nên chỉ còn bài toán tổng tín chỉ. Không có bộ nào thì mới xét cả khối."""
+        base = self.required | chosen
+        ready = [m for m in order if all(any(x in base for x in g) for g in self.groups[m])]
+        for candidates in (ready, order):
+            nodes = 0
+
+            def dfs(i, left, picked, candidates=candidates):
+                nonlocal nodes
+                if left == 0:
+                    return tuple(picked) if self._learnable(picked, chosen) else None
+                for j in range(i, len(candidates)):
+                    nodes += 1
+                    if nodes > SEARCH_BUDGET:
+                        return None
+                    if self.credits[candidates[j]] <= left:
+                        picked.append(candidates[j])
+                        found = dfs(j + 1, left - self.credits[candidates[j]], picked)
+                        picked.pop()
+                        if found:
+                            return found
+                return None
+
+            found = dfs(0, need, [])
+            if found:
+                return found
+        return None
 
     def plan(self, electives):
         return self.required | electives

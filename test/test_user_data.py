@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
+from conftest import seed_curricula_count
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, OperationalError
 
@@ -308,7 +309,7 @@ def test_reloading_reference_data_twice_keeps_every_user_row():
         before = _rows_of(engine, user_id)
         first = reload_reference(engine, ["data/seed"])
         second = reload_reference(engine, ["data/seed"])
-        assert first == second and first["curricula"] == 2
+        assert first == second and first["curricula"] == seed_curricula_count()
         assert _rows_of(engine, user_id) == before
         assert store.transcript(user_id)["results"] == [{"course_code": "MAT2400", "semester": 1, "score": 7.5}]
 

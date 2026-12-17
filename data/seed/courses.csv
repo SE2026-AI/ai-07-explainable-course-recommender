@@ -28,44 +28,16 @@ HUS,MAT2403,Phương trình vi phân,Differential Equations,3,30,30,90,vi
 HUS,MAT2323,Xác suất - Thống kê,Probability - Statistics,4,45,30,125,vi
 HUS,MAT2407,Tối ưu hóa,Optimization,3,30,30,90,vi
 HUS,MAT1204,Phương pháp nghiên cứu khoa học,Research Methodology,3,15,60,75,vi
-HUS,MAT1205E,Tiếng Anh chuyên ngành khoa học máy tính,English for Computer Science,2,10,40,50,en
+HUS,MAT2034,Giải tích số,Numerical Analysis,3,30,30,90,vi
 HUS,MAT3500,Toán rời rạc,Discrete Mathematics,4,45,30,125,vi
 HUS,MAT3557,Môi trường lập trình Linux,Linux Programming Environment,2,15,30,55,vi
-HUS,MAT3550E,Nguyên lí hệ điều hành,Principles of Operating Systems,3,30,30,90,en
-HUS,MAT3507,Cơ sở dữ liệu,Databases,4,40,40,120,vi
 HUS,MAT1202,Lập trình hướng đối tượng,Object Oriented Programming,3,22,46,82,vi
 HUS,MAT3514,Cấu trúc dữ liệu và thuật toán,Data Structures and Algorithms,4,40,40,120,vi
-HUS,MAT3552E,Thiết kế và đánh giá thuật toán,Algorithm Design and Analysis,3,30,30,90,en
-HUS,MAT3505,Kiến trúc máy tính,Computer Architecture,3,30,30,90,vi
-HUS,MAT3373E,Nhập môn an toàn máy tính,Introduction to Computer Security,3,40,10,100,en
-HUS,MAT3506,Mạng máy tính,Computer Networks,3,40,10,100,vi
-HUS,MAT1206E,Nhập môn Trí tuệ nhân tạo,Introduction to Artificial Intelligence,3,30,30,90,en
-HUS,MAT3374,Thực tập thực tế phát triển phần mềm,Internship on software development,3,15,60,75,vi
-HUS,MAT1207,Công nghệ phần mềm,Software Engineering,3,22,46,82,vi
-HUS,MAT3541E,Nguyên lí các ngôn ngữ lập trình,Principles of Programming Languages,3,30,30,90,en
-HUS,MAT3533,Học máy,Machine Learning,3,30,30,90,vi
-HUS,MAT3519,Ngôn ngữ lập trình thứ hai,Second Programming Language,2,10,40,50,vi
-HUS,MAT3558,Lập trình mobile,Programming for mobile platforms,2,10,40,50,vi
-HUS,MAT1208,Xây dựng hệ thống nhúng,Embedded System Workshop,2,0,30,70,vi
-HUS,MAT3560,Phát triển phần mềm trò chơi,Introduction to game design and development,2,10,40,50,vi
-HUS,MAT3148,Tính toán song song,Parallel Computing,3,30,30,90,vi
-HUS,MAT3554E,Ngôn ngữ hình thức và ôtômat,Formal Language and Automata,3,40,10,100,en
-HUS,MAT3562E,Thị giác máy tính,Computer Vision,3,30,30,90,en
-HUS,MAT3561E,Xử lí ngôn ngữ tự nhiên và ứng dụng,Natural Language Processing and applications,3,35,20,95,en
-HUS,MAT3563,Một số vấn đề chọn lọc về thị giác máy tính,Advanced Reading in Computer Vision,3,30,30,90,vi
-HUS,MAT3534,Khai phá dữ liệu,Data Mining,3,30,30,90,vi
-HUS,MAT3542,Phát triển ứng dụng web,Web Applications Development,3,30,30,90,vi
-HUS,MAT3539,Mật mã và an toàn dữ liệu,Cryptography and Data Security,3,30,30,90,vi
-HUS,MAT3452,Phân tích thống kê nhiều chiều,Multivariate Statistical Analysis,3,30,30,90,vi
-HUS,MAT3453,Phương pháp chọn mẫu dữ liệu,Sampling Methods,3,30,30,90,vi
-HUS,MAT2034,Giải tích số,Numerical Analysis,3,30,30,90,vi
-HUS,MAT3538,Các hệ thống tri thức,Knowledge-Based Systems,3,30,30,90,vi
-HUS,MAT3535,Tìm kiếm thông tin,Information Retrieval,3,30,30,90,vi
-HUS,MAT4080,Khóa luận tốt nghiệp,Graduation Thesis,7,70,60,215,vi
-HUS,MAT1203,Phân tích và thiết kế hệ thống thông tin,Analysis and Design of Information Systems,4,10,100,90,vi
-HUS,MAT3377,Một số vấn đề chọn lọc về Trí tuệ nhân tạo,Selected topics on Artificial Intelligence,3,30,30,90,vi
+HUS,MAT3507,Cơ sở dữ liệu,Databases,4,40,40,120,vi
 HUS,MAT3378,Quản trị dữ liệu lớn,Management of big and complex data,3,24,42,84,vi
+HUS,MAT3148,Tính toán song song,Parallel Computing,3,30,30,90,vi
 HUS,MAT3379,Phân tích hồi quy và ứng dụng,Applied Regression Analysis,3,24,42,84,vi
+HUS,MAT3533,Học máy,Machine Learning,3,30,30,90,vi
 HUS,MAT3381,Thực tập thực tế về Khoa học dữ liệu,Project in Data Science,3,0,90,60,vi
 HUS,MAT3382,Lập trình cho Khoa học dữ liệu,Programming for Data Science,2,14,32,54,vi
 HUS,MAT3383,Trực quan hóa thông tin,Information Visualization,2,15,30,55,vi
@@ -73,6 +45,7 @@ HUS,MAT1209,Tự động hóa,Autonomous Robotics,2,0,30,70,vi
 HUS,MAT3385,Cơ sở dữ liệu Web và hệ thống thông tin,Web Database and Information Systems,3,30,30,90,vi
 HUS,MAT3504,Thiết kế và đánh giá thuật toán,Algorithms Design and Analysis,3,30,30,90,vi
 HUS,MAT3508,Nhập môn trí tuệ nhân tạo,Introduction to Artificial Intelligence,3,30,30,90,vi
+HUS,MAT3534,Khai phá dữ liệu,Data Mining,3,30,30,90,vi
 HUS,MAT3386,Phương pháp tính toán trong thống kê và khoa học dữ liệu,Computational Methods in Statistics and Data Science,3,15,60,75,vi
 HUS,MAT3387,Kĩ thuật lấy mẫu khảo sát,Survey Sampling Techniques,3,30,30,90,vi
 HUS,MAT3388,Phân tích chuỗi thời gian,Analysis of Time Series,3,30,30,90,vi
@@ -84,7 +57,1309 @@ HUS,MAT3393,Khai thác dữ liệu trong Hóa học,Data mining in Chemistry,3,3
 HUS,MAT3394,Mô hình toán sinh thái,Mathematical Ecology,3,40,10,100,vi
 HUS,MAT3562,Thị giác máy tính,Computer Vision,3,30,30,90,vi
 HUS,MAT3395,Lí thuyết trò chơi,Game Theory,3,40,10,100,vi
+HUS,MAT3535,Tìm kiếm thông tin,Information Retrieval,3,30,30,90,vi
 HUS,MAT3399,Xử lí ngôn ngữ tự nhiên và học sâu,Natural Language Processing with Deep Learning,3,24,42,84,vi
 HUS,MAT4083,Khóa luận tốt nghiệp,Graduation Thesis,7,75,60,215,vi
 HUS,MAT3397,Một số vấn đề ứng dụng của khoa học dữ liệu,Selected topics on data science application,4,10,100,90,vi
 HUS,MAT3398,Một số chủ đề trong mô hình hóa và phân tích dữ liệu,Topics in Modeling and Data Analysis,3,15,60,75,vi
+HUS,MAT1205E,Tiếng Anh chuyên ngành khoa học máy tính,English for Computer Science,2,10,40,50,en
+HUS,MAT3550E,Nguyên lí hệ điều hành,Principles of Operating Systems,3,30,30,90,en
+HUS,MAT3552E,Thiết kế và đánh giá thuật toán,Algorithm Design and Analysis,3,30,30,90,en
+HUS,MAT3505,Kiến trúc máy tính,Computer Architecture,3,30,30,90,vi
+HUS,MAT3373E,Nhập môn an toàn máy tính,Introduction to Computer Security,3,40,10,100,en
+HUS,MAT3506,Mạng máy tính,Computer Networks,3,40,10,100,vi
+HUS,MAT1206E,Nhập môn Trí tuệ nhân tạo,Introduction to Artificial Intelligence,3,30,30,90,en
+HUS,MAT3374,Thực tập thực tế phát triển phần mềm,Internship on software development,3,15,60,75,vi
+HUS,MAT1207,Công nghệ phần mềm,Software Engineering,3,22,46,82,vi
+HUS,MAT3541E,Nguyên lí các ngôn ngữ lập trình,Principles of Programming Languages,3,30,30,90,en
+HUS,MAT3519,Ngôn ngữ lập trình thứ hai,Second Programming Language,2,10,40,50,vi
+HUS,MAT3558,Lập trình mobile,Programming for mobile platforms,2,10,40,50,vi
+HUS,MAT1208,Xây dựng hệ thống nhúng,Embedded System Workshop,2,0,30,70,vi
+HUS,MAT3560,Phát triển phần mềm trò chơi,Introduction to game design and development,2,10,40,50,vi
+HUS,MAT3554E,Ngôn ngữ hình thức và ôtômat,Formal Language and Automata,3,40,10,100,en
+HUS,MAT3562E,Thị giác máy tính,Computer Vision,3,30,30,90,en
+HUS,MAT3561E,Xử lí ngôn ngữ tự nhiên và ứng dụng,Natural Language Processing and applications,3,35,20,95,en
+HUS,MAT3563,Một số vấn đề chọn lọc về thị giác máy tính,Advanced Reading in Computer Vision,3,30,30,90,vi
+HUS,MAT3542,Phát triển ứng dụng web,Web Applications Development,3,30,30,90,vi
+HUS,MAT3539,Mật mã và an toàn dữ liệu,Cryptography and Data Security,3,30,30,90,vi
+HUS,MAT3452,Phân tích thống kê nhiều chiều,Multivariate Statistical Analysis,3,30,30,90,vi
+HUS,MAT3453,Phương pháp chọn mẫu dữ liệu,Sampling Methods,3,30,30,90,vi
+HUS,MAT3538,Các hệ thống tri thức,Knowledge-Based Systems,3,30,30,90,vi
+HUS,MAT4080,Khóa luận tốt nghiệp,Graduation Thesis,7,70,60,215,vi
+HUS,MAT1203,Phân tích và thiết kế hệ thống thông tin,Analysis and Design of Information Systems,4,10,100,90,vi
+HUS,MAT3377,Một số vấn đề chọn lọc về Trí tuệ nhân tạo,Selected topics on Artificial Intelligence,3,30,30,90,vi
+HUS,INM1000,Tin học cơ sở,Introduction to Informatics,2,,,,vi
+HUS,GEO1050,Khoa học Trái đất và sự sống,Earth and Life Sciences,3,,,,vi
+HUS,MAT1060,Nhập môn phân tích dữ liệu,Introduction to Data Analysis,2,,,,vi
+HUS,PHY1070,Nhập môn Internet kết nối vạn vật,Introduction to Internet of Things,2,,,,vi
+HUS,PHY1020,Nhập môn Robotics,Introduction to Robotics,3,,,,vi
+HUS,PHY1106,Đại số tuyến tính,Linear Algebra,3,,,,vi
+HUS,PHY1107,Giải tích 1,Calculus 1,3,,,,vi
+HUS,PHY1108,Giải tích 2,Calculus 2,3,,,,vi
+HUS,PHY1109,Xác suất thống kê,Probability and Statistics,3,,,,vi
+HUS,CHE1080,Hóa học đại cương,General Chemistry,3,,,,vi
+HUS,PHY1112,Vật lý môi trường,Environmental Physics,3,,,,vi
+HUS,PHY1113,Lập trình C,Programming in C,3,,,,vi
+HUS,PHY1114,Lập trình Matlab,Programming in Matlab,3,,,,vi
+HUS,PHY2201,Phương pháp toán cho Vật lý 1,Mathematics in Physics 1,3,,,,vi
+HUS,PHY1050,Cơ học,Mechanics,3,,,,vi
+HUS,PHY2302,Nhiệt động học và Vật lý phân tử,Thermodynamics and Molecular physics,3,,,,vi
+HUS,PHY2303,Điện và từ học,Electricity and Magnetism,4,,,,vi
+HUS,PHY2304,Quang học,Optics,3,,,,vi
+HUS,PHY2307,Thực hành Vật lý đại cương 1,General Physics Practice 1,2,,,,vi
+HUS,PHY2308,Thực hành Vật lý đại cương 2,General Physics Practice 2,2,,,,vi
+HUS,PHY2309,Thực hành Vật lý đại cương 3,General Physics Practice 3,2,,,,vi
+HUS,PHY2004,Vật lý hạt nhân,Nuclear Physics,2,,,,vi
+HUS,PHY2064,Vật lý nguyên tử,Atomic Physics,2,,,,vi
+HUS,PHY2000,Phương pháp nghiên cứu khoa học,Research Methods in Science,3,,,,vi
+HUS,PHY3509,Vật lý của vật chất,Physics of Matter,3,,,,vi
+HUS,PHY4325,Mở đầu về thuyết tương đối và vật lý lượng tử,Introduction to Relativity and Quantum Physics,3,,,,vi
+HUS,PHY3462,Mở đầu về công nghệ nano,Introduction to nanotechnology,3,,,,vi
+HUS,PHY3301,Cơ học lý thuyết,Theoretical mechanics,3,,,,vi
+HUS,PHY3606,Điện động lực học,Electrodynamics,4,,,,vi
+HUS,PHY2306,Cơ học lượng tử,Quantum Mechanics,4,,,,vi
+HUS,PHY3608,Cơ học thống kê,Statistical Physics,4,,,,vi
+HUS,PHY3609,Điện tử tương tự,Analog Electronics,3,,,,vi
+HUS,PHY3610,Điện tử số,Digital Electronics,3,,,,vi
+HUS,PHY3502,Vật lý tính toán 1,Computational Physics 1,3,,,,vi
+HUS,PHY3503,Tiếng Anh chuyên ngành,Academic English for physics students,2,,,,vi
+HUS,PHY3163,Phương pháp toán cho Vật lý 2,Mathematics in Physics 2,3,,,,vi
+HUS,PHY3506,Các phương pháp thí nghiệm trong Vật lý hiện đại,Experimental methods in Modern Physics,2,,,,vi
+HUS,PHY3507,Thực tập Vật lý hiện đại,Modern Physics Laboratory,2,,,,vi
+HUS,PHY3508,Vật lý tính toán 2,Computational Physics 2,3,,,,vi
+HUS,PHY3510,Mở đầu Thiên văn học,Introduction to Astronomy,3,,,,vi
+HUS,PHY3357,Thực tập Vật lý lý thuyết,Laboratory in Theoretical Physics,3,,,,vi
+HUS,PHY3355,Thực tập Vật lý chất rắn,Laboratory in Solid StatePhysics,3,,,,vi
+HUS,PHY3375,Thực tập Kỹ thuật điện tử hiện đại,Laboratory in Modern Electronics,3,,,,vi
+HUS,PHY3356,Thực tập Quang lượng tử,Laboratory in Quantum Optics,3,,,,vi
+HUS,PHY3359,Thực tập Vật lý trái đất,Laboratory in Physics of the Earth,3,,,,vi
+HUS,PHY3376,Thực tập tin học Vật lý,Laboratory in Computational Physics and Applied Informatics,3,,,,vi
+HUS,PHY3358,Thực tập Vật lý nhiệt độ thấp,Laboratory in CryogenicPhysics,3,,,,vi
+HUS,PHY3378,Thực tập Vật lý năng lượng cao và vũ trụ học,Laboratory in High Energy Physics and Cosmology,3,,,,vi
+HUS,PHY3377,Thực tập tính toán trong Khoa học Vật liệu,Laboratory in Computational Materials Science,3,,,,vi
+HUS,PHY3453,Thực tập tính toán Khoa học và Vật liệu sinh học,,3,,,,vi
+HUS,PHY3514,Mở đầu về lý thuyết trường lượng tử,Introduction to Quantum Field Theory,3,,,,vi
+HUS,PHY3337,Vật lý các hệ thấp chiều,Low dimensional physics,3,,,,vi
+HUS,PHY3513,Lý thuyết nhóm cho Vật lý,Group theory,3,,,,vi
+HUS,PHY3338,Lý thuyết hạt cơ bản,Particle Theory,3,,,,vi
+HUS,PHY3524,Mở đầu thuyết tương đối rộng,Introduction to General Relativity,3,,,,vi
+HUS,PHY3333,Thống kê lượng tử,Quantum Statistical physics,3,,,,vi
+HUS,PHY3334,Lý thuyết chất rắn,Solid State Theory,3,,,,vi
+HUS,PHY3528,Lý thuyết trường lượng tử cho hệ nhiều hạt,Introduction to Quantum Field Theory for many-body system,3,,,,vi
+HUS,PHY3530,Mở đầu về Vật lý sinh học,Introduction to Biophysics,3,,,,vi
+HUS,PHY3392,Mở đầu Vật lý vật liệu mềm và các hệ y sinh,Introduction to Physics of Soft Matter and Biophysics,3,,,,vi
+HUS,PHY3346,Vật lý chất rắn,Solid State Physics,3,,,,vi
+HUS,PHY3351,Vật lý linh kiện bán dẫn,Semiconductor Device Physics,3,,,,vi
+HUS,PHY3348,Từ học và Siêu dẫn,Superconductivity and Magnetism,3,,,,vi
+HUS,PHY3347,Vật lý bán dẫn,Semiconductors physics,3,,,,vi
+HUS,PHY3707,Các phép đo từ,Magnetic measurements,3,,,,vi
+HUS,PHY3713,Quang điện tử và Quang tử,Opto-electronics,3,,,,vi
+HUS,PHY3353,Quang bán dẫn,Optical Processes in Semiconductors,3,,,,vi
+HUS,PHY3517,Lý thuyết xử lý tín hiệu số,Theory of digital signal processing,3,,,,vi
+HUS,PHY3512,Điều chế xung và điều chế số,Pulse and Digital Modulation,3,,,,vi
+HUS,PHY3521,Lý thuyết truyền dẫn số,Theory of digital communication,3,,,,vi
+HUS,PHY3522,Vi điều khiển,Microcontrollers,3,,,,vi
+HUS,PHY3523,Điện tử ứng dụng trong đo đạc,Applied electronics for measurement,3,,,,vi
+HUS,PHY3423,Nguyên lý và ứng dụng siêu âm,Principles and Applications of Ultrasound,3,,,,vi
+HUS,PHY3424,Nguyên lý và ứng dụng kỹ thuật truyền tin số,Principles and Applications of Digital Communication Techniques,3,,,,vi
+HUS,PHY3379,Máy tính và ghép nối,Computer and Interfacing,3,,,,vi
+HUS,PHY3414,Dao động,Physics of Oscillation,3,,,,vi
+HUS,PHY3329,Vật lý laser và ứng dụng,Laser Physics and Applications,3,,,,vi
+HUS,PHY3390,Quang phổ học phân tử,Molecular Spectroscopy,3,,,,vi
+HUS,PHY3388,Quang phổ học nguyên tử,Atomic Spectroscopy,3,,,,vi
+HUS,PHY3391,Quang phổ học thực nghiệm,The basic of Experimental Spectroscopy,3,,,,vi
+HUS,PHY3401,Thông tin quang,Optical communication,3,,,,vi
+HUS,PHY3419,Vật lý trái đất,Physics of the Earth,3,,,,vi
+HUS,PHY3515,Địa chấn học,Seismology,3,,,,vi
+HUS,PHY3526,Các phương pháp trường thế áp dụng trong Địa Vật lý,Potential methods applied in Geophysics,3,,,,vi
+HUS,PHY3404,Phương pháp thăm dò điện,Geoelectrical Methods,3,,,,vi
+HUS,PHY3405,Phương pháp thăm dò từ,Geomagnetical Methods,3,,,,vi
+HUS,PHY3406,Phóng xạ và địa vật lý hạt nhân,Radioactive and Nuclear Geophysics,3,,,,vi
+HUS,PHY3407,Địa vật lý giếng khoan,Logging Geophysics,3,,,,vi
+HUS,PHY3408,Địa chất cho địa vật lý,Geology for Geophysicists,3,,,,vi
+HUS,PHY3432,Mô phỏng Vật lý bằng máy tính,Simulation of Physics Problems,3,,,,vi
+HUS,PHY3313,Lập trình nâng cao,Advanced Programming,3,,,,vi
+HUS,PHY3335,Hệ thống nhúng,Embedded Systems,3,,,,vi
+HUS,PHY3336,Lập trình cho thiết bị di động và Web,Programming for Mobile and Web,3,,,,vi
+HUS,PHY3380,Lập trình song song,Parallel Computing,3,,,,vi
+HUS,PHY3435,Hệ thống cơ sở dữ liệu,Database Systems,3,,,,vi
+HUS,PHY3527,Mở đầu lý thuyết lượng tử từ học,Introduction to Quantum theory of Magnetism,3,,,,vi
+HUS,PHY3393,Vật lý chất rắn ở nhiệt độ thấp,Physics of solids at low temperature,3,,,,vi
+HUS,PHY3446,Vật lý và kỹ thuật nhiệt độ thấp,Physics and low – temperature technique,3,,,,vi
+HUS,PHY3394,Nhiệt động lực học và ứng dụng,Thermodynamics and applications,3,,,,vi
+HUS,PHY3448,Vật lý siêu dẫn và ứng dụng,Superconductivity and applications,3,,,,vi
+HUS,PHY3472,Mô hình chuẩn và mở rộng,Standard Models and Beyond,3,,,,vi
+HUS,PHY3471,Vũ trụ học,Cosmology,3,,,,vi
+HUS,PHY3525,Mở đầu Vật lý hạt và Vật lý năng lượng cao,Introduction to Particle Physics and High Energy Physics,3,,,,vi
+HUS,PHY3461,Khoa học vật liệu đại cương,Introduction to Materials Science,3,,,,vi
+HUS,PHY3454,Thực tập thực tế,Internship,3,,,,vi
+HUS,PHY4050,Khóa luận tốt nghiệp,Undergraduate Thesis,7,,,,vi
+HUS,PHY3720,Vật lý hiện đại,Modern physics,4,,,,vi
+HUS,PHY3455,Tin học cho Vật lý,Informatics for Physics,3,,,,vi
+HUS,PHY2300,Toán cho vật lý,Mathematics for Physics,3,,,,vi
+HUS,PHY2306-KHVL,Cơ học lượng tử,Quantum Mechanics,3,,,,vi
+HUS,PHY2206,Kỹ thuật điện tử,Electronic Techniques,3,,,,vi
+HUS,PHY3529,Cấu trúc phổ,Spectroscopy Structure,3,,,,vi
+HUS,PHY2310,Vật lý hạt nhân và nguyên tử,Nuclear and Atomic Physics,3,,,,vi
+HUS,PHY3302,Điện động lực học,Electrodynamics,3,,,,vi
+HUS,PHY3704,Khoa học vật liệu đại cương,Introduction to Materials Science,4,,,,vi
+HUS,PHY3303,Vật lý thống kê,Statistical Physics,3,,,,vi
+HUS,PHY3167,Vật lý tính toán,Computational Physics,3,,,,vi
+HUS,PHY3700,Các phương pháp thực nghiệm trong Khoa học vật liệu,Experimental methods in Materials Science,3,,,,vi
+HUS,PHY3341,Vật lý chất rắn 1,Solid State Physics 1,4,,,,vi
+HUS,PHY3702,Cấu trúc thấp chiều và công nghệ vật liệu nano,Low dimensions Structures and Nanomaterials Technology,3,,,,vi
+HUS,PHY3703,Phương pháp phân tích cấu trúc vật liệu,Analysis Structure Method for Materials,3,,,,vi
+HUS,PHY3437,Kỹ thuật đo lường và xử lý tín liệu,Measurement and Signal Processing Techniques,3,,,,vi
+HUS,PHY3706,Từ học và vật liệu từ,Magnetism and Magnetic Materials,3,,,,vi
+HUS,PHY3135,Vật lý màng mỏng,Thin Films Physics,3,,,,vi
+HUS,PHY3342,Thực tập chuyên ngành từ học và siêu dẫn,Laboratory in Magnetism and Superconductivity,3,,,,vi
+HUS,PHY3710,Vật liệu vô định hình,Amorphous Materials,3,,,,vi
+HUS,PHY3452,Vật liệu từ liên kim loại,Intermetallic Magnetic Materials,3,,,,vi
+HUS,PHY3343,Thực tập chuyên ngành Vật lý bán dẫn,Laboratory in Semiconductor Physics,3,,,,vi
+HUS,PHY3712,Vật liệu và công nghệ bán dẫn,Semiconductor Materials and Technology,3,,,,vi
+HUS,PHY3465,Cảm biến và ứng dụng,Sensors and Applications,3,,,,vi
+HUS,PHY3722,Linh kiện bán dẫn chuyển đổi năng lượng,Semiconductor Device for Energy Conversion,3,,,,vi
+HUS,PHY3344,Khoa học Vật liệu tính toán,Computational Materials Science,3,,,,vi
+HUS,PHY3345,Vật lý chất rắn 2,Solid State Physics 2,4,,,,vi
+HUS,PHY3354,Thực tập chuyên ngành Khoa học vật liệu tính toán,Laboratory in Computational Materials Science,3,,,,vi
+HUS,PHY3505,Phương pháp Toán – lý,Mathematical- Physical Method,3,,,,vi
+HUS,PHY3718,Phương pháp Monte Carlo,Monte Carlo Method,2,,,,vi
+HUS,PHY4090,Khóa luận tốt nghiệp,Undergraduate Thesis,7,,,,vi
+HUS,PHI1004,Những nguyên lý cơ bản của chủ nghĩa Mác - Lênin 1,Fundamental Principles of Marxism - Leninism 1,2,,,,vi
+HUS,PHI1005,Những nguyên lý cơ bản của chủ nghĩa Mác - Lênin 2,Fundamental Principles of Marxism - Leninism 2,3,,,,vi
+HUS,HIS1002,Đường lối cách mạng của Đảng Cộng sản Việt Nam,The Revolutionary line of the Communist Party of Vietnam,3,,,,vi
+HUS,INT1003,Tin học cơ sở 1,Introduction to Informatics 1,2,,,,vi
+HUS,INT1005,Tin học cơ sở 3,Introduction to Informatics 3,2,,,,vi
+HUS,FLF2101,Tiếng Anh cơ sở 1,General English 1,4,,,,vi
+HUS,FLF2102,Tiếng Anh cơ sở 2,General English 2,5,,,,vi
+HUS,FLF2103,Tiếng Anh cơ sở 3,General English 3,5,,,,vi
+HUS,MAT1090,Đại số tuyến tính,Linear Algebra,3,,,,vi
+HUS,MAT1091,Giải tích 1,Calculus 1,3,,,,vi
+HUS,MAT1192,Giải tích 2,Calculus 2,2,,,,vi
+HUS,MAT1101,Xác suất thống kê,Probability and Statistics,3,,,,vi
+HUS,PHY1100,Cơ - Nhiệt,Mechanics - Thermodynamics,3,,,,vi
+HUS,PHY1103,Điện - Quang,Electromagnetism - Optics,3,,,,vi
+HUS,PHY1104,Thực hành Vật lý đại cương,General Physics Practice,2,,,,vi
+HUS,GEO2317,Địa lý học,Fundamental Geography,5,,,,vi
+HUS,GEO2318,Trắc địa đại cương,Geodesy,3,,,,vi
+HUS,GEO2060,Bản đồ đại cương,Cartography,3,,,,vi
+HUS,GEO2091,Cơ sở viễn thám,Fundamentals of remote sensing,3,,,,vi
+HUS,GEO2319,Hệ thống thông tin địa lý,Geographic Information System,3,,,,vi
+HUS,GEO2320,Khoa học môi trường và Biến đổi khí hậu,Environmental Science and Climate change,2,,,,vi
+HUS,GEO2321,Toán trong địa lý,Mathematics in Geography,2,,,,vi
+HUS,GEO2322,Ứng dụng viễn thám và GIS trong nghiên cứu địa lý và môi trường biển,Application of remote sensing and GIS in studies of marine geography and environment,2,,,,vi
+HUS,GEO2323,Quản lý tài nguyên và môi trường,Environment and Resource Management,2,,,,vi
+HUS,GEO3208,Địa chất đại cương,Fundamentals of Geology,3,,,,vi
+HUS,GEO3221,Địa mạo học,Geomorphology,3,,,,vi
+HUS,GEO3209,Khí hậu - Thuỷ văn học,Climatology - Hydrographic,4,,,,vi
+HUS,GEO2110,Cơ sở thổ nhưỡng và địa lý thổ nhưỡng,Soil science and soil geography,3,,,,vi
+HUS,GEO3224,Địa lý và môi trường biển,Marine Geography and Environment,3,,,,vi
+HUS,GEO3225,Địa sinh vật và Sinh thái cảnh quan,Biogeography and Landscape Ecology,4,,,,vi
+HUS,GEO3227,Tai biến thiên nhiên,Natural Hazards,2,,,,vi
+HUS,GEO3229,Dân số học và địa lý dân cư,Demography and population geography,3,,,,vi
+HUS,GEO2025,Cơ sở quy hoạch và tổ chức lãnh thổ,Fundamental planning and territorial organization,2,,,,vi
+HUS,GEO3230,Địa lý Thế giới và khu vực,World and Regional Geography,3,,,,vi
+HUS,GEO3231,Địa lý Việt Nam,Geography of Vietnam,5,,,,vi
+HUS,GEO2303,Thực tập thiên nhiên,Nature Fieldtrip,2,,,,vi
+HUS,GEO3210,Thực tập trắc địa đại cương,Practice on Geodesy,2,,,,vi
+HUS,GEO3226,Thực tập cơ sở địa lý,Physical Geography Fieldtrip,2,,,,vi
+HUS,GEO4070,Thực tập chuyên ngành,Fieldtrip for specific purposes,2,,,,vi
+HUS,GEO4071,Niên luận,Essay,2,,,,vi
+HUS,GEO3212,Khoa học cảnh quan và ứng dụng,Landscape science and applications,4,,,,vi
+HUS,GEO3213,Kinh tế Môi trường và Kinh tế sinh thái,Environmental Economics and Ecological Economics,2,,,,vi
+HUS,GEO3214,Phương pháp và công nghệ trong nghiên cứu sinh thái cảnh quan và môi trường,Methods and technologies for studies of landscape ecology and environment,4,,,,vi
+HUS,GEO3237,Phân loại thực vật và các hệ sinh thái rừng Việt Nam,Taxonomy of Plant and Forest Ecosystems in Vietnam,3,,,,vi
+HUS,GEO3294,Địa mạo động lực,Dynamic Geomorphology,3,,,,vi
+HUS,GEO3238,Địa mạo ứng dụng,Applied Geomorphology,3,,,,vi
+HUS,GEO3239,Địa chất và biến đổi môi trường trong Đệ tứ,Geology and Environmental Change in Quaternary,3,,,,vi
+HUS,GEO3116,Phương pháp nghiên cứu và lập bản đồ địa mạo,Methods for Geomorphological Research and Mapping,2,,,,vi
+HUS,GEO3117,Ứng dụng viễn thám và GIS trong nghiên cứu địa mạo và tai biến thiên nhiên,Application of Remote sensing and GIS in studies of geomorphology and natural hazards,2,,,,vi
+HUS,GEO3295,Địa mạo bờ biển,Coastal Geomorphology,3,,,,vi
+HUS,GEO3242,Địa mạo và địa chất biển,Marine Geology and Geomorphology,3,,,,vi
+HUS,GEO3243,Sinh thái học biển,Marine Ecology,3,,,,vi
+HUS,GEO3023,Phương pháp nghiên cứu địa lý và môi trường biển,Methods for Researching Marine Geography and Environment,2,,,,vi
+HUS,GEO3296,Quản lý biển,Marine Management,2,,,,vi
+HUS,GEO3246,Bản đồ địa hình và Bản đồ số,Topographic map and digital cartography,3,,,,vi
+HUS,GEO3247,Phân tích không gian,Spatial Analysis,3,,,,vi
+HUS,GEO3248,Xử lý ảnh số,Digital Image Processing,3,,,,vi
+HUS,GEO3118,Trực quan hóa địa lý,Geovisualization,4,,,,vi
+HUS,GEO3298,Phương pháp nghiên cứu Địa lý nhân văn,Research methods in Human Geography,4,,,,vi
+HUS,GEO3299,Địa lý công nghiệp và đô thị,Industrial and Urban Geography,2,,,,vi
+HUS,GEO3090,Địa lý nông nghiệp,Agricultural Geography,2,,,,vi
+HUS,GEO3300,Cơ sở kinh tế sinh thái,Basic Ecological Economics,2,,,,vi
+HUS,GEO3114,Địa lý xã hội,Social Geography,3,,,,vi
+HUS,GEO3254,Địa lý du lịch,Tourism Geography,3,,,,vi
+HUS,GEO3255,Tài nguyên và môi trường du lịch,Tourism Resources and Environment,3,,,,vi
+HUS,GEO3253,Địa lý văn hóa và các dân tộc Việt Nam,Cultural Geography and Ethnics in Vietnam,3,,,,vi
+HUS,GEO3259,Quy hoạch phát triển đô thị và nông thôn,Urban and Rural Planning,3,,,,vi
+HUS,GEO3260,Quy hoạch bảo vệ môi trường,Environmental Protection Planning,3,,,,vi
+HUS,GEO3261,Ứng dụng viễn thám và GIS trong quy hoạch và tổ chức lãnh thổ,Applied GIS and Remote Sensing in Territorial Organization and Planning,3,,,,vi
+HUS,EVS2304,"Cơ sở môi trường đất, nước, không khí","Fundamentals of Environment of soil, water and air",3,,,,vi
+HUS,GLO3111,Địa chất môi trường,Environmental Geology,3,,,,vi
+HUS,GEO4075,Khóa luận tốt nghiệp,Thesis,7,,,,vi
+HUS,GEO3219,Đánh giá tác động môi trường,Environmental Impact Assessment,3,,,,vi
+HUS,GEO3301,Thiết kế và thực hiện dự án,Project planning and implementation,3,,,,vi
+HUS,GEO3302,Địa lý vùng,Regional Geography,2,,,,vi
+HUS,GEO2310,Địa mạo học trong quản lý đất đai,Geomorphology in Land Management,2,,,,vi
+HUS,GEO2313,Bảo vệ tài nguyên và môi trường đất,Protection of Soil Resource and Environment,2,,,,vi
+HUS,GEO3262,Cơ sở và lịch sử quản lý đất đai,Fundamentals and History of Land Administration,4,,,,vi
+HUS,GEO3263,Pháp luật đất đai,Land law,2,,,,vi
+HUS,GEO2076,Quản lý tài chính đất đai,Land finance management,2,,,,vi
+HUS,GEO3265,Đánh giá đất và Quy hoạch sử dụng đất đai,Land evaluation and land use planning,4,,,,vi
+HUS,GEO3266,Thổ nhưỡng và Bản đồ thổ nhưỡng,Soil science and soil Map,2,,,,vi
+HUS,GEO3267,Đánh giá hiện trạng và biến động sử dụng đất đai,Evaluation of land use and land use change,2,,,,vi
+HUS,GEO3215,Đăng ký đất đai và hồ sơ địa chính,Land registration and cadastral records,3,,,,vi
+HUS,GEO3269,Hệ thống thông tin đất đai,Land Information System,3,,,,vi
+HUS,GEO3270,Xử lý số liệu đo đạc,Land Survey Data Processing,3,,,,vi
+HUS,GEO3271,Đo đạc địa chính và ứng dụng tin học trong thành lập bản đồ,Cadastral Surveying and Application of information technology in mapping,4,,,,vi
+HUS,GEO3272,Thực tập đo đạc địa chính,Cadastral survey practice,2,,,,vi
+HUS,GEO2007,Thực tập trắc địa đại cương,Practice on Geodesy,2,,,,vi
+HUS,GEO3304,Trắc địa ảnh và Công nghệ ảnh số,Digital Photogrammetry,3,,,,vi
+HUS,GEO3305,"Giải đoán, điều vẽ ảnh",Photo Interpretation,2,,,,vi
+HUS,GEO3275,"Thực tập Công nghệ ảnh số và giải đoán, điều vẽ ảnh",Field practice on Digital Photogrammetry and Photo Interpretation,2,,,,vi
+HUS,GEO4073,Thực tập chuyên ngành,Specialized practice,2,,,,vi
+HUS,GEO4074,Niên luận,Essay,2,,,,vi
+HUS,GEO3276,GIS ứng dụng,Applied GIS,3,,,,vi
+HUS,GEO3277,Bản đồ chuyên đề trong quản lý đất đai,Thematic maps in Land Administration,2,,,,vi
+HUS,GEO3216,Hệ thống thông tin bất động sản,Real-estate Information System,3,,,,vi
+HUS,GEO3043,Trắc địa vệ tinh,Satellite Geodesy,2,,,,vi
+HUS,GEO3073,Trắc địa biển,Sea Surveying,2,,,,vi
+HUS,GEO3041,Trắc địa cao cấp,Geodesy,2,,,,vi
+HUS,GEO3280,Thanh tra đất đai,Land Inspection,2,,,,vi
+HUS,GEO3281,Quy hoạch đô thị và khu dân cư nông thôn,Urban and rural planning studies,3,,,,vi
+HUS,GEO3282,Định giá đất,Land Valuation,3,,,,vi
+HUS,GEO3283,Xây dựng và quản lý cơ sở dữ liệu địa chính,Building and management land administration database,2,,,,vi
+HUS,GEO3217,Quản lý thị trường bất động sản,Real estate management,2,,,,vi
+HUS,GEO3218,"Thống kê, kiểm kê đất đai",Land statistics and inventory,2,,,,vi
+HUS,GEO3293,Quản lý và sử dụng đất nông nghiệp,Agricultural land management and use,2,,,,vi
+HUS,EVS2000,Khoa học sự sống,Life Sciences,3,,,,vi
+HUS,CHE1081,Hóa hữu cơ,Organic Chemistry,3,,,,vi
+HUS,BIO2202,Hóa sinh học,Biochemistry,3,,,,vi
+HUS,CHE1057,Hóa học phân tích,Analytical Chemistry,3,,,,vi
+HUS,EVS3463,Khoa học và công nghệ môi trường,Environmental Science and Technology,3,,,,vi
+HUS,EVS2305,Biến đổi khí hậu,Climate Change,3,,,,vi
+HUS,EVF2039,Khởi nghiệp,Startup,3,,,,vi
+HUS,EVS3402,Khí tượng và khí hậu học,Meteorology and Climatology,3,,,,vi
+HUS,EVF2001,Hệ thống cây trồng vật nuôi an toàn,Safe Crop and Livestock Systems,3,,,,vi
+HUS,EVS3403,Phương pháp nghiên cứu khoa học,Scientific Research Methodology,2,,,,vi
+HUS,EVF2002,An ninh lương thực,Food Security,3,,,,vi
+HUS,EVF2003,Công nghệ bao bì và đóng gói thực phẩm,Food Packaging Technology,3,,,,vi
+HUS,EVS3462,Truyền nhiệt chuyển khối,Heat Transfer – Mass Transfer,3,,,,vi
+HUS,EVF2004,Nông nghiệp công nghệ cao,High-tech Agriculture,3,,,,vi
+HUS,EVS2108,Thống kê ứng dụng trong khoa học thực phẩm,Applied Statistics in Food Science,3,,,,vi
+HUS,EVF2040,Nhập môn Khoa học và Công nghệ thực phẩm,Introduction to Food Science and Technology,3,,,,vi
+HUS,EVF2033,Tiếng Anh chuyên ngành,English in Food Science and Technology,3,,,,vi
+HUS,BIO3190,Hóa – Sinh thực phẩm,Food Biochemistry,3,,,,vi
+HUS,BIO3191,Vi sinh vật học thực phẩm,Food Microbiology,4,,,,vi
+HUS,EVF2007,Khoa học dinh dưỡng và Tư vấn dinh dưỡng cộng đồng,Nutrition Science and Community Nutrition Counsel,3,,,,vi
+HUS,BIO3192,Thực tập vi sinh thực phẩm,Food Microbiology Practice,2,,,,vi
+HUS,BIO3193,Thực tập hóa sinh thực phẩm,Food Biochemistry Practice,2,,,,vi
+HUS,EVS4071,Thực tập hóa học,Chemical Practice,2,,,,vi
+HUS,EVF2011,Công nghệ chế biến thực phẩm từ nguyên liệu có nguồn gốc động vật,The Fundamental Principles of Food Processing from Animal-derived Ingredients,3,,,,vi
+HUS,EVF2012,Công nghệ chế biến thực phẩm từ nguyên liệu có nguồn thực vật,Basic Principles of Food Processing from Plant Sources,3,,,,vi
+HUS,EVF2014,Khoa học và công nghệ bảo quản sau thu hoạch,Post-harvest Preservation Science and Technology,3,,,,vi
+HUS,EVF2015,Khoa học và công nghệ lên men thực phẩm,Science and Technology of Food Fermentation,3,,,,vi
+HUS,EVF2016,Phụ gia thực phẩm,Food Additives,2,,,,vi
+HUS,EVF2017,Quản lí môi trường trong chế biến thực phẩm,Environmental Management in Food Processing,2,,,,vi
+HUS,EVF2018,Chính sách quản lí chất lượng sản phẩm,Policy on Food Quality Management,2,,,,vi
+HUS,EVF2032,Độc học môi trường và sức khỏe con người,Environmental Toxicology and Human Health,2,,,,vi
+HUS,EVF2019,An toàn và vệ sinh thực phẩm,Food Safety and Hygiene,2,,,,vi
+HUS,EVF2020,Hệ thống quản lí và đảm bảo chất lượng sản phẩm thực phẩm,Food Quality Management and Assurance System,2,,,,vi
+HUS,EVF2021,Các phương pháp đánh giá chất lượng sản phẩm thực phẩm,Food Quality Assessment Methods,5,,,,vi
+HUS,EVF2034,Thực tập thực tế,Field Trip,2,,,,vi
+HUS,EVF2035,Thực tập công nghiệp,Industrial Field Trip (Internship),3,,,,vi
+HUS,EVF2036,Thực hành khởi nghiệp,Practical Startup,2,,,,vi
+HUS,EVF2037,Thực tập sản xuất,Practical Production,2,,,,vi
+HUS,EVS3232,Hình họa vẽ kĩ thuật,Descriptive Geometry and Technical Drawing,3,,,,vi
+HUS,EVF2022,Kiểm soát an toàn sinh học thực phẩm,Food Biosafety Risk Management,3,,,,vi
+HUS,EVF2023,Sản xuất sạch hơn trong sản xuất và chế biến thực phẩm,Cleaner Production in Food Processing,3,,,,vi
+HUS,EVF2024,Quy hoạch các vùng nguyên liệu thực phẩm,Planning Areas for Food Materials,3,,,,vi
+HUS,EVF2025,Chính sách quản lí và khai thác thực phẩm,Policy on Food Management and Use,3,,,,vi
+HUS,EVF2026,Công nghệ sinh học trong thực phẩm,Food Biotechnology,3,,,,vi
+HUS,EVF2027,Công nghệ bảo quản thực phẩm,Food Preservation Technology,3,,,,vi
+HUS,EVF2028,Cơ sở thiết kế nhà máy thực phẩm,Principle of Basic Design in Food Processing Factory,3,,,,vi
+HUS,EVF2029,Tự động hóa và tối ưu hóa trong chế biến thực phẩm,Automation and Optimization in Food Processing,3,,,,vi
+HUS,EVF2030,Thực phẩm chức năng và thực phẩm biến đổi gen,Functional Foods and Genetically Modified Foods,3,,,,vi
+HUS,EVF2031,Đánh giá rủi ro an toàn thực phẩm,Risk Assessment in Food Safety,3,,,,vi
+HUS,EVF2050,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,EVF2038,Đồ án khoa học và công nghệ thực phẩm,Food Science and Technology Project,4,,,,vi
+HUS,INT1000,Tin học cơ sở,Introduction to Informatics,3,,,,vi
+HUS,EVO2000,Kỹ năng phân tích và giải quyết vấn đề,Problem analysis and solving,3,,,,vi
+HUS,BIO3500,Sinh học người đại cương,General Human Biology,3,,,,vi
+HUS,EVO2042,Phương pháp nghiên cứu khoa học,Scientific Research methodology,3,,,,vi
+HUS,EVS3491,Viễn thám và hệ thống thông tin địa lý,Geographic information system,3,,,,vi
+HUS,EVS3248,Kinh tế môi trường,Environmental economics,3,,,,vi
+HUS,EVO2051,Khởi nghiệp,Start-up,3,,,,vi
+HUS,EVS2302,Khoa học môi trường đại cương,Fundamental of Environmental Sciences,3,,,,vi
+HUS,EVS3490,Cơ sở kỹ thuật môi trường,Fundamental of Environmental Engineering,3,,,,vi
+HUS,EVS3492,Cơ sở công nghệ hóa sinh,General biochemical technology,3,,,,vi
+HUS,EVS3493,Vi sinh môi trường,Environmental Microbiology,3,,,,vi
+HUS,EVS3406,Nhập môn khoa học bền vững,Introduction to Sustainability Sciences,3,,,,vi
+HUS,EVF2041,Khoa học thực phẩm và dinh dưỡng,Food Science and Nutrition,3,,,,vi
+HUS,EVO2001,"Nhập môn Môi trường, Sức khoẻ và An toàn","Introduction to Environment, Health and Safety",3,,,,vi
+HUS,EVS2017,Pháp luật và chính sách môi trường,Environmental law and legislation,2,,,,vi
+HUS,EVS3478,Ô nhiễm và đánh giá tác động môi trường,Pollution and Environmental Impact Assessment,3,,,,vi
+HUS,EVO2002,Các phương pháp lấy mẫu và phân tích môi trường,Methods of environmental sampling and analysis,3,,,,vi
+HUS,EVO2003,Dịch tễ học sức khoẻ môi trường - nghề nghiệp,Environmental and Occupational Epidemiology,3,,,,vi
+HUS,EVO2004,"Chính sách, pháp luật về an toàn, vệ sinh lao động",Law and legislation on safety and industrial hygiene,2,,,,vi
+HUS,EVO2005,Tiếng Anh chuyên ngành,"English for Specific Purpose - Occupational Safety, Health and Environment",3,,,,vi
+HUS,EVO2006,"Hệ thống quản lý môi trường, sức khoẻ và an toàn","Environment, health and safety management system",4,,,,vi
+HUS,EVO2007,Vệ sinh công nghiệp,Industrial hygiene,4,,,,vi
+HUS,EVO2008,Kỹ thuật an toàn và bảo hộ lao động,Occupational safety and labor protection techniques,4,,,,vi
+HUS,EVO2009,"Các công cụ và phương pháp đánh giá an toàn, vệ sinh lao động",Tools and methods on occupational safety and health assessment,3,,,,vi
+HUS,EVO2010,"Kiểm định, huấn luyện về an toàn, vệ sinh lao động",Inspection and training on occupational safety and health,3,,,,vi
+HUS,EVO2011,Quan trắc môi trường lao động,Working environmental monitoring,3,,,,vi
+HUS,EVO2012,"Đánh giá phơi nhiễm và quản lý nguy cơ môi trường, an toàn và sức khoẻ","Exposure assessment and environment, safety, and health risk management",3,,,,vi
+HUS,EVO2013,Kỹ thuật và quản lý ứng phó khẩn cấp trong môi trường lao động,Techniques and management tools on emergency response at work,3,,,,vi
+HUS,EVO2014,Sức khoẻ môi trường và bệnh nghề nghiệp,Environmental health and occupational diseases,4,,,,vi
+HUS,EVO2015,Tâm sinh lý lao động và Écgônômi,Occupational psychology and Ergonomics,2,,,,vi
+HUS,EVO2016,An toàn nghề nghiệp và cơ chế bảo hiểm,Occupational safety and insurance,2,,,,vi
+HUS,EVO2017,"Hệ thống thông tin môi trường, an toàn và sức khoẻ","Environment, safety, and health information systems",3,,,,vi
+HUS,EVO2018,"Giáo dục, truyền thông về môi trường, an toàn và sức khoẻ","Education & communication on environment, safety, and health",3,,,,vi
+HUS,EVO2019,Thực tập thực tế,Fieldtrip,2,,,,vi
+HUS,EVO2020,"Thực hành nghề nghiệp môi trường, an toàn và sức khoẻ","Environment, safety and health professional practice",2,,,,vi
+HUS,EVO2021,Đồ án 1,Project 1,2,,,,vi
+HUS,EVO2022,Đồ án 2,Project 2,3,,,,vi
+HUS,EVO2023,Thống kê ứng dụng trong môi trường và khoa học sự sống,Applied statistics in environment and life science,3,,,,vi
+HUS,EVO2024,Thiết kế - Vẽ kỹ thuật,Design- Technical drawing,3,,,,vi
+HUS,EVS3244,Quản lý môi trường,Environmental management,3,,,,vi
+HUS,EVS3254,Quan trắc môi trường,Environmental monitoring,3,,,,vi
+HUS,EVS3497,GIS trong quản lý môi trường,GIS in environmental management,3,,,,vi
+HUS,EVS3494,"Ô nhiễm đất, nước, không khí và biện pháp kiểm soát, quản lý","Management and control of soil, water, air pollution",3,,,,vi
+HUS,EVS3495,Quản lý chất thải nguy hại,Hazardous Waste Management,3,,,,vi
+HUS,EVS3496,Quản lý rủi ro sự cố môi trường,Environmental incident risk management,2,,,,vi
+HUS,EVO2025,Quản lý nguồn nhân lực,Human resources management,3,,,,vi
+HUS,EVO2026,Xây dựng và đánh giá hồ sơ quản lý sức khoẻ người lao động,Developing and evaluating employee health management records,2,,,,vi
+HUS,EVO2027,An toàn phóng xạ,Radiation safety,2,,,,vi
+HUS,EVO2028,An toàn sinh học,Biological safety,3,,,,vi
+HUS,EVO2029,"An toàn điện, hoá chất",Electrical and chemical safety,2,,,,vi
+HUS,EVO2030,An toàn cháy nổ,Fire safety,2,,,,vi
+HUS,EVO2031,An toàn trong một số ngành công nghiệp đặc thù,Safety in some specific industries,3,,,,vi
+HUS,EVO2032,Xây dựng và đánh giá hồ sơ vệ sinh và quan trắc môi trường lao động,Developing and evaluating working environment hygiene and monitoring records,3,,,,vi
+HUS,EVO2033,Kỹ thuật quan trắc yếu tố vật lý trong môi trường lao động,Monitoring techniques of physical factors in the working environment,2,,,,vi
+HUS,EVO2034,Kỹ thuật quan trắc yếu tố hoá học trong môi trường lao động,Monitoring techniques of chemical factors in the working environment,2,,,,vi
+HUS,EVO2035,Kỹ thuật quan trắc yếu tố sinh học trong môi trường lao động,Monitoring techniques of biological factors in the working environment,2,,,,vi
+HUS,EVO2036,Kỹ thuật quan trắc yếu tố tâm sinh lý lao động và écgônômi trong môi trường lao động,Monitoring techniques of psychological and ergonomic factors in the working environment,2,,,,vi
+HUS,EVO2037,Kỹ thuật quan trắc chất thải trong môi trường lao động,Waste monitoring techniques in working environment,2,,,,vi
+HUS,EVO2038,Sản xuất và quản lý doanh nghiệp bền vững,Sustainable production and corporate management,3,,,,vi
+HUS,EVO2039,Môi trường và an toàn lao động trong nông nghiệp,Environment and occupational safety in argriculture,2,,,,vi
+HUS,EVS3428,Mô hình hoá môi trường,Environmental modelling,3,,,,vi
+HUS,EVO2041,An toàn trong xây dựng,Construction safety,2,,,,vi
+HUS,EVS2016,Độc học và sức khoẻ môi trường,Environmental Toxicology and Health,3,,,,vi
+HUS,EVO2050,Đồ án tốt nghiệp,Graduation Thesis,10,,,,vi
+HUS,GEO2400,Khoa học quản lý,Science of Management,3,,,,vi
+HUS,GEO2300,Địa lý học,Fundamentals of Geography,3,,,,vi
+HUS,GEO2402,Kinh tế học phát triển,Development Economics,3,,,,vi
+HUS,GEO2403,Cơ sở quản lý đất đai và bất động sản,Fundamentals of Land Management and Real Estate,3,,,,vi
+HUS,GEO2404,Cơ sở hệ thông tin địa lý,Fundamentals of Geographic Information System,3,,,,vi
+HUS,GEO2304,Khoa học môi trường và Biến đổi khí hậu,Environmental Science and Climate Change,3,,,,vi
+HUS,GEO2406,Lập trình GIS,Geographic Information System Programming,3,,,,vi
+HUS,GEO2407,Hành chính công,Public Administration,2,,,,vi
+HUS,GEO3400,Địa lý đô thị,Urban Geography,3,,,,vi
+HUS,GEO3401,Quản lý phát triển đô thị,Management of Urban Development,3,,,,vi
+HUS,GEO3402,Chính sách pháp luật về bất động sản,Legal Policy of Real Estate,3,,,,vi
+HUS,GEO3403,Kinh tế đô thị và bất động sản,Urban and Real Estate Economics,3,,,,vi
+HUS,GEO3407,Cơ sở quy hoạch,Fundamentals of Planning,3,,,,vi
+HUS,GEO3408,Quy hoạch đô thị,Urban Planning,3,,,,vi
+HUS,GEO3409,Thị trường bất động sản,Real Estate Market,3,,,,vi
+HUS,GEO3412,Hệ thống thông tin đô thị,Urban Information System,3,,,,vi
+HUS,GEO3413,Thực tập cơ sở đô thị và bất động sản,Fundamental Urban Studies and Real Estate Fieldtrip,3,,,,vi
+HUS,GEO3414,Thực tập quản lý đô thị và bất động sản,Practice of Urban and Real Estate Management,3,,,,vi
+HUS,GEO3415,Thực tập chuyên ngành và thực hành khởi nghiệp,Professional and Entrepreneurship Practice,3,,,,vi
+HUS,GEO3416,Niên luận,Essay,2,,,,vi
+HUS,GEO3404,Quản lý tài chính công đô thị,Management of Urban Public Finance,3,,,,vi
+HUS,GEO3405,Sinh thái cảnh quan đô thị,Urban Landscape Ecology,3,,,,vi
+HUS,GEO3406,Xã hội học đô thị,Urban Sociology,3,,,,vi
+HUS,GEO3410,Quản lý dự án đầu tư,Management of Investment Project,3,,,,vi
+HUS,GEO3411,Viễn thám và GIS ứng dụng,Application of GIS and Remote Sensing,3,,,,vi
+HUS,GEO3421,Đăng ký bất động sản,Real Estate Registration,3,,,,vi
+HUS,GEO3425,Đánh giá tác động môi trường đô thị,Assessment of Urban Environment Impact,3,,,,vi
+HUS,GEO3417,Quản lý nhà nước về đất đai và bất động sản,State Management of Land and Real Estate,3,,,,vi
+HUS,GEO3418,Quản lý xây dựng đô thị,Management of Urban Construction,3,,,,vi
+HUS,GEO3419,Kinh tế môi trường đô thị,Urban Environmental Economics,3,,,,vi
+HUS,GEO3420,Thanh tra đất đai và xây dựng,Inspection of Land and Construction,3,,,,vi
+HUS,GEO3422,Quản lý phát triển văn hóa – xã hội,Management of Social-cultural Development,3,,,,vi
+HUS,GEO3423,Quản lý môi trường đô thị,Urban Environmental Management,3,,,,vi
+HUS,GEO3424,Địa lý dân cư đô thị,Urban Population Geography,3,,,,vi
+HUS,GEO3426,Quy hoạch đô thị sinh thái,Eco-city Planning,3,,,,vi
+HUS,GEO3427,Quy hoạch và thiết kế cảnh quan đô thị,Urban Landscape Planning and Design,3,,,,vi
+HUS,GEO3428,Quy hoạch bảo vệ môi trường đô thị,Urban Environmental Planning,3,,,,vi
+HUS,GEO3429,Quy hoạch sử dụng đất cho phát triển đô thị,Land Use Planning for Urban Development,3,,,,vi
+HUS,GEO3529,Tai biến và rủi ro môi trường đô thị,Urban Hazards and Risks,3,,,,vi
+HUS,GEO3430,Phong thủy trong quy hoạch đô thị và bất động sản,Principles of Geomancy in Urban Planning and Real Estate,3,,,,vi
+HUS,GEO3431,Địa mạo trong quy hoạch đô thị,Geomorphology in Urban Planning,3,,,,vi
+HUS,GEO3432,Quản trị kinh doanh,Business Administration,3,,,,vi
+HUS,GEO3433,Định giá bất động sản,Real Estate Valuation,3,,,,vi
+HUS,GEO3434,Đầu tư và tài chính bất động sản,Real Estate Finance and Investment,3,,,,vi
+HUS,GEO3435,Môi giới bất động sản,Real Estate Brokerage,3,,,,vi
+HUS,GEO3436,Marketing bất động sản,Real Estate Marketing,3,,,,vi
+HUS,GEO3437,Chính quyền đô thị điện tử,E-Urban Government,3,,,,vi
+HUS,GEO3438,Dữ liệu lớn trong quản lý đô thị và bất động sản,Big Data in Urban Management and Real Estate,3,,,,vi
+HUS,GEO3439,Thống kê và phân tích dữ liệu không gian,Statistics and Spatial Data Analysis,3,,,,vi
+HUS,GEO3440,Hạ tầng dữ liệu không gian đô thị,Urban Spatial Data Infrastructure,3,,,,vi
+HUS,GEO3441,GIS trong quản lý đô thị và bất động sản,GIS in Urban Management and Real Estate,3,,,,vi
+HUS,GEO3442,Hệ thống thông tin bất động sản,Real Estate Information System,3,,,,vi
+HUS,GEO4080,Khóa luận tốt nghiệp,Thesis,7,,,,vi
+HUS,GEO3443,Đô thị hóa và quản lý sử dụng đất đô thị,Urbanization and Urban Land Use Management,2,,,,vi
+HUS,GEO3444,Phát triển bất động sản,Real Estate Development,2,,,,vi
+HUS,GEO3445,Thực hành quản lý dự án,Project Management Practice,3,,,,vi
+HUS,FLF1105,Tiếng Anh A1,,4,,,,vi
+HUS,FLF1106,Tiếng Anh A2,,5,,,,vi
+HUS,MAT1092,Giải tích 2,,3,,,,vi
+HUS,CHE1051,Hóa học đại cương 1,,3,,,,vi
+HUS,CHE1052,Hóa học đại cương 2,,3,,,,vi
+HUS,CHE1069,Thực tập hóa học đại cương,,2,,,,vi
+HUS,MAT1072,Đại số hàm nhiều biến,,2,,,,vi
+HUS,PHY2044,Vật lý lượng tử,,2,,,,vi
+HUS,CHE1077,Hóa học vô cơ 1,,3,,,,vi
+HUS,CHE1054,Thực tập hóa học vô cơ 1,,2,,,,vi
+HUS,CHE1055,Hóa học hữu cơ 1,,4,,,,vi
+HUS,CHE2114,Hóa học hữu cơ 2,,3,,,,vi
+HUS,CHE1058,Thực tập hóa học phân tích,,2,,,,vi
+HUS,CHE1083,Hóa lý 1,,3,,,,vi
+HUS,CHE1084,Hóa lý 2,,5,,,,vi
+HUS,CHE1191,Thực tập hóa học hữu cơ 1,,2,,,,vi
+HUS,CHE2005,Thực tập hóa hữu cơ 2,,2,,,,vi
+HUS,CHE2016,Thực tập hóa hữu cơ 3,,2,,,,vi
+HUS,CHE1085,Thực tập hóa lý 1,,2,,,,vi
+HUS,CHE2008,Thực tập hóa lý 2,,2,,,,vi
+HUS,CHE2017,Thực tập hóa lý 3,,2,,,,vi
+HUS,CHE1086,Các phương pháp phân tích công cụ,,3,,,,vi
+HUS,CHE1087,Thực tập các phương pháp phân tích công cụ,,2,,,,vi
+HUS,CHE1078,Các phương pháp vật lý và hóa lý ứng dụng trong hoá học,,3,,,,vi
+HUS,CHE1089,Thực tập các phương pháp vật lý và hóa lý ứng dụng trong hoá học,,2,,,,vi
+HUS,CHE1067,Hóa học các hợp chất cao phân tử,,2,,,,vi
+HUS,CHE1048,Hóa keo,,2,,,,vi
+HUS,CHE1088,Các phương pháp phân tích hiện đại,,3,,,,vi
+HUS,CHE1075,Cơ sở hóa sinh,,3,,,,vi
+HUS,CHE1090,Hóa học vô cơ 2,,3,,,,vi
+HUS,CHE1065,Cơ sở hóa học vật liệu,,3,,,,vi
+HUS,CHE1091,Hóa kĩ thuật,,3,,,,vi
+HUS,CHE1062,Thực tập hóa kĩ thuật,,2,,,,vi
+HUS,CHE2009,Niên luận,,2,,,,vi
+HUS,CHE2010,Thực tập thực tế,,2,,,,vi
+HUS,CHE1092,Đối xứng phân tử và lý thuyết nhóm,,3,,,,vi
+HUS,CHE3195,Hoá học môi trường,,2,,,,vi
+HUS,CHE2003,Thực tập hóa vô cơ 2,,2,,,,vi
+HUS,CHE1104,Hóa học dầu mỏ,,2,,,,vi
+HUS,CHE3136,Các phương pháp phân tích cấu trúc trong hóa vô cơ,,2,,,,vi
+HUS,CHE3005,Hóa học phức chất,,2,,,,vi
+HUS,CHE3002,Vật liệu vô cơ,,2,,,,vi
+HUS,CHE3003,Vật liệu nano và composit,,2,,,,vi
+HUS,CHE3006,Hóa sinh vô cơ,,2,,,,vi
+HUS,CHE3007,Hóa học các nguyên tố đất hiếm,,2,,,,vi
+HUS,CHE3008,Hóa học các nguyên tố phóng xạ,,2,,,,vi
+HUS,CHE3013,Xử lý mẫu trong hóa phân tích,,2,,,,vi
+HUS,CHE3009,Các phương pháp phân tích điện hóa,,2,,,,vi
+HUS,CHE3010,Các phương pháp phân tích quang học,,2,,,,vi
+HUS,CHE3011,Các phương pháp tách trong phân tích,,2,,,,vi
+HUS,CHE3012,Các phương pháp phân tích động học,,2,,,,vi
+HUS,CHE3014,Xử lý số liệu thực nghiệm trong hóa học phân tích,,2,,,,vi
+HUS,CHE3015,Phương pháp phân tích dòng chảy,,2,,,,vi
+HUS,CHE3196,Phức chất trong hóa phân tích,,2,,,,vi
+HUS,CHE3016,Ứng dụng phương pháp phổ trong hóa học hữu cơ,,2,,,,vi
+HUS,CHE3017,Tổng hợp hữu cơ,,2,,,,vi
+HUS,CHE3018,Xúc tác hữu cơ,,2,,,,vi
+HUS,CHE3019,Hóa học các hợp chất thiên nhiên,,2,,,,vi
+HUS,CHE3022,Hóa lý hữu cơ,,2,,,,vi
+HUS,CHE3023,Phương pháp phân tích sắc ký trong hóa học hữu cơ,,2,,,,vi
+HUS,CHE3197,Nhiệt động học thống kê,,2,,,,vi
+HUS,CHE3194,Động học điện hóa,,2,,,,vi
+HUS,CHE3026,Lý thuyết xúc tác và ứng dụng,,2,,,,vi
+HUS,CHE3028,Hóa lý các hợp chất cao phân tử,,2,,,,vi
+HUS,CHE3029,Tin học ứng dụng trong hóa học,,2,,,,vi
+HUS,CHE3024,Quang phổ phân tử,,2,,,,vi
+HUS,CHE3137,Hóa học bề mặt và ứng dụng,,2,,,,vi
+HUS,CHE3032,Mô phỏng các quá trình hóa học và hóa lý bằng máy tính,,2,,,,vi
+HUS,CHE4052,Khóa luận tốt nghiệp,,7,,,,vi
+HUS,CHE3178,Hóa học vô cơ nâng cao,,4,,,,vi
+HUS,CHE3208,Hóa học phân tích nâng cao,,3,,,,vi
+HUS,CHE3209,Hóa học hữu cơ nâng cao,,3,,,,vi
+HUS,CHE3179,Động học và xúc tác,,4,,,,vi
+HUS,CHE2011,Thủy khí và kỹ thuật phản ứng hóa học,,4,,,,vi
+HUS,CHE2012,Tách chất và truyền nhiệt chuyển khối,,4,,,,vi
+HUS,CHE2027,Niên luận,,2,,,,vi
+HUS,CHE2028,Thực tập thực tế,,2,,,,vi
+HUS,CHE1093,Phân tích và kiểm soát các quá trình công nghệ hóa học,,3,,,,vi
+HUS,CHE2013,Mô hình hóa và tối ưu hóa các quá trình công nghệ hóa học,,3,,,,vi
+HUS,MAT1071,Toán kỹ thuật,,3,,,,vi
+HUS,CHE1079,Hoá học môi trường,,3,,,,vi
+HUS,CHE3123,Công nghệ xử lý ô nhiễm môi trường,,3,,,,vi
+HUS,CHE3198,Thực tập hoá môi trường,,2,,,,vi
+HUS,CHE3148,Độc chất học,,3,,,,vi
+HUS,CHE3147,Phân tích môi trường,,3,,,,vi
+HUS,CHE3146,Quản lý và xử lý chất thải rắn,,3,,,,vi
+HUS,CHE3124,Các phương pháp xử lý nước và nước thải,,3,,,,vi
+HUS,CHE3149,Xử lý khí thải,,3,,,,vi
+HUS,CHE3172,Ứng dụng các phương pháp sinh học trong công nghệ môi trường,,3,,,,vi
+HUS,CHE3138,Các phương pháp phân tích điện hóa,,3,,,,vi
+HUS,CHE3139,Các phương pháp phân tích quang học,,3,,,,vi
+HUS,CHE3140,Các phương pháp tách trong phân tích,,3,,,,vi
+HUS,CHE3045,Hóa học dầu mỏ,,3,,,,vi
+HUS,CHE3126,"Công nghệ lọc, hóa dầu",,3,,,,vi
+HUS,CHE3200,Thực tập hoá dầu,,2,,,,vi
+HUS,CHE3150,"Xúc tác trong công nghiệp lọc, hóa dầu",,3,,,,vi
+HUS,CHE3127,"Phụ gia khai thác, vận chuyển và bảo quản dầu mỏ",,3,,,,vi
+HUS,CHE3151,Công nghệ sản xuất nhiên liệu dầu và khí,,3,,,,vi
+HUS,CHE3152,Công nghệ chế tạo monome và các hóa chất cơ bản từ dầu mỏ,,3,,,,vi
+HUS,CHE3153,Các quá trình oxi hóa hidrocacbon từ dầu mỏ,,3,,,,vi
+HUS,CHE3155,Công nghệ hidro xử lý các sản phẩm dầu khí,,3,,,,vi
+HUS,CHE3154,Các sản phẩm dầu mỏ,,3,,,,vi
+HUS,CHE3141,Tổng hợp hữu cơ,,3,,,,vi
+HUS,CHE3142,Hóa học các hợp chất thiên nhiên,,3,,,,vi
+HUS,CHE3143,Phương pháp phân tích sắc ký trong hóa học hữu cơ,,3,,,,vi
+HUS,CHE3070,Thiết kế thiết bị công nghệ hóa học,,3,,,,vi
+HUS,CHE3128,Công nghệ sản xuất các hợp chất vô cơ và hữu cơ,,3,,,,vi
+HUS,CHE3176,Thực tập công nghệ các quá trình hoá học,,3,,,,vi
+HUS,CHE3129,Thiết kế quá trình công nghệ hóa học,,3,,,,vi
+HUS,CHE3158,Công nghệ sản xuất sạch,,3,,,,vi
+HUS,CHE3130,Nhiệt động học các quá trình công nghệ hóa học,,3,,,,vi
+HUS,CHE3157,Tin học ứng dụng trong công nghệ hóa học,,3,,,,vi
+HUS,CHE3131,Các phương pháp tổng hợp và nghiên cứu vật liệu,,3,,,,vi
+HUS,CHE3156,Công nghệ hóa sinh,,3,,,,vi
+HUS,CHE3132,Phụ gia bảo vệ thực phẩm,,3,,,,vi
+HUS,CHE3133,Vật liệu polime composit,,3,,,,vi
+HUS,CHE3134,Vật liệu men gốm sứ và silicat,,3,,,,vi
+HUS,CHE3159,Vật liệu màng,,3,,,,vi
+HUS,CHE3144,Lý thuyết xúc tác và ứng dụng,,3,,,,vi
+HUS,CHE3145,Ăn mòn và bảo vệ kim loại,,3,,,,vi
+HUS,CHE2058,Hóa dược đại cương,,3,,,,vi
+HUS,CHE2059,Hoá học dược liệu,,3,,,,vi
+HUS,CHE2060,Tổng hợp hóa dược,,3,,,,vi
+HUS,CHE2061,Thực tập hoá dược,,2,,,,vi
+HUS,CHE3180,Phương pháp nghiên cứu dược liệu,,2,,,,vi
+HUS,CHE3181,Tổng hợp bất đối xứng,,2,,,,vi
+HUS,CHE3182,Chất chỉ thị dùng trong xét nghiệm y học,,2,,,,vi
+HUS,CHE3183,Pháp chế về dược phẩm,,2,,,,vi
+HUS,CHE2014,Dược lý,,3,,,,vi
+HUS,CHE2015,Công nghiệp Hóa dược,,3,,,,vi
+HUS,CHE2071,Vi sinh vật học,,3,,,,vi
+HUS,CHE2073,Hóa học các hợp chất thiên nhiên,,3,,,,vi
+HUS,CHE3184,Sàng lọc và đánh giá hoạt tính của dược liệu,,2,,,,vi
+HUS,CHE3162,Các thuốc kháng sinh và miễn dịch,,3,,,,vi
+HUS,CHE3185,Thực phẩm chức năng,,2,,,,vi
+HUS,CHE3186,Dược học cổ truyền,,2,,,,vi
+HUS,CHE3174,Bán tổng hợp thuốc từ hợp chất thiên nhiên,,3,,,,vi
+HUS,CHE3175,"Tổng hợp các thuốc kháng sinh, chống HIV, chống ung thư",,3,,,,vi
+HUS,CHE3177,Hóa tổ hợp trong tổng hợp hóa dược,,3,,,,vi
+HUS,CHE3165,Tổng hợp tá dược,,3,,,,vi
+HUS,CHE3166,Các phương pháp phân lập vi sinh vật,,3,,,,vi
+HUS,CHE3167,Kỹ thuật sinh chuyển hóa với enzyme,,3,,,,vi
+HUS,CHE3169,Ứng dụng các enzym oxi hóa - khử hóa dược,,3,,,,vi
+HUS,CHE2072,Enzym và protein trong tổng hợp hóa dược,,3,,,,vi
+HUS,CHE2069,Kỹ thuật bào chế thuốc,,3,,,,vi
+HUS,CHE3170,Phân tích cấu trúc các hợp chất có hoạt tính sinh học,,3,,,,vi
+HUS,CHE3171,Kiểm nghiệm thuốc và tiêu chuẩn dược phẩm,,3,,,,vi
+HUS,BIO1061,Sinh học đại cương,,3,,,,vi
+HUS,EVS2301,Tài nguyên thiên nhiên,,3,,,,vi
+HUS,EVS2306,Địa chất môi trường,,3,,,,vi
+HUS,EVS2307,Sinh thái môi trường,,3,,,,vi
+HUS,EVS3240,Vi sinh môi trường,,3,,,,vi
+HUS,EVS3241,Hóa môi trường,,3,,,,vi
+HUS,EVS3242,Các phương pháp phân tích môi trường,,3,,,,vi
+HUS,EVS3243,Công nghệ môi trường đại cương,,3,,,,vi
+HUS,EVS3245,Nhập môn toán ứng dụng trong môi trường,,3,,,,vi
+HUS,EVS3246,Vật lý môi trường,,3,,,,vi
+HUS,EVS3247,Đánh giá môi trường,,3,,,,vi
+HUS,EVS3249,Luật và chính sách môi trường,,3,,,,vi
+HUS,EVS3250,Hệ thống thông tin địa lý,,3,,,,vi
+HUS,EVS3251,Kiểm toán môi trường,,3,,,,vi
+HUS,EVS3252,Quy hoạch môi trường,,3,,,,vi
+HUS,EVS3253,Hệ thống quản lý môi trường,,3,,,,vi
+HUS,EVS3255,GIS trong quản lý môi trường,,3,,,,vi
+HUS,EVS3256,Ô nhiễm đất và biện pháp xử lý,,3,,,,vi
+HUS,EVS3257,Hóa chất nông nghiệp và môi trường đất,,3,,,,vi
+HUS,EVS3258,Hóa học môi trường đất,,3,,,,vi
+HUS,EVS3259,Sinh thái môi trường đất,,3,,,,vi
+HUS,EVS3260,Chỉ thị môi trường,,3,,,,vi
+HUS,EVS3261,Sinh học bảo tồn ứng dụng,,3,,,,vi
+HUS,EVS3262,Sinh thái nhân văn,,3,,,,vi
+HUS,EVS3263,Đa dạng sinh học,,3,,,,vi
+HUS,EVS3264,Sinh thái môi trường khu vực,,3,,,,vi
+HUS,EVS3265,Du lịch sinh thái,,3,,,,vi
+HUS,EVS3266,Độc học và sức khỏe môi trường,,3,,,,vi
+HUS,EVS3267,Phương pháp phân tích độc chất,,3,,,,vi
+HUS,EVS3268,Độc học sinh thái,,3,,,,vi
+HUS,EVS3269,Quản lý rủi ro độc chất,,3,,,,vi
+HUS,EVS3270,Hình thái của độc chất trong môi trường,,3,,,,vi
+HUS,EVS3271,Hóa học môi trường nước,,3,,,,vi
+HUS,EVS3272,Quản lý và sử dụng bền vững tài nguyên nước,,3,,,,vi
+HUS,EVS3273,Ô nhiễm môi trường nước,,3,,,,vi
+HUS,EVS3274,Sinh thái môi trường nước,,3,,,,vi
+HUS,EVS3275,Phân tích và đánh giá chất lượng nước,,3,,,,vi
+HUS,EVS3276,Ứng dụng công cụ mô hình hóa và hệ thông tin địa lý trong lập bản đồ môi trường,,3,,,,vi
+HUS,EVS3277,Mô hình đánh giá chất lượng môi trường,,3,,,,vi
+HUS,EVS3278,Mô hình dự báo ô nhiễm môi trường,,3,,,,vi
+HUS,EVS3279,Quan trắc và xử lý số liệu môi trường,,3,,,,vi
+HUS,EVS3280,Kiểm kê phát thải,,3,,,,vi
+HUS,EVS3281,Đại dương và vùng bờ,,3,,,,vi
+HUS,EVS3282,Quy hoạch không gian biển,,3,,,,vi
+HUS,EVS3283,Quản lý ô nhiễm biển,,3,,,,vi
+HUS,EVS3284,Luật pháp và chính sách môi trường biển,,3,,,,vi
+HUS,EVS3285,Quản lý khu bảo tồn biển,,3,,,,vi
+HUS,BIO2200,Tế bào học,,3,,,,vi
+HUS,BIO2207,Sinh học phát triển,,3,,,,vi
+HUS,BIO2205,Thống kê sinh học,,3,,,,vi
+HUS,GEO2301,Trắc địa và Bản đồ đại cương,,4,,,,vi
+HUS,GLO2087,Cơ sở lý luận phát triển bền vững,,3,,,,vi
+HUS,GEO2305,Kinh tế sinh thái,,3,,,,vi
+HUS,EVS4070,Thực tập thực tế,,3,,,,vi
+HUS,EVS4075,Khóa luận tốt nghiệp,,7,,,,vi
+HUS,EVS4076,Khoa học môi trường và tài nguyên thiên nhiên,,3,,,,vi
+HUS,EVS4077,Thực hành phân tích và đánh giá môi trường,,2,,,,vi
+HUS,EVS4078,Xã hội học môi trường,,2,,,,vi
+HUS,EVS3286,Cơ sở công nghệ hóa sinh,,3,,,,vi
+HUS,EVS3287,Cơ sở thủy khí ứng dụng,,3,,,,vi
+HUS,EVS3288,Tách chất truyền nhiệt chuyển khối,,3,,,,vi
+HUS,EVS3289,Hình họa vẽ kỹ thuật,,3,,,,vi
+HUS,EVS3290,Sản xuất sạch hơn,,3,,,,vi
+HUS,EVS3291,Xử lý nước thải công nghiệp,,3,,,,vi
+HUS,EVS3292,Xử lý nước cấp,,3,,,,vi
+HUS,EVS3293,Xử lý nước thải sinh hoạt,,3,,,,vi
+HUS,EVS3294,Tính toán thiết kế hệ thống xử lý nước thải,,3,,,,vi
+HUS,EVS3295,Công nghệ xử lý bụi,,3,,,,vi
+HUS,EVS3296,Công nghệ xử lý khí và hơi độc,,3,,,,vi
+HUS,EVS3297,Tính toán thiết kế hệ thống xử lý khí thải,,3,,,,vi
+HUS,EVS3298,Kiểm soát ô nhiễm không khí xung quanh,,3,,,,vi
+HUS,EVS3299,Kiểm soát và xử lý chất thải nguy hại,,3,,,,vi
+HUS,EVS3300,Xử lý chất thải rắn hữu cơ,,3,,,,vi
+HUS,EVS3301,"Công nghệ thu gom, vận chuyển và chôn lấp chất thải rắn",,3,,,,vi
+HUS,EVS3302,Xử lý bùn thải và trầm tích ô nhiễm,,3,,,,vi
+HUS,EVS3303,Vật liệu môi trường tự nhiên,,3,,,,vi
+HUS,EVS3304,Phương pháp chế tạo vật liệu môi trường,,3,,,,vi
+HUS,EVS3305,Phương pháp phân tích và đánh giá vật liệu môi trường,,3,,,,vi
+HUS,EVS3306,Vật liệu môi trường nhân tạo,,3,,,,vi
+HUS,EVS3308,Biện pháp sinh học xử lý đất ô nhiễm và thoái hóa,,3,,,,vi
+HUS,EVS3309,Vật liệu mới trong xử lý đất ô nhiễm,,3,,,,vi
+HUS,EVS3310,Cải tạo và xử lý đất thoái hóa,,3,,,,vi
+HUS,GEO2059,Cơ sở GIS và viễn thám,,3,,,,vi
+HUS,GLO3095,Đánh giá tác động môi trường,,3,,,,vi
+HUS,BIO2204,Vi sinh vật học,,3,,,,vi
+HUS,EVS4073,Thực tập công nghệ môi trường,,2,,,,vi
+HUS,EVS4074,Niên luận công nghệ kỹ thuật môi trường,,2,,,,vi
+HUS,EVS4085,Khóa luận tốt nghiệp,,7,,,,vi
+HUS,EVS4079,Cơ sở công nghệ và kỹ thuật môi trường,,3,,,,vi
+HUS,EVS4081,Đồ án kỹ thuật môi trường,,2,,,,vi
+HUS,HMO2201,Phương pháp tính,,3,,,,vi
+HUS,HMO2202,Cơ học chất lỏng,,3,,,,vi
+HUS,HMO2203,GIS và Viễn thám,,3,,,,vi
+HUS,HMO3600,Hải dương học đại cương,,3,,,,vi
+HUS,HMO3601,Khảo sát hải văn,,3,,,,vi
+HUS,HMO3602,Vật lý biển,,3,,,,vi
+HUS,HMO3603,Hóa học biển,,3,,,,vi
+HUS,HMO3604,Sinh học và sinh thái biển,,3,,,,vi
+HUS,HMO3605,Địa chất và địa mạo biển,,3,,,,vi
+HUS,HMO3606,Dòng chảy biển,,3,,,,vi
+HUS,HMO3607,Sóng biển và thủy triều,,3,,,,vi
+HUS,HMO3608,Hải dương học khu vực và Biển Đông,,3,,,,vi
+HUS,HMO3609,Dự báo thủy văn biển,,3,,,,vi
+HUS,HMO3610,Phương pháp thống kê trong hải dương học,,3,,,,vi
+HUS,HMO3611,Phương pháp số trong hải dương,,3,,,,vi
+HUS,HMO3612,Tương tác sông biển,,3,,,,vi
+HUS,HMO3613,Trầm tích biển,,3,,,,vi
+HUS,HMO3614,Hoàn lưu biển ven,,3,,,,vi
+HUS,HMO3615,Tính toán sóng và mực nước biển,,3,,,,vi
+HUS,HMO3616,Các quá trình trầm tích ven bờ,,3,,,,vi
+HUS,HMO3617,Tương tác biển-khí quyển,,3,,,,vi
+HUS,HMO3618,Sóng dài trong đới ven bờ,,3,,,,vi
+HUS,HMO3619,Lớp biên và cơ chế vận chuyển trầm tích,,3,,,,vi
+HUS,HMO3620,Phương pháp mô hình hóa trong hải dương học,,3,,,,vi
+HUS,HMO3623,Quản lý tài nguyên và môi trường biển,,3,,,,vi
+HUS,HMO3624,Kinh tế biển,,3,,,,vi
+HUS,HMO3625,Phân tích hóa học nước biển,,3,,,,vi
+HUS,HMO3626,Hải dương học nghề cá,,3,,,,vi
+HUS,HMO3627,Các hệ sinh thái vùng cửa sông ven biển,,3,,,,vi
+HUS,HMO3628,Lan truyền ô nhiễm trong biển,,3,,,,vi
+HUS,HMO3629,Công nghệ môi trường biển,,3,,,,vi
+HUS,HMO3300,Nhiệt động lực học khí quyển,,3,,,,vi
+HUS,HMO3500,Nguyên lý thủy văn,,4,,,,vi
+HUS,HMO3316,Đánh giá tác động của biến đổi khí hậu,,3,,,,vi
+HUS,HMO3505,Thủy lực học,,4,,,,vi
+HUS,HMO3507,Trắc địa và bản đồ,,3,,,,vi
+HUS,GEO3279,Trắc địa vệ tinh và trắc địa biển,,3,,,,vi
+HUS,HMO3815,Thuỷ động lực học cửa sông,,3,,,,vi
+HUS,HMO3730,Kiểm soát dầu và vật liệu độc hại trong môi trường biển,,3,,,,vi
+HUS,HMO3812,Quy hoạch hệ thống cơ sở hạ tầng biển,,3,,,,vi
+HUS,HMO3808,Địa kỹ thuật biển,,3,,,,vi
+HUS,HMO3631,Thực tập khảo sát hải văn,,3,,,,vi
+HUS,HMO3632,Thực tập nghiệp vụ,,3,,,,vi
+HUS,HMO3633,Niên luận,,3,,,,vi
+HUS,HMO4074,Khóa luận tốt nghiệp,,7,,,,vi
+HUS,HMO4084,Nguyên lý hải dương học,,3,,,,vi
+HUS,HMO4085,Thủy động lực học biển,,4,,,,vi
+HUS,HMO4086,Khai thác bền vững tài nguyên biển,,4,,,,vi
+HUS,GLO2076,Tiếng Anh cho Địa chất,,3,,,,vi
+HUS,GLO2012,Thực tập địa chất đại cương ngoài trời,,2,,,,vi
+HUS,GLO2069,Địa mạo,,3,,,,vi
+HUS,GLO3120,Địa chất biển,,3,,,,vi
+HUS,GLO2037,Tai biến thiên nhiên,,3,,,,vi
+HUS,GEO2008,Khí tượng và khí hậu đại cương,,2,,,,vi
+HUS,EVS2002,Khoa học môi trường đại cương,,3,,,,vi
+HUS,HMO2075,Thủy văn đại cương,,3,,,,vi
+HUS,HMO2076,Hải dương học,,2,,,,vi
+HUS,GLO2038,Nhập môn tài nguyên thiên nhiên,,3,,,,vi
+HUS,GLO2039,Kinh tế tài nguyên,,3,,,,vi
+HUS,GLO2079,Các phương pháp quản lý tài nguyên thiên nhiên,,3,,,,vi
+HUS,GLO2056,Phân tích chi phí và lợi ích,,3,,,,vi
+HUS,GLO2044,Quản lý tổng hợp tài nguyên,,3,,,,vi
+HUS,GLO2049,Tài nguyên thiên nhiên Việt Nam,,3,,,,vi
+HUS,EVS2082,Chính sách và luật môi trường Việt Nam,,2,,,,vi
+HUS,GLO3092,Khoáng sản Việt Nam,,3,,,,vi
+HUS,GLO3093,Tài nguyên cảnh quan địa chất,,3,,,,vi
+HUS,GLO3094,Kinh tế nguyên liệu khoáng,,3,,,,vi
+HUS,GLO3151,Địa chất du lịch,,3,,,,vi
+HUS,GLO3098,Đất ngập nước Việt Nam,,3,,,,vi
+HUS,GLO3145,Phân tích không gian trong quản lý tài nguyên thiên nhiên,,3,,,,vi
+HUS,HMO3101,Quản lý lưu vực sông,,3,,,,vi
+HUS,GLO3099,Quy hoạch sử dụng đất và quản lý tài nguyên đất,,3,,,,vi
+HUS,EVS3087,Đánh giá tính thích nghi đất đai,,3,,,,vi
+HUS,EVS3088,Vấn đề môi trường trong quy hoạch sử dụng đất và nước,,3,,,,vi
+HUS,EVS3089,Đất và bản đồ đất Việt Nam,,3,,,,vi
+HUS,EVS3090,Nước sạch đô thị và nông thôn,,3,,,,vi
+HUS,GLO3101,Quản lý tài nguyên đất và nước với sự tham gia của cộng đồng,,3,,,,vi
+HUS,GLO3102,Tài nguyên biển Việt Nam,,3,,,,vi
+HUS,GLO3103,Phương pháp quản lý tài nguyên biển,,3,,,,vi
+HUS,INL3013,Công ước Quốc tế và luật về biển,,3,,,,vi
+HUS,GLO3104,Quản lý tổng hợp đới bờ,,3,,,,vi
+HUS,GLO3105,Vấn đề môi trường trong khai thác và sử dụng tài nguyên biển,,3,,,,vi
+HUS,GLO3106,Quản lý bền vững tài nguyên thủy sinh,,3,,,,vi
+HUS,BIO3086,Tài nguyên sinh học Việt Nam,,3,,,,vi
+HUS,GLO3107,Phương pháp quản lý rừng,,3,,,,vi
+HUS,GLO3108,Cơ sở sinh thái trong quản lý tài nguyên,,3,,,,vi
+HUS,BIO3087,Đa dạng sinh học và bảo tồn đa dạng sinh học,,3,,,,vi
+HUS,BIO3088,Sinh thái rừng,,3,,,,vi
+HUS,BIO3089,Sinh thái động vật hoang dã và Quản lý,,3,,,,vi
+HUS,INL3014,Công ước Quốc tế về bảo tồn đa dạng sinh học,,3,,,,vi
+HUS,GLO3088,Địa nhiệt,,2,,,,vi
+HUS,GLO3048,Các phương pháp điều tra địa chất thủy văn,,2,,,,vi
+HUS,GLO4058,Thực tập thực tế,,2,,,,vi
+HUS,GLO4059,Khóa luận tốt nghiệp,,7,,,,vi
+HUS,GLO4060,Phương pháp xây dựng bản đồ quản lý tài nguyên thiên nhiên,,2,,,,vi
+HUS,GLO4061,Xây dựng dự án quản lý tài nguyên thiên nhiên cấp địa phương,,5,,,,vi
+HUS,PHY1110,Xác suất thống kê cho vật lý hạt nhân,Probability and Statistics for Nuclear Physics,3,,,,vi
+HUS,PHY1303,Lập trình Python,Python Programming,3,,,,vi
+HUS,PHY1314,Điện và từ học,Electricity and Magnetism,3,,,,vi
+HUS,PHY1348,Phương pháp toán cho Vật lý,Mathematics in Physics,3,,,,vi
+HUS,PHY2101,Nhập môn Vật lý bức xạ,Introduction to Radiation Physics,3,,,,vi
+HUS,PHY3296,Tiểu luận,Mini Project,3,,,,vi
+HUS,PHY3427,Mở đầu vật lý hạt nhân ứng dụng,Introduction to Applications of Nuclear Techniques,3,,,,vi
+HUS,PHY3428,Phương pháp Monte Carlo cho Vật lý hạt nhân,Monte-Carlo Method for Nuclear Physics,4,,,,vi
+HUS,PHY3176,Cấu trúc và phản ứng hạt nhân,Nuclear Structure and Reactions,3,,,,vi
+HUS,PHY3314,Linh kiện bán dẫn và kỹ thuật số,Semiconductor Devices and Digital Electronics,3,,,,vi
+HUS,PHY3173,Điện tử hạt nhân,Nuclear Electronics,3,,,,vi
+HUS,PHY3426,Ghi nhận và đo lường bức xạ hạt nhân,Radiation Detection and Measurement,4,,,,vi
+HUS,PHY3367,Máy gia tốc,Particle Accelerators,3,,,,vi
+HUS,PHY3160,Vật lý nơtron và Lò phản ứng,Neutron Science and Reactor Physics,4,,,,vi
+HUS,PHY3802,An toàn bức xạ,Radiation Protection,4,,,,vi
+HUS,PHY3801,Thực tập điện tử hạt nhân,Nuclear Electronics Laboratory,2,,,,vi
+HUS,PHY3364,Thực tập Vật lý hạt nhân 1,Nuclear Physics Laboratory 1,2,,,,vi
+HUS,PHY3804,Thực tập Vật lý hạt nhân 2,Nuclear Physics Laboratory 2,2,,,,vi
+HUS,PHY3434,Mô phỏng lò phản ứng sử dụng phương pháp Monte Carlo,Nuclear Reactor Simulation using Monte Carlo Method,3,,,,vi
+HUS,PHY3161,Cơ sở thủy nhiệt lò phản ứng,Thermal Hydraulic Fundamentals,3,,,,vi
+HUS,PHY3371,Phân tích an toàn lò phản ứng hạt nhân,Nuclear Safety Analysis,3,,,,vi
+HUS,PHY3812,"Ứng dụng kỹ thuật hạt nhân phân tích môi trường, địa chất",Application of Nuclear Techniques in Environment Study and Geophysics,3,,,,vi
+HUS,PHY3814,Ứng dụng kỹ thuật hạt nhân trong công nghiệp,Application of Nuclear Techniques in Industry,3,,,,vi
+HUS,PHY3803,Các phương pháp phân tích hạt nhân,Nuclear Analytical Methods,3,,,,vi
+HUS,PHY3811,Ứng dụng kỹ thuật hạt nhân trong y học,Medical Physics,3,,,,vi
+HUS,PHY1334,Vật lý xạ trị lâm sàng,Clinical Radiotherapy Physics,3,,,,vi
+HUS,PHY3439,Thực tế khóa luận,Graduation Practices,3,,,,vi
+HUS,PHY4082,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,PHY3816,Cơ sở vật lý hạt nhân,The Basic Concepts on Nuclear Physics,4,,,,vi
+HUS,PHY3441,Phân tích phóng xạ môi trường,Environmental Radioactivity Analysis,3,,,,vi
+HUS,PHY2502,Toán kỹ thuật,Mathematics for Engineering,3,,,,vi
+HUS,PHY2504,Phương pháp số,Numerical Methods,3,,,,vi
+HUS,PHY1315,Máy tính và thông tin lượng tử,Quantum Computing and Information,3,,,,vi
+HUS,PHY1316,Đồ án Kỹ thuật điện tử và Tin học,Project of Electronic Engineering and Informatics,2,,,,vi
+HUS,PHY2508,Nhập môn lý sinh,Introduction to Biophysics,3,,,,vi
+HUS,PHY1317,Tiếng Nhật Bản 1,Japanese 1,3,,,,vi
+HUS,PHY1318,Tiếng Nhật Bản 2,Japanese 2,3,,,,vi
+HUS,PHY1319,Tiếng Anh chuyên ngành,English for Specific Purposes,3,,,,vi
+HUS,PHY1320,Hệ điều hành mã nguồn mở,Open Source Operating System,3,,,,vi
+HUS,PHY3620,Thực hành điện tử tương tự,Analog Electronics Laboratory,2,,,,vi
+HUS,PHY3621,Thực hành điện tử số,Digital Electronics Laboratory,2,,,,vi
+HUS,PHY3622,Tín hiệu và Hệ thống,Signals and Systems,3,,,,vi
+HUS,PHY3623,Kiến trúc máy tính,Computer Architecture,3,,,,vi
+HUS,PHY3625,Thực hành lập trình nhúng,Embedded Programming Laboratory,2,,,,vi
+HUS,PHY3626,Lập trình hướng đối tượng,Object Oriented Programming,3,,,,vi
+HUS,PHY1313,Nhập môn Trí tuệ nhân tạo,Introduction to Artificial Intelligence,3,,,,vi
+HUS,PHY3631,Cấu trúc dữ liệu và giải thuật,Data Structure and Algorithms,3,,,,vi
+HUS,PHY3628,Mạng và truyền thông máy tính,Network and Computer Communication,3,,,,vi
+HUS,PHY3630,Hệ quản trị cơ sở dữ liệu,Database Management Systems,3,,,,vi
+HUS,PHY3638,Học máy,Machine Learning,3,,,,vi
+HUS,PHY1321,Phát triển ứng dụng Web,Web Application Development,3,,,,vi
+HUS,PHY3640,Phát triển ứng dụng IoT,IoT Applications Development,3,,,,vi
+HUS,PHY3634,Phát triển ứng dụng di động,Mobile Application Development,3,,,,vi
+HUS,PHY3624,Nguyên lí hệ điều hành,Principles of Operating Systems,3,,,,vi
+HUS,PHY1322,Công nghệ phần mềm,Software Engineering,3,,,,vi
+HUS,PHY1323,Thị giác máy tính,Computer Vision,3,,,,vi
+HUS,PHY3642,Xử lý và minh giải số liệu,Processing and Interpretation of Scientific Data,3,,,,vi
+HUS,PHY3644,Tin học vật liệu,Materials Informatics,3,,,,vi
+HUS,PHY1324,Sinh dược học tính toán,Computational Biomedicine,3,,,,vi
+HUS,PHY3645,Thực tập Tin học ứng dụng,Laboratory in Applied Informatics,3,,,,vi
+HUS,PHY3648,Thiết kế mạch điện tử,Circuit Design,3,,,,vi
+HUS,PHY3649,Thực tập kỹ thuật điện tử,Laboratory in Electronic Engineering,3,,,,vi
+HUS,PHY3650,Xử lý tín hiệu số và ứng dụng,Theory and Application of Digital Signal Processing,3,,,,vi
+HUS,PHY3652,Kỹ thuật đo lường và xử lý tín hiệu,Measurement and Signal Processing Techniques,3,,,,vi
+HUS,PHY3653,Kỹ thuật kiểm tra không phá hủy,Non-destructive Testing Techniques,3,,,,vi
+HUS,PHY1325,Điện tử ứng dụng trong nông nghiệp,Applied Electronics in Agriculture,3,,,,vi
+HUS,PHY3655,Đo lường môi trường,Environmental Measurement,3,,,,vi
+HUS,PHY3656,Radar và cảm nhận từ xa,Radar and Remote Sensing,3,,,,vi
+HUS,PHY3651,Mạng cảm biến không dây,Wireless Sensor Network,3,,,,vi
+HUS,PHY3659,Siêu âm và ứng dụng,Ultrasound and Applications,3,,,,vi
+HUS,PHY3660,Thiết bị điện tử Y sinh,Biomedical Instruments,3,,,,vi
+HUS,PHY3661,Kỹ thuật xử lý và chẩn đoán hình ảnh Y sinh,Biomedical Image Processing and Diagnosis Technology,3,,,,vi
+HUS,PHY3662,Công nghệ MEMS/NEMS ứng dụng trong y sinh,MEMS/NEMS Technology and Applications in Bio-medicine,3,,,,vi
+HUS,PHY1326,CAD và CAM,CAD and CAM,3,,,,vi
+HUS,PHY3664,Đo lường và điều khiển trong công nghiệp,Measurement and Control in Industry,3,,,,vi
+HUS,PHY1327,Thiết kế hệ thống tự động hóa,Automation System Design,3,,,,vi
+HUS,PHY3666,Mạng và truyền thông không dây,Wireless Network and Wireless Communication,3,,,,vi
+HUS,PHY1328,Thông tin quang sợi,Fiber-optic Communication,3,,,,vi
+HUS,PHY1329,Quang điện tử và thiết bị,Optoelectronic Devices,3,,,,vi
+HUS,PHY1330,Công nghệ laser và ứng dụng,Laser Technology and Applications,3,,,,vi
+HUS,PHY1331,Kỹ thuật laser trong sản xuất công nghiệp,Laser Engineering for Manufacturing Applications,3,,,,vi
+HUS,PHY1332,Thiết kế vi mạch CMOS VLSI,CMOS VLSI Design,3,,,,vi
+HUS,PHY4091,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,PHY3667,Hệ thống điện tử số: Nguyên lí và ứng dụng,Digital Systems: Principle and Applications,4,,,,vi
+HUS,PHY3668,Lập trình thiết bị thông minh,Smart Device Programming,3,,,,vi
+HUS,PHY1333,Thực tập doanh nghiệp Nhật Bản,Japanese Enterprise Internship,4,,,,vi
+HUS,PHY1159,Vật lý đại cương 1,General Physics 1,3,,,,vi
+HUS,CHE1173,Hóa lý,Physical Chemistry,3,,,,vi
+HUS,CHE1020,Thực tập hóa học hữu cơ,Organic Chemistry Lab,2,,,,vi
+HUS,CHE1021,Thực tập hóa học phân tích,Analytical Chemistry Lab,2,,,,vi
+HUS,BIO1206,Sinh học tế bào,Cell Biology,2,,,,vi
+HUS,BIO1163,Hóa sinh học,Biochemistry,2,,,,vi
+HUS,BIO2047,Di truyền học,Genetics,2,,,,vi
+HUS,BIO1201,Sinh học phân tử,Molecular Biology,2,,,,vi
+HUS,BIO1241,Vi sinh vật học,Microbiology,3,,,,vi
+HUS,BIO1203,Sinh học phát triển,Developmental Biology,2,,,,vi
+HUS,BIO1187,Phương pháp luận trong nghiên cứu khoa học sự sống,Research Methodology in Life Science,3,,,,vi
+HUS,BIO1213,Sinh lý học người và động vật,Human and Animal Physiology,3,,,,vi
+HUS,BIO1224,Thực hành Sinh học thực nghiệm 1,Experimental Biology Practice 1,2,,,,vi
+HUS,BIO1225,Thực hành Sinh học thực nghiệm 2,Experimental Biology Practice 2,2,,,,vi
+HUS,BIO1231,Thực vật và ứng dụng,Plants and Applications,2,,,,vi
+HUS,BIO1158,Động vật không xương sống và ứng dụng,Invertebrates and Applications,2,,,,vi
+HUS,BIO1210,Sinh học ứng dụng và bảo tồn Động vật có xương sống,Applied Biology and Vertebrate Conservation,2,,,,vi
+HUS,BIO1220,Sinh thái học,Ecology,2,,,,vi
+HUS,BIO1223,Thực hành Đa dạng sinh học và sinh thái học,Biodiversity and Ecology Practice,2,,,,vi
+HUS,BIO1175,Lý sinh học,Biophysics,3,,,,vi
+HUS,BIO1190,Proteomic và sinh học cấu trúc,Proteomics and Structural Biology,3,,,,vi
+HUS,BIO1178,Miễn dịch học,Immunology,3,,,,vi
+HUS,BIO1243,Virus học cơ sở,Basic Virology,3,,,,vi
+HUS,BIO3252,Sinh học người,Human Biology,3,,,,vi
+HUS,BIO1209,Sinh học tiến hóa,Evolutionary Biology,3,,,,vi
+HUS,BIO1120E,Tiếng Anh chuyên ngành Sinh học,Scientific English in Biology,2,,,,vi
+HUS,BIO2130,Thống kê sinh học,Biostatistics,2,,,,vi
+HUS,BIO1165,Thực tập thiên nhiên,Biological Field Studies,2,,,,vi
+HUS,BIO1130,Các nguyên lý của sinh học bảo tồn,Principles of Conservation Biology,2,,,,vi
+HUS,BIO1170,Ký sinh trùng đại cương,General Parasitology,2,,,,vi
+HUS,BIO1193,Quản lý các khu bảo tồn thiên nhiên,Management of Protected Areas,2,,,,vi
+HUS,BIO3702,Quá trình và thiết bị công nghệ,Process and Equipment,3,,,,vi
+HUS,BIO1233,Tin sinh học,Bioinformatics,3,,,,vi
+HUS,BIO1238,Vi sinh vật học ứng dụng,Applied Microbiology,3,,,,vi
+HUS,BIO1195,Sinh học chức năng thực vật,Functional Biology of Plants,3,,,,vi
+HUS,BIO1173,Kỹ thuật di truyền,Genetic Engineering,3,,,,vi
+HUS,BIO1226,Thực tập thực tế Công nghệ Sinh học,Internship in Biotechnology,3,,,,vi
+HUS,BIO1248,Di truyền học vi sinh vật,Microbial Genetics,3,,,,vi
+HUS,BIO1149,Di truyền học ung thư,Cancer Genetics,3,,,,vi
+HUS,BIO1137,Công nghệ sinh học dược phẩm,Pharmaceutical Biotechnology,3,,,,vi
+HUS,BIO1105E,Công nghệ protein-enzym,Protein Enzyme Technology,3,,,,vi
+HUS,BIO1244,Di truyền y học,Medical Genetics,3,,,,vi
+HUS,BIO1239,Vi sinh vật học và xử lý môi trường,Microbiology and Environmental Remediation,3,,,,vi
+HUS,BIO1101E,Các nguyên lý cải biến di truyền vi sinh vật,Principles in Genetic Engineering of Microorganisms,3,,,,vi
+HUS,BIO1237,Vi sinh vật học thực phẩm,Food Microbiology,3,,,,vi
+HUS,BIO1131,Cơ sở công nghệ lên men,Basic Fermentation Technology,3,,,,vi
+HUS,BIO1162,Hóa sinh học chế biến thực phẩm,Biochemistry of Food Processing,3,,,,vi
+HUS,BIO1161,Hóa sinh học các hợp chất có hoạt tính sinh học,Biochemistry of Bioactive Compounds,3,,,,vi
+HUS,BIO1119E,Sinh vật biến đổi gen và ứng dụng,Genetic Modified Organisms and Application,3,,,,vi
+HUS,BIO1104E,Công nghệ mô và tế bào thực vật,Plant Cell and Tissue Technology,3,,,,vi
+HUS,BIO1136,Công nghệ mô và tế bào động vật,Animal Cell and Tissue Technology,3,,,,vi
+HUS,BIO1142,Công nghệ tế bào gốc,Stem Cell Technology,3,,,,vi
+HUS,BIO1197,Sinh học khối u,Tumor Biology,3,,,,vi
+HUS,BIO1132,Cơ sở phân tử của bệnh,Molecular Basis of Diseases,3,,,,vi
+HUS,BIO1208,Sinh học thần kinh,Neurobiology,3,,,,vi
+HUS,BIO1110E,Nội tiết học,Endocrinology,3,,,,vi
+HUS,BIO1115E,Sinh học phân tử người,Human Molecular Biology,3,,,,vi
+HUS,BIO1127,Bệnh học miễn dịch và trị liệu,Immune Disorder and Therapy,3,,,,vi
+HUS,BIO1117E,Sinh lý tuần hoàn,Cardiovascular Physiology,3,,,,vi
+HUS,BIO1144,Công nghệ vi tảo,Microalgae Biotechnology,3,,,,vi
+HUS,BIO1140,Công nghệ Sinh học trong bảo vệ thực vật,Biotechnology in Plant Protection,3,,,,vi
+HUS,BIO1139,Công nghệ Sinh học trong bảo tồn thực vật,Plant Conservation Technology,3,,,,vi
+HUS,BIO1102E,Cây thuốc và Dược liệu,Medicinal Plant and Drug,3,,,,vi
+HUS,BIO1141,Công nghệ tảo và nấm,Algae and Fungi Technology,3,,,,vi
+HUS,BIO1108E,Độc tố tự nhiên và ứng dụng,Natural Toxins and Application,3,,,,vi
+HUS,BIO3186,Động vật dược liệu,Medicinal Animals,3,,,,vi
+HUS,BIO1103E,Côn trùng học,Entomology,3,,,,vi
+HUS,BIO1221,Tập tính học động vật,Animal Behavior,3,,,,vi
+HUS,BIO1159,Động vật y học,Medical Zoology,3,,,,vi
+HUS,BIO1219,Sinh thái học ứng dụng,Applied Ecology,3,,,,vi
+HUS,BIO1182,Môi trường và phát triển bền vững,Environment and Sustainable Development,3,,,,vi
+HUS,BIO1118E,Sinh thái học môi trường,Environmental Ecology,3,,,,vi
+HUS,BIO4073,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,BIO1247,Dấu chuẩn di truyền và nhận dạng cá thể,Genetic Markers and Individual Identity,2,,,,vi
+HUS,BIO3177,Năng lượng sinh học,Bioenergy,2,,,,vi
+HUS,BIO2046,Sinh học tế bào,Cell Biology,2,,,,vi
+HUS,BIO2400,Hóa sinh học,Biochemistry,3,,,,vi
+HUS,BIO1250,Di truyền học,Genetics,2,,,,vi
+HUS,BIO2048,Sinh học phân tử,Molecular Biology,2,,,,vi
+HUS,BIO2049,Vi sinh vật học,Microbiology,2,,,,vi
+HUS,BIO2128,Sinh lý học người và động vật,Human and Animal Physiology,3,,,,vi
+HUS,BIO2129,Thực vật học,Botany,3,,,,vi
+HUS,BIO1252,Thống kê sinh học,Biostatistics,2,,,,vi
+HUS,BIO2131,Miễn dịch học,Immunology,2,,,,vi
+HUS,BIO2132,Proteomics và Sinh học cấu trúc,Proteomics and Structural Biology,2,,,,vi
+HUS,BIO1254,Tiếng Anh chuyên ngành Sinh học,Scientific English in Biology,2,,,,vi
+HUS,BIO2133,An toàn sinh học và đạo đức nghiên cứu,Laboratory Biosafety and Scientific Ethics,2,,,,vi
+HUS,BIO2134,Phương pháp luận trong nghiên cứu khoa học sự sống,Research Methodology in Life Science,2,,,,vi
+HUS,BIO2135,Sinh học phát triển,Developmental Biology,2,,,,vi
+HUS,BIO2136,Lý sinh học,Biophysics,2,,,,vi
+HUS,BIO2137,Sinh lý học thực vật,Plant Physiology,2,,,,vi
+HUS,BIO2138,Sinh học người,Human Biology,2,,,,vi
+HUS,BIO2139,Động vật không xương sống và ứng dụng,Invertebrates and Applications,2,,,,vi
+HUS,BIO1251,Sinh học ứng dụng và bảo tồn Động vật có xương sống,Applied Biology and Vertebrate Conservation,2,,,,vi
+HUS,BIO2140,Hóa sinh học các hợp chất có hoạt tính sinh học,Biochemistry of Bioactive Compounds,2,,,,vi
+HUS,BIO2141,Virus học,Virology,2,,,,vi
+HUS,BIO2142,Sinh thái học,Ecology,2,,,,vi
+HUS,BIO3179,Bào chế và sinh dược học đại cương,Introduction to Pharmaceutics and Biopharmaceutical Science,3,,,,vi
+HUS,BIO3180,Dược lý học đại cương,General Pharmacology,3,,,,vi
+HUS,CHE3020,Hóa dược,Pharmaceutical Chemistry,2,,,,vi
+HUS,BIO3184,Tin sinh dược và Thiết kế thuốc,Bioinformatics and Computational Drug Design,3,,,,vi
+HUS,BIO3185,Cây thuốc và nấm dược liệu,Medicinal Plants and Fungi,4,,,,vi
+HUS,BIO3187,Vi sinh vật học dược phẩm,Pharmaceutical Microbiology,3,,,,vi
+HUS,BIO3197,Sinh lý bệnh đại cương,General Pathophysiology,3,,,,vi
+HUS,BIO3189,Thực hành Sinh dược học 1,Biopharmaceutical Practice 1,2,,,,vi
+HUS,BIO3390,Thực hành Sinh dược học 2,Biopharmaceutical Practice 2,2,,,,vi
+HUS,BIO3194,Thực tập thực tế sinh dược học,Internship in Biopharmaceutical Science,3,,,,vi
+HUS,BIO3195,Kỹ thuật chiết xuất dược liệu,Extraction Techniques,3,,,,vi
+HUS,BIO3196,Phân tích và kiểm nghiệm dược phẩm,Pharmaceutical Analysis and Testing,3,,,,vi
+HUS,BIO3188,Phát triển sản phẩm sinh dược từ nuôi cấy tế bào,Biopharmaceutical Products from Cell Culture,3,,,,vi
+HUS,BIO3198,Hệ gen bệnh học và đáp ứng thuốc,Genomics of Disease and Drug Response,3,,,,vi
+HUS,BIO3199,Thiết kế nghiên cứu và mô hình thực nghiệm trong đánh giá thuốc,Research Design and Experimental Models for Drug Evaluation,3,,,,vi
+HUS,BIO3391,Công nghệ Protein-enzym trong phát triển thuốc,Protein and Enzyme Technology for Drug Development,3,,,,vi
+HUS,BIO3266,Công nghệ sinh học thực vật trong sản xuất dược liệu,Plant Biotechnology in Medicinal Herbs Development,3,,,,vi
+HUS,BIO3269,Vi sinh vật học sản xuất các sản phẩm tự nhiên có hoạt tính dược lý,Microbiology of the Production of Pharmaceutically-active Natural Products,3,,,,vi
+HUS,BIO3271,Hệ gen học ứng dụng trong kiểm định dược liệu,Applied Genomics in Drug Quality Control,3,,,,vi
+HUS,BIO3375,Bảo tồn và Phát triển tài nguyên dược liệu Việt Nam,Conservation and Sustainable Development of Vietnam's Medicinal Resources,3,,,,vi
+HUS,BIO3385,Độc tố tự nhiên và ứng dụng,Natural Toxins and Application,3,,,,vi
+HUS,BIO3386,Dược học cổ truyền,Traditional Pharmacy,3,,,,vi
+HUS,BIO3389,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,BIO3387,Công nghệ sinh học dược,Pharmaceutical Biotechnology,2,,,,vi
+HUS,BIO3388,Dược phẩm và hệ vi sinh vật ở người,Drugs and Human Microbiome,2,,,,vi
+HUS,GEO1100,Lập trình cơ sở,Basic Programming,3,,,,vi
+HUS,PHY1060,Vật lý đại cương,General Physics,3,,,,vi
+HUS,GEO1179,Địa lý học,Fundamentals of Geography,3,,,,vi
+HUS,GEO1180,Địa lý Việt Nam,Geography of Vietnam,3,,,,vi
+HUS,GEO1104,Trắc địa đại cương,Geodesy,3,,,,vi
+HUS,GEO1105,Bản đồ đại cương,Cartography,3,,,,vi
+HUS,GEO1106,Cơ sở viễn thám,Fundamentals of Remote Sensing,3,,,,vi
+HUS,GEO1107,Hệ thống thông tin địa lý,Geographic Information System,2,,,,vi
+HUS,GEO2092,Tiếng Anh chuyên ngành,English for Specific Purposes,3,,,,vi
+HUS,GEO1103,Phương pháp nghiên cứu khoa học,Scientific Research Methodology,3,,,,vi
+HUS,GEO1108,Thực hành viễn thám và GIS ứng dụng,Remote Sensing and Applied GIS Practice,4,,,,vi
+HUS,GEO1109,Khoa học môi trường và Biến đổi khí hậu,Environmental Science and Climate Change,2,,,,vi
+HUS,GEO1110,Toán trong địa lý,Mathematics in Geography,2,,,,vi
+HUS,GEO1112,Quản lý tài nguyên và môi trường,Environment and Resource Management,2,,,,vi
+HUS,GEO3103,Địa lý ứng dụng,Applied Geography,3,,,,vi
+HUS,GEO3360,Đô thị thông minh,Smart Cities,3,,,,vi
+HUS,GEO1181,Lập trình GIS,GIS Programming,3,,,,vi
+HUS,GEO1182,"Viễn thám Radar, Hồng ngoại nhiệt",Thermal Infrared and Microwave Remote Sensing,3,,,,vi
+HUS,GEO1183,Đo ảnh,Photogrammetry,3,,,,vi
+HUS,GEO1184,Hệ thống vệ tinh dẫn đường toàn cầu,Global Navigation Satellite System,3,,,,vi
+HUS,GEO3121,Nhập môn Cơ sở dữ liệu không gian,Introduction to Spatial Database,3,,,,vi
+HUS,GEO1185,Xử lý ảnh số,Digital Image Processing,3,,,,vi
+HUS,GEO1127,Thực tập cơ sở địa lý,Geography Field Trip,2,,,,vi
+HUS,GEO1186,Thực tập trắc địa đại cương,Practice on Geodesy,2,,,,vi
+HUS,GEO3157,Thực tập trắc địa nâng cao,Advanced Practice on Geodesy,3,,,,vi
+HUS,GEO3143,"Thực tập thành lập bản đồ từ tư liệu UAV, GPS, GNSS, Lidar","Practice on UAV, GPS, GNSS, Lidar",3,,,,vi
+HUS,GEO3144,Thực tập xây dựng thư viện phổ từ máy đo phổ cầm tay,Practice on Reflected Spectral Characteristics of Natural Objects,3,,,,vi
+HUS,GEO1187,Thực tập sản xuất và thực hành khởi nghiệp,Internships,5,,,,vi
+HUS,GEO1132,Phân loại thực vật và các hệ sinh thái rừng Việt Nam,Taxonomy of Plant and Forest Ecosystems in Vietnam,3,,,,vi
+HUS,GEO1113,Địa chất đại cương,Fundamentals of Geology,3,,,,vi
+HUS,GEO3222,Khí hậu - Thủy văn học,Climatology - Hydrography,3,,,,vi
+HUS,GEO1116,Cơ sở thổ nhưỡng và địa lý thổ nhưỡng,Soil Science and Soil Geography,3,,,,vi
+HUS,GEO1117,Địa lý và môi trường biển,Marine Geography and Environment,3,,,,vi
+HUS,GEO3126,Cơ sở quy hoạch và tổ chức lãnh thổ,Fundamental Planning and Territorial Organization,3,,,,vi
+HUS,GEO1188,Địa lý Thế giới và khu vực,World and Regional Geography,3,,,,vi
+HUS,GEO1114,Địa mạo học,Geomorphology,3,,,,vi
+HUS,GEO1189,Địa lý công nghiệp và đô thị,Industrial and Urban Geography,3,,,,vi
+HUS,GEO1150,Địa lý xã hội,Social Geography,3,,,,vi
+HUS,GEO3128,Viễn thám ứng dụng,Applied Remote Sensing,3,,,,vi
+HUS,GEO3129,Trắc địa biển,Marine Surveying,3,,,,vi
+HUS,GEO1190,Thống kê không gian,Spatial Statistics,3,,,,vi
+HUS,GEO1191,Thông tin địa không gian trong quản lý tài nguyên,Geospatial Information in Natural Resource Management,3,,,,vi
+HUS,GEO1192,Trực quan hóa địa lý,Geovisualization,3,,,,vi
+HUS,GEO1193,Đánh giá hiện trạng và biến động sử dụng đất đai,Evaluation of Land Use and Land Use Change,3,,,,vi
+HUS,GEO3134,Thông tin địa không gian trong nghiên cứu sức khỏe,Geospatial Information in Health Applications,3,,,,vi
+HUS,GEO3135,Địa không gian trong nghiên cứu tai biến thiên nhiên,Geospatial Information in Natural Disasters,3,,,,vi
+HUS,GEO3136,Địa không gian trong khoa học xã hội,Geospatial Information in Social Science,3,,,,vi
+HUS,GEO3137,Địa không gian trong quản lý đô thị và nông thôn,Geospatial Information in Urban and Rural Management,3,,,,vi
+HUS,GEO3139,Dữ liệu không gian lớn và mô hình khai phá dữ liệu,Big Spatial Data and Data Mining,3,,,,vi
+HUS,GEO1194,GIS ứng dụng,Applied GIS,3,,,,vi
+HUS,GEO1159,Đánh giá tác động môi trường,Environmental Impact Assessment,3,,,,vi
+HUS,GEO1195,Ứng dụng viễn thám và Hệ thông tin địa lý trong quy hoạch và tổ chức lãnh thổ,Applied Geographic Information System and Remote Sensing in Territorial Organization and Planning,2,,,,vi
+HUS,GEO3142,Thiết kế và thực hiện dự án Hệ thông tin địa lý,Geographic Information System Project Planning and Implementation,2,,,,vi
+HUS,GLO2210,Xác suất thống kê trong Khoa học Trái đất,Probability and Statistics for Earth Sciences,3,,,,vi
+HUS,GLO2211,Bản đồ đại cương,Introduction to Cartography,3,,,,vi
+HUS,GLO3110,Vật liệu trái đất và môi trường,Earth Materials and the Environment,3,,,,vi
+HUS,GLO2212,Đồ họa trong Khoa học Trái đất,Graphic Design for Earth Sciences,3,,,,vi
+HUS,GLO2001,Địa chất đại cương,Fundamentals of Geology,3,,,,vi
+HUS,GLO2068,Tai biến thiên nhiên,Natural Disasters,3,,,,vi
+HUS,GLO2066,Thực tập địa chất đại cương,Exploring Geology in the Field,3,,,,vi
+HUS,GLO2058,Địa tin học ứng dụng,Applied Geoinformatics,3,,,,vi
+HUS,GLO2100,Mô hình hóa các hệ thống Trái đất,Earth Systems Modeling,3,,,,vi
+HUS,GLO2206,Phương pháp nghiên cứu khoa học,Research Methodology,3,,,,vi
+HUS,GLO2101,Thích ứng và giảm nhẹ biến đổi khí hậu,Climate Change Mitigation and Adaptation,3,,,,vi
+HUS,GLO2074,Địa vật lý đại cương,Introduction to Geophysics,3,,,,vi
+HUS,GLO2093,Quang học tinh thể và Khoáng vật học,Mineralogy and Mineral Optics,4,,,,vi
+HUS,GLO2089,Thạch học,Petrography,4,,,,vi
+HUS,GLO2070,Địa hóa,Geochemistry,3,,,,vi
+HUS,GLO1100,Địa chất cấu trúc và kiến tạo,Structural Geology and Tectonics,4,,,,vi
+HUS,GLO1101,Cổ sinh vật học đại cương,Introduction to Paleontology,3,,,,vi
+HUS,GLO1102,Địa chất Việt Nam,Geology of Vietnam,4,,,,vi
+HUS,GLO2095,Địa chất Đệ tứ,Quaternary Geology,3,,,,vi
+HUS,GLO3137,Địa chất công trình và Địa chất thủy văn đại cương,General Engineering Geology and Hydrogeology,4,,,,vi
+HUS,GLO3174,Bản đồ địa chất và phương pháp thành lập,Geological Map and Mapping,3,,,,vi
+HUS,GLO3168,"Thực tập Điều tra, khảo sát địa chất",Geology in the Field,3,,,,vi
+HUS,GLO3253,"Các phương pháp phân tích thạch học, khoáng vật",Rock and Mineral Analysis,4,,,,vi
+HUS,GLO3170,Địa hóa môi trường trầm tích,Sedimentary Geochemistry,3,,,,vi
+HUS,GLO3171,Phương pháp phân tích tướng trầm tích,Facies Analysis,3,,,,vi
+HUS,GLO3127,Địa chất dầu khí,Petroleum Geology,3,,,,vi
+HUS,GLO3136,Các bồn dầu khí Việt Nam,Petroleum Basins of Vietnam,3,,,,vi
+HUS,GLO3172,Địa hóa dầu khí,Petroleum Geochemistry,3,,,,vi
+HUS,GLO3173,Địa chấn địa tầng,Seismic Stratigraphy,3,,,,vi
+HUS,GLO3076,Tài nguyên khoáng sản Việt Nam,Mineral Resources of Vietnam,3,,,,vi
+HUS,GLO2091,Lịch sử trái đất,History of Earth,3,,,,vi
+HUS,GLO2023,Khoáng sản học,Mineral Resources,3,,,,vi
+HUS,GLO2209,Khởi nghiệp,Start-up,3,,,,vi
+HUS,GLO3175,Ngọc học đại cương,Introduction to Gemology,3,,,,vi
+HUS,GLO3176,Các phương pháp giám định đá quý,Gem Identification,3,,,,vi
+HUS,GLO3177,Phương pháp chế tác đá quý,Gem Cutting and Design,3,,,,vi
+HUS,GLO3178,Phương pháp tổng hợp và xử lý đá quý,Synthetic and Treated Gemstones,3,,,,vi
+HUS,GLO3179,Giá cả và thị trường đá quý,Evaluation of Gemstones and Gem Trade,3,,,,vi
+HUS,GLO3180,Kim cương,Diamond Grading and Pricing,3,,,,vi
+HUS,GLO3181,Đá quý màu,Colored Stone Grading and Pricing,3,,,,vi
+HUS,GLO3182,Ngọc hữu cơ,Organic Gems,3,,,,vi
+HUS,GLO3183,Công nghệ phòng chống thiên tai,Geohazard Prevention Technology,3,,,,vi
+HUS,GLO3184,Thủy địa cơ học,Hydro-geo Mechanics,3,,,,vi
+HUS,GLO3254,Cơ học đất - đá,Rock and Soil Mechanics,4,,,,vi
+HUS,GLO3186,Công nghệ địa môi trường,Geoenvironmental Technology,3,,,,vi
+HUS,GLO3187,Địa chất đô thị,Urban Geology,3,,,,vi
+HUS,GLO3188,Phương pháp điều tra địa kỹ thuật - địa môi trường,Methods for Geotechnical and Geoenvironmental Investigation,3,,,,vi
+HUS,GLO3189,Phân tích dữ liệu địa kỹ thuật - địa môi trường,Data Analysis for Geotechnics and Geoenvironment,3,,,,vi
+HUS,GLO3190,Vật liệu địa kỹ thuật,Geotechnical Materials,3,,,,vi
+HUS,GLO3191,Quản lý phát triển không gian ngầm đô thị,Management and Development of Urban Underground Space,3,,,,vi
+HUS,GLO3192,Công nghệ xử lý nền đất yếu,Soft Ground Improvement Technology,3,,,,vi
+HUS,GLO3116,Kỹ thuật nền móng,Foundation Engineering,3,,,,vi
+HUS,GLO3114,Địa chất sinh thái,Ecological Geology,3,,,,vi
+HUS,GLO3078,Địa chất môi trường biển và đới bờ,Environmental Geology of Sea and Coastal Zone,3,,,,vi
+HUS,GLO3193,Xây dựng bản đồ địa chất môi trường,Geoenvironmental Mapping,3,,,,vi
+HUS,GLO3194,Thực tập thực tế,Practicing,3,,,,vi
+HUS,GLO4056,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,GLO4010,Xây dựng nhiệm vụ nghiên cứu Địa chất,Establishing Projects in Geology,4,,,,vi
+HUS,GLO4009,Các phương pháp tìm kiếm thăm dò khoáng sản,Methods of Minerals and Geological Exploration,3,,,,vi
+HUS,GLO3079,Phương pháp lập bản đồ địa chất môi trường và tai biến địa chất,Mapping Methods for Environmental Geology and Geological Hazard,3,,,,vi
+HUS,GLO3251,Phương pháp lập bản đồ Địa chất công trình - Địa kỹ thuật,Mapping Methods for Geological - Geotechnical Engineering,3,,,,vi
+HUS,BIO2100,Phương pháp luận trong nghiên cứu khoa học sự sống,Research Methodology in Life Science,3,,,,vi
+HUS,BIO2045,Tiếng Anh chuyên ngành Sinh học,Scientific English in Biology,2,,,,vi
+HUS,BIO2058,Sinh học tế bào,Cell Biology,3,,,,vi
+HUS,BIO2203,Di truyền học,Genetics,3,,,,vi
+HUS,BIO2201,Sinh học phân tử,Molecular Biology,3,,,,vi
+HUS,BIO2218,Thống kê sinh học,Biostatistics,3,,,,vi
+HUS,BIO2206,Sinh lý học người và động vật,Human and Animal Physiology,3,,,,vi
+HUS,BIO2223,Thực tập thiên nhiên,Biological Field Studies,2,,,,vi
+HUS,BIO2210,Lý sinh học,Biophysics,3,,,,vi
+HUS,BIO2209,Đa dạng sinh học,Biodiversity,3,,,,vi
+HUS,BIO2092,Nguyên tắc phân loại sinh vật,Principles of Biological Systematics,3,,,,vi
+HUS,BIO2222,Proteomic và sinh học cấu trúc,Proteomics and Structural Biology,3,,,,vi
+HUS,BIO2044,Vi sinh vật học ứng dụng,Applied Microbiology,3,,,,vi
+HUS,BIO2090,Nhập môn công nghệ sinh học,Introduction to Biotechnology,3,,,,vi
+HUS,BIO2220,Tin sinh học,Bioinformatics,3,,,,vi
+HUS,BIO2221,Sinh học tiến hóa,Evolutionary Biology,3,,,,vi
+HUS,BIO3200,Thực vật học,Botany,4,,,,vi
+HUS,BIO3201,Động vật học động vật không xương sống,Invertebrate Zoology,3,,,,vi
+HUS,BIO3202,Động vật học động vật có xương sống,Vertebrate Zoology,3,,,,vi
+HUS,BIO3255,Sinh lý học thực vật,Plant Physiology,3,,,,vi
+HUS,BIO3258,Cơ sở sinh thái học,Basic Ecology,3,,,,vi
+HUS,BIO3206,Miễn dịch học,Immunology,3,,,,vi
+HUS,BIO3260,Cơ sở di truyền học phân tử,Principles of Molecular Genetics,3,,,,vi
+HUS,BIO3208,Cơ sở di truyền học chọn giống,Principles of Genetic Breeding,3,,,,vi
+HUS,BIO3209,Di truyền học người,Human Genetics,3,,,,vi
+HUS,BIO3256,Hóa sinh học các hợp chất có hoạt tính sinh học,Biochemistry of Bioactive Compounds,3,,,,vi
+HUS,BIO3270,Enzym học,Enzymology,3,,,,vi
+HUS,BIO3272,Vi sinh vật học y học,Medical Microbiology,3,,,,vi
+HUS,BIO3250,Cơ sở vi sinh vật học phân tử,Principles of Molecular Microbiology,3,,,,vi
+HUS,BIO3274,Seminar tế bào gốc,Seminars in Stem Cells,3,,,,vi
+HUS,BIO3703,Sinh học khối u,Tumor Biology,3,,,,vi
+HUS,BIO3261,Vi rút học cơ sở,Basic Virology,3,,,,vi
+HUS,BIO3437,Bệnh học miễn dịch và trị liệu,Immune Disorders and Therapy,3,,,,vi
+HUS,BIO3217,Công nghệ mô và tế bào thực vật,Plant Cell and Tissue Technology,3,,,,vi
+HUS,BIO3291,Sinh lý sinh trưởng và phát triển thực vật,Plant Growth and Development,3,,,,vi
+HUS,BIO3292,Sinh lý vi tảo,Microalgae Physiology,3,,,,vi
+HUS,BIO3097,Sinh học vi nấm,Fungal Biology,3,,,,vi
+HUS,BIO3293,Nội tiết học cơ sở,Basic Endocrinology,3,,,,vi
+HUS,BIO3295,Sinh lý sinh sản,Reproductive Physiology,3,,,,vi
+HUS,BIO3267,Sinh học phân tử người,Human Molecular Biology,3,,,,vi
+HUS,BIO3367,Dinh dưỡng học,Nutrition,3,,,,vi
+HUS,BIO3384,Sinh học thần kinh,Neurobiology,3,,,,vi
+HUS,BIO3453,Sinh lý tuần hoàn cơ sở,Essentials of Cardiovascular Physiology,3,,,,vi
+HUS,BIO3096,Tiến hóa hình thái của thực vật hạt kín,Morphological Evolution of Angiosperms,3,,,,vi
+HUS,BIO3225,Danh pháp thực vật,Botanical Nomenclature,3,,,,vi
+HUS,BIO3226,Phương pháp nghiên cứu thực vật,Plant Research Methods,3,,,,vi
+HUS,BIO3172,Động vật không xương sống y học,Medical Invertebrate Zoology,3,,,,vi
+HUS,BIO3228,Côn trùng học đại cương,General Entomology,3,,,,vi
+HUS,BIO3241,Thủy sinh học đại cương,General Hydrobiology,3,,,,vi
+HUS,BIO3230,Địa lý sinh vật,Biogeography,3,,,,vi
+HUS,BIO3452,Phương pháp nghiên cứu cá,Methods for Fish Research,3,,,,vi
+HUS,BIO3242,Sinh học quần thể,Population Biology,3,,,,vi
+HUS,BIO3233,Quản lý các hệ sinh thái,Ecosystem Management,3,,,,vi
+HUS,BIO3243,Sinh thái học ứng dụng,Applied Ecology,3,,,,vi
+HUS,BIO3234,Sinh thái học môi trường,Environmental Ecology,3,,,,vi
+HUS,BIO4071,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,BIO3706,Tế bào và cơ thể,Cells and Organisms,3,,,,vi
+HUS,BIO3707,Cá thể và quần thể,Organisms and Population,3,,,,vi
+HUS,BIO3169,Thực vật và con người,Plants and Humanity,2,,,,vi
+HUS,BIO3708,Vi sinh vật học công nghiệp,Industrial Microbiology,2,,,,vi
+HUS,BIO3174,Kỹ thuật di truyền,Genetic Engineering,2,,,,vi
+HUS,BIO3064,Môi trường và phát triển bền vững,Environment and Sustainable Development,2,,,,vi
+HUS,BIO3171,Sinh học biển,Marine Biology,2,,,,vi
+HUS,BIO2088,Sinh học phát triển,Developmental Biology,3,,,,vi
+HUS,BIO2005,Lý sinh học,Biophysics,3,,,,vi
+HUS,BIO2215,Miễn dịch học phân tử,Molecular Immunology,3,,,,vi
+HUS,BIO2216,Vi rút học cơ sở,Basic Virology,3,,,,vi
+HUS,BIO2219,Thực tập sản xuất,Biotech Factory Trip,2,,,,vi
+HUS,BIO3253,Cơ sở sinh thái học,Basic Ecology,3,,,,vi
+HUS,BIO3704,Thực nghiệm Sinh thái học,Experimental Ecology,3,,,,vi
+HUS,BIO3278,Các nguyên lý của Sinh học bảo tồn,Principles of Conservation Biology,3,,,,vi
+HUS,BIO3244,Ký sinh trùng đại cương,General Parasitology,3,,,,vi
+HUS,BIO3238,Quản lý khu bảo tồn và bảo vệ động vật hoang dã,Management of Reserves and Wild Animal Protection,3,,,,vi
+HUS,BIO3300,Các kỹ thuật cơ bản trong Công nghệ sinh học,General Techniques in Biotechnology,3,,,,vi
+HUS,BIO3302,Nhập môn công nghệ sinh học,Introduction to Biotechnology,3,,,,vi
+HUS,BIO3303,Sinh học chức năng thực vật,Functional Biology of Plants,3,,,,vi
+HUS,BIO3304,Kỹ thuật di truyền,Genetic Engineering,3,,,,vi
+HUS,BIO3305,Hệ thống học thực vật học,Plant Systematics,2,,,,vi
+HUS,BIO3306,Hệ thống học động vật không xương sống,Invertebrate Systematics,2,,,,vi
+HUS,BIO3307,Hệ thống học động vật có xương sống,Vertebrate Systematics,2,,,,vi
+HUS,BIO3314,Di truyền học vi sinh vật,Microbial Genetics,3,,,,vi
+HUS,BIO3328,Di truyền học quần thể,Population Genetics,3,,,,vi
+HUS,BIO3311,Di truyền học ung thư,Cancer Genetics,3,,,,vi
+HUS,BIO3804,Công nghệ sinh học dược phẩm,Pharmaceutical Biotechnology,3,,,,vi
+HUS,BIO3309,Công nghệ protein-enzym,Protein Enzyme Technology,3,,,,vi
+HUS,BIO3440,Di truyền y học,Medical Genetics,3,,,,vi
+HUS,BIO3313,Vi sinh vật học và xử lý môi trường,Microbiology and Environmental Remediation,3,,,,vi
+HUS,BIO3438,Các nguyên lý cải biến di truyền vi sinh vật,Principles in Genetic Engineering of Microorganisms,3,,,,vi
+HUS,BIO3315,Công nghệ sinh học vacxin,Vaccine Biotechnology,3,,,,vi
+HUS,BIO3316,Vi sinh vật học thực phẩm,Food Microbiology,3,,,,vi
+HUS,BIO3439,Cơ sở công nghệ lên men,Fundamentals of Fermentation Technology,3,,,,vi
+HUS,BIO3344,Hóa sinh học chế biến thực phẩm,Biochemistry of Food Processing,3,,,,vi
+HUS,BIO3320,Công nghệ mô và tế bào thực vật,Plant Cell and Tissue Technology,3,,,,vi
+HUS,BIO3210,Hóa sinh học các hợp chất có hoạt tính sinh học,Biochemistry of Bioactive Compounds,3,,,,vi
+HUS,BIO3289,Công nghệ mô và tế bào động vật,Animal Biotechnology,3,,,,vi
+HUS,BIO3326,Công nghệ tế bào gốc,Stem Cell Technology,3,,,,vi
+HUS,BIO3329,Cơ sở phân tử của bệnh,Molecular Basis of Diseases,3,,,,vi
+HUS,BIO3330,Vi sinh vật y học,Medical Microbiology,3,,,,vi
+HUS,BIO3331,Động vật y học,Medical Zoology,3,,,,vi
+HUS,BIO3332,Đại cương di truyền ngoại gen,General Epigenetics,3,,,,vi
+HUS,BIO3249,Cơ sở sinh học thần kinh,Basic Neurobiology,3,,,,vi
+HUS,BIO3220,Nội tiết học cơ sở,Basic Endocrinology,3,,,,vi
+HUS,BIO3222,Sinh học phân tử người,Human Molecular Biology,3,,,,vi
+HUS,BIO3239,Sự tiến hóa hình thái thực vật hạt kín,Morphological Evolution of Angiosperms,3,,,,vi
+HUS,BIO3240,Cơ sở sinh thái học thực vật,Ecological Bases of Plants,3,,,,vi
+HUS,BIO3810,Động vật không xương sống y học,Medical Invertebrates,3,,,,vi
+HUS,BIO3811,Địa lý sinh vật,Biogeography,3,,,,vi
+HUS,BIO3231,Sinh học và sinh thái học động vật có xương sống,Biology and Ecology of Vertebrates,3,,,,vi
+HUS,BIO3290,Quản lý các hệ sinh thái,Ecosystem Management,3,,,,vi
+HUS,BIO3705,Môi trường và phát triển bền vững,Environment and Sustainable Development,3,,,,vi
+HUS,BIO3245,Dấu chuẩn di truyền và nhận dạng cá thể,Genetic Markers and Individual Identity,2,,,,vi
+HUS,BIO3246,Cơ sở sinh lý học vi sinh vật,Physiological Bases of Microbiology,2,,,,vi
+HUS,BIO2805,Mô học,Histology,2,,,,vi
+HUS,MAT2300,Đại số tuyến tính 1,Linear Algebra 1,4,,,,vi
+HUS,MAT2301,Đại số tuyến tính 2,Linear Algebra 2,4,,,,vi
+HUS,MAT2302,Giải tích 1,Analysis 1,5,,,,vi
+HUS,MAT2303,Giải tích 2,Analysis 2,5,,,,vi
+HUS,MAT2304,Giải tích 3,Analysis 3,4,,,,vi
+HUS,MAT2314,Phương trình vi phân,Differential Equations,4,,,,vi
+HUS,MAT3409,Giải tích hàm ứng dụng,Applied Functional Analysis,3,,,,vi
+HUS,MAT2404,Giải tích số,Numerical Analysis,4,,,,vi
+HUS,MAT2405,Xác suất,Probability,3,,,,vi
+HUS,MAT2406,Thống kê ứng dụng,Applied Statistics,4,,,,vi
+HUS,MAT1201,Phương pháp nghiên cứu khoa học,Research Methodology,3,,,,vi
+HUS,MAT3365,Phương trình đạo hàm riêng,Partial Differential Equations,3,,,,vi
+HUS,MAT3366,Hệ thống máy tính,Overview of Computer Systems for Non-Majors,3,,,,vi
+HUS,MAT3525,Thực hành tính toán,Practicum in Computing,2,,,,vi
+HUS,MAT3359,Thực tập chuyên ngành,Professional Internship,3,,,,vi
+HUS,MAT3367,Đại số ứng dụng,Applied Number Theory and Field Theory,3,,,,vi
+HUS,MAT3545,Lý thuyết tính toán,Theory of Computing,3,,,,vi
+HUS,MAT3323,Tối ưu rời rạc,Discrete Optimization,3,,,,vi
+HUS,MAT3509,Ngôn ngữ hình thức và ôtômat,Formal Languages and Automata,3,,,,vi
+HUS,MAT3456,Logic ứng dụng,Applied Logic,3,,,,vi
+HUS,MAT3531,Tính toán phân tán,Distributed Computing,3,,,,vi
+HUS,MAT3335,Đại số máy tính,Computer Algebra,3,,,,vi
+HUS,MAT3368,Thuật toán ngẫu nhiên,Randomized Algorithms and Probabilistic Analysis,3,,,,vi
+HUS,MAT3327,Điều khiển tối ưu,Optimal Control Theory,3,,,,vi
+HUS,MAT3565,Nhập môn khai phá các tập dữ liệu lớn,Mining Massive Data Sets,3,,,,vi
+HUS,MAT3561,Xử lí ngôn ngữ tự nhiên và ứng dụng,Natural Language Processing and Applications,3,,,,vi
+HUS,MAT3333,Các mô hình toán ứng dụng 1,Mathematical Modelling 1,3,,,,vi
+HUS,MAT3334,Các mô hình toán ứng dụng 2,Mathematical Modelling 2,3,,,,vi
+HUS,MAT3369,Giải tích số nâng cao,Advanced Numerical Analysis,3,,,,vi
+HUS,MAT3370,Thống kê Bayes,Elements of Bayesian Statistics,3,,,,vi
+HUS,MAT4082,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,MAT4072,Một số vấn đề chọn lọc trong tính toán khoa học,Selected Topics in Scientific Computing,4,,,,vi
+HUS,MAT3371,Xây dựng phần mềm,Software Construction,3,,,,vi
+HUS,HMO1102,Phương pháp nghiên cứu khoa học trong khí tượng thủy văn,Research Methodology in Hydro-Meteorology,3,,,,vi
+HUS,HMO1103,Phương pháp tính,Computational Methods,3,,,,vi
+HUS,HMO1104,Cơ học chất lỏng,Fluid Mechanics,3,,,,vi
+HUS,HMO1105,GIS và Viễn thám,GIS and Remote Sensing,3,,,,vi
+HUS,HMO1106,Tin học chuyên ngành trong khí tượng,Informatics in Meteorology,4,,,,vi
+HUS,HMO1107,Tin học chuyên ngành trong hải dương học,Informatics in Oceanography,4,,,,vi
+HUS,HMO1108,Tin học chuyên ngành trong thủy văn,Informatics in Hydrology,4,,,,vi
+HUS,HMO1109,Khí tượng đại cương,General Meteorology,3,,,,vi
+HUS,HMO1110,Khí tượng vật lý,Physical Meteorology,4,,,,vi
+HUS,HMO1111,Nguyên lý máy và phương pháp quan trắc khí tượng,Meteorological Instrumentation and Observations,3,,,,vi
+HUS,HMO1112,Khí tượng động lực 1,Dynamic Meteorology 1,3,,,,vi
+HUS,HMO1113,Khí tượng động lực 2,Dynamic Meteorology 2,3,,,,vi
+HUS,HMO1114,Khí tượng synop 1,Synoptic Meteorology 1,3,,,,vi
+HUS,HMO1115,Khí tượng synop 2,Synoptic Meteorology 2,3,,,,vi
+HUS,HMO1116,Dự báo thời tiết bằng phương pháp số,Numerical Weather Prediction,3,,,,vi
+HUS,HMO1117,Khí tượng rađa và vệ tinh,Radar and Satellite Meteorology,3,,,,vi
+HUS,HMO1118,Thống kê trong khí tượng,Statistics in Meteorology,4,,,,vi
+HUS,HMO1119,Khí hậu học và Khí hậu Việt Nam,Climatology and Climate of Vietnam,5,,,,vi
+HUS,HMO3325,Thực tập quan trắc khí tượng,Meteorological Observation Practicum,3,,,,vi
+HUS,HMO1120,Thực tập nghiệp vụ,Specialization Practice,4,,,,vi
+HUS,HMO1121,Niên luận 1,Annual Essay 1,3,,,,vi
+HUS,HMO1122,Hải dương học và tương tác biển-khí quyển,Oceanology and Ocean-Atmosphere Interaction,3,,,,vi
+HUS,HMO1123,Khí tượng nhiệt đới,Tropical Meteorology,3,,,,vi
+HUS,HMO2021,Thủy văn đại cương,Introduction to Hydrology,3,,,,vi
+HUS,HMO3315,Khí hậu vật lý,Physics of Climate,3,,,,vi
+HUS,HMO1124,Ứng dụng máy tính trong khí tượng,Computer Application in Meteorology,3,,,,vi
+HUS,HMO1125,Thực hành dự báo thời tiết,Weather Forecasting Practicum,3,,,,vi
+HUS,HMO1126,Dao động và biến đổi khí hậu,Climate Variability and Climate Change,3,,,,vi
+HUS,HMO1127,Mô hình hóa hệ thống khí hậu,Climate System Modeling,3,,,,vi
+HUS,HMO1128,Cơ sở biến đổi khí hậu,Fundamentals of Climate Change,3,,,,vi
+HUS,HMO1129,Hải dương học đại cương,General Oceanography,3,,,,vi
+HUS,HMO1184,Địa lý học,Geography,3,,,,vi
+HUS,MAT2318,Lập trình Python,Python Programming,3,,,,vi
+HUS,HMO1901,Khóa luận tốt nghiệp,Graduation Thesis,7,,,,vi
+HUS,HMO1130,Động lực học và phương pháp số trong dự báo thời tiết,Dynamics and Numerical Methods in Weather Forecasting,4,,,,vi
+HUS,HMO1131,Thời tiết và khí hậu Việt Nam,Weather and Climate of Vietnam,3,,,,vi
+HUS,BIO2043,Tiếng Anh cho Sinh học,English in Biology,2,,,,vi
+HUS,BIO2401,Sinh học tế bào,Cell Biology,3,,,,vi
+HUS,BIO2208,Thực tập thiên nhiên,Tropical Ecology and Conservation,2,,,,vi
+HUS,BIO2212,Proteomic và sinh học cấu trúc,Proteomics and Structural Biology,3,,,,vi
+HUS,BIO2217,Thực tập sản xuất,Biotech Factory Trip,3,,,,vi
+HUS,BIO3204,Sinh học người,Human Biology,3,,,,vi
+HUS,BIO3205,Cơ sở sinh thái học,Basic Ecology,3,,,,vi
+HUS,BIO3301,Tin sinh học,Bioinformatics,3,,,,vi
+HUS,BIO3312,Công nghệ sinh học dược phẩm,Pharmaceutical Biotechnology,3,,,,vi
+HUS,BIO3317,Enzym vi sinh vật,Microbial Enzymes,3,,,,vi
+HUS,BIO3318,Hóa sinh học chế biến thực phẩm,Biochemistry of Food Processing,3,,,,vi
+HUS,BIO3325,Công nghệ sinh học động vật,Animal Biotechnology,3,,,,vi
+HUS,BIO3327,Sinh học khối u,Tumor Biology,3,,,,vi
+HUS,BIO3232,Sinh học nghề cá,Fisheries Biology,3,,,,vi
+HUS,BIO3339,Môi trường và phát triển bền vững,Environment and Sustainable Development,3,,,,vi
+HUS,BIO3237,Sinh học tiến hóa,Evolutionary Biology,3,,,,vi
+HUS,BIO3150,Thực nghiệm Sinh thái học,Experimental Ecology,3,,,,vi
+HUS,BIO3227,Các nguyên lý của Sinh học bảo tồn,Principles of Conservation Biology,3,,,,vi
+HUS,BIO4072,Niên luận,Annual Essay,2,,,,vi
+HUS,BIO3098,Tế bào và cơ thể,Cells and Organisms,3,,,,vi
+HUS,BIO3099,Cá thể và quần thể,Organisms and Population,3,,,,vi
+HUS,BIO3017,Năng lượng sinh học,Bioenergy,2,,,,vi
+HUS,BIO2001,Mô học,Histology,2,,,,vi

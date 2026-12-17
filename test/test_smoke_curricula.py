@@ -61,5 +61,9 @@ def test_tien_trinh_va_goi_y_chay_tren_moi_khung(client, repo, uni, code):
         assert rec.status_code == 200, f"{code}, bảng điểm {name}: {rec.text}"
         items = rec.json()["items"]
         assert items, f"{code}, bảng điểm {name}: không gợi ý môn nào"
-        for item in items:
-            assert item["reasons"], f"{code}, bảng điểm {name}: {item['course_code']} không có lý do"
+        # Môn không có lý do (điểm 0) chỉ dùng để lấp chỗ tín chỉ còn trống (hợp đồng mục 4.4, ranking.md mục
+        # 5.4). Khung thiếu dữ liệu xếp hạng thì phần có lý do không tự đủ mức sàn của khoảng tín chỉ.
+        explained = sum(item["credits"] for item in items if item["reasons"])
+        blank = [item["course_code"] for item in items if not item["reasons"]]
+        assert explained >= rec.json()["credit_window"]["min_credits"], \
+            f"{code}, bảng điểm {name}: môn có lý do chỉ được {explained} tín chỉ, môn không có lý do: {blank}"
