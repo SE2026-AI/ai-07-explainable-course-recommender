@@ -314,6 +314,10 @@ export function Results({
     for (const c of data.not_selected ?? []) m.set(c.reason, [...(m.get(c.reason) ?? []), c]);
     return [...m];
   }, [data.not_selected]);
+  // Danh sách "chưa xếp" tự mở khi có môn để lại kỳ sau, và giữ nguyên trạng thái mở sau đó: đóng tự động ngay
+  // lúc người dùng vừa bấm "Đưa lại vào gợi ý" trong chính danh sách này sẽ làm mất chỗ đang thao tác.
+  const [foldOpen, setFoldOpen] = useState(false);
+  const hasSkipped = groups.some(([reason]) => reason === "skipped");
 
   return (
     <>
@@ -397,7 +401,7 @@ export function Results({
         )}
       </section>
 
-      <details className="panel fold" open={groups.some(([reason]) => reason === "skipped")}>
+      <details className="panel fold" open={foldOpen || hasSkipped} onToggle={(e) => setFoldOpen(e.currentTarget.open)}>
         <summary>
           <h2>Đủ điều kiện nhưng chưa xếp</h2>
           <span className="count">{not_selected.length}</span>
