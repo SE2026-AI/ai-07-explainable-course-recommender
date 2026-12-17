@@ -1,5 +1,4 @@
-// Auth and /v2/me/* types come from the committed OpenAPI (generated from docs/api/openapi.json).
-// Admin contracts stay local until API-8 exports them into OpenAPI.
+// Auth, /v2/me/* and /v2/admin/* types come from the committed OpenAPI (generated from docs/api/openapi.json).
 import type { TranscriptBody } from "../transcript";
 import type { components } from "../types";
 
@@ -30,15 +29,10 @@ export type PlanRemoveResult = Schemas["PlanRemoveV2Out"];
 export type PlanUndoResult = Schemas["PlanUndoV2Out"];
 export type UndoInfo = Schemas["UndoSnapshotV2Out"];
 
-// Admin API-8 contracts are not in OpenAPI yet; replace after API-8 exports them.
-export interface AdminCurriculum {
-  curriculum_code: string;
-  name: string;
-  major_code: string;
-  total_credits: number;
-  status: string;
-  student_count: number;
-}
+export type AdminCurriculum = Schemas["AdminCurriculumSummaryOut"];
+export type AdminCurriculumList = Schemas["AdminCurriculumListOut"];
+export type AdminCurriculumStatus = Schemas["AdminCurriculumStatusOut"];
+export type AdminUserList = Schemas["AdminUserListOut"];
 
 export interface AccountClient {
   readonly mode: "mock" | "live";
@@ -58,11 +52,10 @@ export interface AccountClient {
   savePlan(semester: number, body: PlanIn): Promise<SavedPlan>;
   removeCourses(semester: number, codes: string[]): Promise<PlanRemoveResult>;
   undoPlan(semester: number, token?: string): Promise<PlanUndoResult>;
-  // Admin API-8 endpoints (pending OpenAPI export).
-  adminUsers(email: string): Promise<{ users: User[] }>;
+  adminUsers(email: string): Promise<AdminUserList>;
   resetPassword(userId: string, newPassword: string): Promise<void>;
-  adminCurricula(signal?: AbortSignal): Promise<{ curricula: AdminCurriculum[] }>;
-  importCurriculum(body: Record<string, unknown>, replaceCode?: string): Promise<{ curriculum_code: string; status: string }>;
-  curriculumStatus(code: string, action: "activate" | "retire"): Promise<{ curriculum_code: string; status: string }>;
+  adminCurricula(signal?: AbortSignal): Promise<AdminCurriculumList>;
+  importCurriculum(body: Record<string, unknown>, replaceCode?: string): Promise<AdminCurriculumStatus>;
+  curriculumStatus(code: string, action: "activate" | "retire"): Promise<AdminCurriculumStatus>;
   onUnauthenticated(callback: () => void): () => void;
 }

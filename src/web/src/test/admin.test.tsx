@@ -13,8 +13,8 @@ async function account(admin = false) {
   const session = await api.me();
   if (admin) session.user.role = "admin";
   return { ...api, me: async () => session, adminCurricula: vi.fn(async () => ({ curricula: [
-    { curriculum_code: "DRAFT", name: "Khung nháp", major_code: "X", total_credits: 129, status: "draft", student_count: 0 },
-    { curriculum_code: "ACTIVE", name: "Khung đang mở", major_code: "X", total_credits: 129, status: "active", student_count: 42 },
+    { curriculum_code: "DRAFT", name: "Khung nháp", major_code: "X", total_credits: 129, status: "draft" as const, student_count: 0 },
+    { curriculum_code: "ACTIVE", name: "Khung đang mở", major_code: "X", total_credits: 129, status: "active" as const, student_count: 42 },
   ] })) };
 }
 function at(api: AccountClient) {
@@ -32,7 +32,7 @@ describe("WEB-13 admin", () => {
     expect(screen.queryByText("draft")).not.toBeInTheDocument(); expect(screen.queryByText("active")).not.toBeInTheDocument();
   });
   it("asks for confirmation with student count before retiring", async () => {
-    const api = await account(true); const change = vi.fn(async () => ({ curriculum_code: "ACTIVE", status: "retired" })); api.curriculumStatus = change; at(api);
+    const api = await account(true); const change = vi.fn(async () => ({ curriculum_code: "ACTIVE", status: "retired" as const })); api.curriculumStatus = change; at(api);
     await userEvent.click(await screen.findByRole("button", { name: "Ngừng ACTIVE" }));
     expect(screen.getByRole("alertdialog")).toHaveTextContent("42 sinh viên"); expect(change).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Xác nhận đổi trạng thái" }));

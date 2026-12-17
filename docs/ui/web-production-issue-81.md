@@ -18,14 +18,14 @@
 - Câu chữ: bỏ các câu hiển nhiên, dùng "chọn"/"đánh dấu" thay cho "tick", thông báo lỗi kết nối và lỗi máy chủ viết cho người dùng thay vì cho lập trình viên.
 - `/quan-tri`: chỉ mở giao diện cho admin. Tra email, đặt lại mật khẩu có xác nhận; danh sách khung kèm mã ngành, tổng tín chỉ, trạng thái tiếng Việt (Nháp/Đang dùng/Ngừng dùng) và `student_count`, tải gói mới/thay gói nháp, kích hoạt/ngừng có xác nhận. `curriculum_invalid` hiển thị mọi dòng `details.errors`. Backend vẫn phải kiểm quyền độc lập.
 - Bỏ prompt `docs/prompts/WEB-9-11-v2.md` theo yêu cầu issue.
-- Hai lỗi cũ của #46 (mất bản nháp khi đổi về 0 kỳ; /goi-y với môn đã tick nhưng chưa có điểm) không sửa ở PR này, đã chuyển sang PR 96.
+- Hai lỗi cũ của #46 (mất bản nháp khi đổi về 0 kỳ; /goi-y với môn đã tick nhưng chưa có điểm) sửa ở PR 96; PR này giữ hai bản sửa đó trong bố cục mới của bước 4 và bước 5.
 
 ## Phụ thuộc
 
 1. **API-7b (#97), API-9 (#99):** đã merge vào `main`. Mọi kiểu `/v2/me/*` và danh sách khung (có `faculty_code`, `faculty_name`) sinh từ OpenAPI (`src/api/types.ts`).
-2. **API-8 (#102):** chưa merge. Trang quản trị đã chạy thử với API-8 thật (bài `e2e/admin.spec.ts`). Kiểu quản trị vẫn viết tay trong `src/api/v2/types.ts` và khớp `AdminCurriculumSummaryOut`; sau khi #102 merge thì chuyển sang kiểu sinh từ `openapi.json`.
+2. **API-8 (#102):** đã merge vào `main`. Kiểu quản trị (`AdminCurriculumSummaryOut`, `AdminCurriculumListOut`, `AdminCurriculumStatusOut`, `AdminUserListOut`) sinh từ OpenAPI; bài `e2e/admin.spec.ts` chạy với API-8 thật.
 3. **DOC-1 / #78:** Hoàng đã chốt nội dung: sao lưu mỗi ngày, giữ 14 ngày, bản ngoài máy chủ mã hóa; xóa toàn bộ dữ liệu trong 30 ngày khi dự án dừng; liên hệ qua trang issue của dự án.
-4. **Thứ tự merge:** #102 → #101 (WEB-14, WEB-15) → #96 → PR này. PR này xây trên #101.
+4. **Thứ tự merge:** #102 → #101 (WEB-14, WEB-15) → #96 → PR này. #102, #101 và #96 đã merge.
 
 ## Chạy kiểm tra
 
