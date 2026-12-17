@@ -3,7 +3,8 @@
 Chạy từ thư mục gốc:  python -m tools.generate_synthetic
 Đọc dữ liệu tham chiếu từ data/seed (nạp vào một database PostgreSQL tạm, tự xóa sau khi chạy),
 ghi CSV vào data/synthetic/. Cần DATABASE_URL trỏ tới máy chủ PostgreSQL (xem docs/setup.md).
-Cùng HAT_GIONG thì lần nào chạy cũng ra file giống hệt.
+Cùng HAT_GIONG thì lần nào chạy cũng ra file giống hệt. Các khung được sinh theo thứ tự nhập (thứ tự dòng của
+curricula.csv, tức `index.json`), nên nhập thêm khung chỉ thêm sinh viên mới, không đổi sinh viên của khung cũ.
 
 Mô hình sinh (giả định của nhóm, ghi rõ để thuật toán gợi ý có tín hiệu thật để học):
 - Mỗi sinh viên có NĂNG LỰC CHUNG và ĐIỂM MẠNH/YẾU THEO CHỦ ĐỀ (ẩn, không ghi ra CSV).
@@ -66,7 +67,8 @@ def generate(repo):
     rng = random.Random(HAT_GIONG)
     out = {k: [] for k in ["students", "programs", "attributes", "interests", "results", "registrations"]}
     seq = {}
-    for cur in repo.curricula().itertuples():
+    imported = {code: i for i, code in enumerate(pd.read_csv(os.path.join(SEED_DIR, "curricula.csv"))["code"])}
+    for cur in sorted(repo.curricula().itertuples(), key=lambda c: imported[c.curriculum_code]):
         if cur.status != "active":
             continue
         cu = load_curriculum(repo, cur.curriculum_code)
@@ -117,7 +119,9 @@ def generate(repo):
         # để hai nhóm có kết quả học tập tương đương. Nhóm KHÔNG ảnh hưởng tới quá trình học.
         for k, (_, ds) in enumerate(sorted(by_year.items())):
             dau, sau = ("A", "B") if k % 2 == 0 else ("B", "A")     # đảo mẫu ở năm kế tiếp để tổng 50/50
-            for j, (_, key) in enumerate(sorted(ds, key=lambda x: -x[0])):
+            # Làm tròn trước khi so: hai điểm trung bình bằng nhau đúng có thể lệch ở chữ số cuối tùy phiên bản Python
+            # (`sum` từ 3.12 cộng bù sai số), làm thứ tự đổi giữa máy và CI. Hòa thì xếp theo mã sinh viên.
+            for j, (_, key) in enumerate(sorted(ds, key=lambda x: (-round(x[0], 9), x[1]["student_code"]))):
                 g = dau if (j % 4) in (0, 3) else sau
                 out["attributes"] += [dict(key, attribute_code="fairness_group", value=g),
                                       dict(key, attribute_code="gender", value=rng.choice(["female", "male"]))]

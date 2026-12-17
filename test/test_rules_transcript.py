@@ -239,11 +239,11 @@ def test_inputs_are_not_mutated():
     assert (curriculum, results) == (before[0], before[3])
 
 
-def test_reconstruction_matches_all_200_synthetic_students(repo):
+def test_reconstruction_matches_all_synthetic_students(repo):
     students = repo.students()
     students = students[students["is_synthetic"].astype(bool)
                         & students["student_code"].astype(str).str.fullmatch(r"\d{8}")]
-    assert len(students) == 200
+    assert len(students) == len(pd.read_csv("data/synthetic/students.csv"))
     term_cache = {}
     course_cache = {}
     conversion_cache = {}

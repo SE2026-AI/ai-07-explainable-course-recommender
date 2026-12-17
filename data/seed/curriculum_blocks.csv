@@ -1,17 +1,4 @@
 ﻿curriculum_code,code,parent_code,name,selection_rule,required_credits,counts_toward_total,sort_order,note
-HUS-7480113QTD-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính GDTC, GDQP-AN và Kỹ năng bổ trợ"
-HUS-7480113QTD-2022,I.1,I,Học phần bắt buộc khối chung,all,16,1,2,
-HUS-7480113QTD-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
-HUS-7480113QTD-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
-HUS-7480113QTD-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
-HUS-7480113QTD-2022,III,,Khối kiến thức theo khối ngành,all,3,1,6,
-HUS-7480113QTD-2022,IV,,Khối kiến thức theo nhóm ngành,all,28,1,7,
-HUS-7480113QTD-2022,V,,Khối kiến thức ngành,container,72,1,8,
-HUS-7480113QTD-2022,V.1,V,Các học phần bắt buộc,all,49,1,9,
-HUS-7480113QTD-2022,V.2,V,Các học phần tự chọn,container,16,1,10,
-HUS-7480113QTD-2022,V.2.1,V.2,Tự chọn về kĩ năng phần mềm,choose_credits,4,1,11,Chọn 4 trong 8 tín chỉ
-HUS-7480113QTD-2022,V.2.2,V.2,Tự chọn về Trí tuệ nhân tạo và phát triển phần mềm,choose_credits,12,1,12,Chọn 12 trong 39 tín chỉ
-HUS-7480113QTD-2022,V.3,V,Khóa luận tốt nghiệp/các học phần thay thế,choose_credits,7,1,13,Khóa luận MAT4080 hoặc MAT1203 + MAT3377
 HUS-7460108-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính GDTC, GDQP-AN và Kỹ năng bổ trợ"
 HUS-7460108-2022,I.1,I,Học phần bắt buộc khối chung,all,16,1,2,
 HUS-7460108-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ; văn bản ghi 5/15 nhưng liệt kê 7 học phần (35 TC)
@@ -27,3 +14,366 @@ HUS-7460108-2022,V.2.2,V.2,Tự chọn về khoa học máy tính,choose_credits
 HUS-7460108-2022,V.2.3,V.2,Tự chọn về Thống kê và Khai phá dữ liệu,choose_credits,9,1,13,Chọn 9 trong 15 tín chỉ
 HUS-7460108-2022,V.2.4,V.2,Tự chọn về ứng dụng Khoa học dữ liệu,choose_credits,9,1,14,Văn bản đánh số trùng V.2.3; chọn 9 trong 27 tín chỉ
 HUS-7460108-2022,V.3,V,Khóa luận tốt nghiệp/các học phần thay thế,choose_credits,7,1,15,Khóa luận MAT4083 hoặc MAT3397 + MAT3398
+HUS-7480113QTD-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính GDTC, GDQP-AN và Kỹ năng bổ trợ"
+HUS-7480113QTD-2022,I.1,I,Học phần bắt buộc khối chung,all,16,1,2,
+HUS-7480113QTD-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-7480113QTD-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7480113QTD-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7480113QTD-2022,III,,Khối kiến thức theo khối ngành,all,3,1,6,
+HUS-7480113QTD-2022,IV,,Khối kiến thức theo nhóm ngành,all,28,1,7,
+HUS-7480113QTD-2022,V,,Khối kiến thức ngành,container,72,1,8,
+HUS-7480113QTD-2022,V.1,V,Các học phần bắt buộc,all,49,1,9,
+HUS-7480113QTD-2022,V.2,V,Các học phần tự chọn,container,16,1,10,
+HUS-7480113QTD-2022,V.2.1,V.2,Tự chọn về kĩ năng phần mềm,choose_credits,4,1,11,Chọn 4 trong 8 tín chỉ
+HUS-7480113QTD-2022,V.2.2,V.2,Tự chọn về Trí tuệ nhân tạo và phát triển phần mềm,choose_credits,12,1,12,Chọn 12 trong 39 tín chỉ
+HUS-7480113QTD-2022,V.3,V,Khóa luận tốt nghiệp/các học phần thay thế,choose_credits,7,1,13,Khóa luận MAT4080 hoặc MAT1203 + MAT3377
+HUS-7440102-2019,I,,Khối kiến thức chung,container,16,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh"
+HUS-7440102-2019,I.1,I,Các học phần bắt buộc,all,11,1,2,
+HUS-7440102-2019,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 3 ngoại ngữ
+HUS-7440102-2019,II,,Khối kiến thức theo lĩnh vực,container,7,1,4,
+HUS-7440102-2019,II.1,II,Các học phần bắt buộc,all,2,1,5,
+HUS-7440102-2019,II.2,II,Các học phần tự chọn,choose_credits,5,1,6,Chọn 5 trong 15 tín chỉ
+HUS-7440102-2019,III,,Khối kiến thức theo khối ngành,container,15,1,7,
+HUS-7440102-2019,III.1,III,Các học phần bắt buộc,all,12,1,8,
+HUS-7440102-2019,III.2,III,Các học phần tự chọn,choose_credits,3,1,9,Chọn 3 trong 12 tín chỉ
+HUS-7440102-2019,IV,,Khối kiến thức theo nhóm ngành,container,32,1,10,
+HUS-7440102-2019,IV.1,IV,Các học phần bắt buộc,all,29,1,11,
+HUS-7440102-2019,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,12,Chọn 3 trong 9 tín chỉ
+HUS-7440102-2019,V,,Khối kiến thức ngành,container,61,1,13,"Văn bản còn 8 môn định hướng nghề nghiệp không tính tín chỉ, không ghi mã, nên không đưa vào"
+HUS-7440102-2019,V.1,V,Các học phần bắt buộc,container,42,1,14,
+HUS-7440102-2019,V.1.1,V.1,Các học phần bắt buộc chung,all,39,1,15,
+HUS-7440102-2019,V.1.2,V.1,Thực tập chuyên ngành,choose_credits,3,1,16,Chọn một trong 10 học phần thực tập chuyên ngành
+HUS-7440102-2019,V.2,V,Các học phần tự chọn,choose_credits,12,1,17,Chọn 12 trong 165 tín chỉ
+HUS-7440102-2019,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,18,"Khóa luận PHY4050, hoặc PHY3720 và PHY3455"
+HUS-7440122-2019,I,,Khối kiến thức chung,container,16,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh"
+HUS-7440122-2019,I.1,I,Các học phần bắt buộc,all,11,1,2,
+HUS-7440122-2019,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 3 ngoại ngữ
+HUS-7440122-2019,II,,Khối kiến thức theo lĩnh vực,container,7,1,4,
+HUS-7440122-2019,II.1,II,Các học phần bắt buộc,all,2,1,5,
+HUS-7440122-2019,II.2,II,Các học phần tự chọn,choose_credits,5,1,6,Chọn 5 trong 15 tín chỉ
+HUS-7440122-2019,III,,Khối kiến thức theo khối ngành,container,15,1,7,
+HUS-7440122-2019,III.1,III,Các học phần bắt buộc,all,12,1,8,
+HUS-7440122-2019,III.2,III,Các học phần tự chọn,choose_credits,3,1,9,Chọn 3 trong 12 tín chỉ
+HUS-7440122-2019,IV,,Khối kiến thức theo nhóm ngành,container,33,1,10,
+HUS-7440122-2019,IV.1,IV,Các học phần bắt buộc,all,30,1,11,
+HUS-7440122-2019,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,12,Chọn 3 trong 6 tín chỉ
+HUS-7440122-2019,V,,Khối kiến thức ngành,container,60,1,13,
+HUS-7440122-2019,V.1,V,Các học phần bắt buộc,all,38,1,14,
+HUS-7440122-2019,V.2,V,Các học phần tự chọn,choose_credits,15,1,15,"Văn bản chia 3 hướng chuyên sâu (Từ học và siêu dẫn; Vật liệu bán dẫn; Tính toán trong khoa học vật liệu và vật lý y sinh), chọn 15 tín chỉ trong một hướng; PHY3135 có ở cả ba hướng nên dữ liệu gộp thành một khối"
+HUS-7440122-2019,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,16,"Khóa luận PHY4090, hoặc PHY3720 và PHY3509"
+HUS-7440217-2015,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7440217-2015,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7440217-2015,III,,Khối kiến thức theo khối ngành,all,22,1,3,
+HUS-7440217-2015,IV,,Khối kiến thức theo nhóm ngành,container,19,1,4,
+HUS-7440217-2015,IV.1,IV,Các học phần bắt buộc,all,17,1,5,
+HUS-7440217-2015,IV.2,IV,Các học phần tự chọn,choose_credits,2,1,6,Chọn 2 trong 8 tín chỉ
+HUS-7440217-2015,V,,Khối kiến thức ngành,container,65,1,7,
+HUS-7440217-2015,V.1,V,Các học phần bắt buộc,all,45,1,8,
+HUS-7440217-2015,V.2,V,Các học phần tự chọn,choose_credits,13,1,9,Chọn 13 trong 89 tín chỉ
+HUS-7440217-2015,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,10,"Khóa luận GEO4075, hoặc chọn 7 trong 12 tín chỉ học phần thay thế"
+HUS-7850103-2015,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7850103-2015,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7850103-2015,III,,Khối kiến thức theo khối ngành,all,22,1,3,
+HUS-7850103-2015,IV,,Khối kiến thức theo nhóm ngành,container,19,1,4,
+HUS-7850103-2015,IV.1,IV,Các học phần bắt buộc,all,17,1,5,
+HUS-7850103-2015,IV.2,IV,Các học phần tự chọn,choose_credits,2,1,6,Chọn 2 trong 8 tín chỉ
+HUS-7850103-2015,V,,Khối kiến thức ngành,container,65,1,7,
+HUS-7850103-2015,V.1,V,Các học phần bắt buộc,all,46,1,8,
+HUS-7850103-2015,V.2,V,Các học phần tự chọn,choose_credits,12,1,9,Chọn 12 trong 28 tín chỉ
+HUS-7850103-2015,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,10,"Khóa luận GEO4075, hoặc chọn 7 trong 11 tín chỉ học phần thay thế"
+HUS-TD-KHCNTP-2020,I,,Khối kiến thức chung,container,16,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh"
+HUS-TD-KHCNTP-2020,I.1,I,Các học phần bắt buộc,all,11,1,2,
+HUS-TD-KHCNTP-2020,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 3 ngoại ngữ
+HUS-TD-KHCNTP-2020,II,,Khối kiến thức theo lĩnh vực,container,10,1,4,
+HUS-TD-KHCNTP-2020,II.1,II,Các học phần bắt buộc,all,5,1,5,
+HUS-TD-KHCNTP-2020,II.2,II,Các học phần tự chọn,choose_credits,5,1,6,Chọn 5 trong 12 tín chỉ
+HUS-TD-KHCNTP-2020,III,,Khối kiến thức theo khối ngành,container,27,1,7,
+HUS-TD-KHCNTP-2020,III.1,III,Các học phần bắt buộc,all,24,1,8,
+HUS-TD-KHCNTP-2020,III.2,III,Các học phần tự chọn,choose_credits,3,1,9,Chọn 3 trong 15 tín chỉ
+HUS-TD-KHCNTP-2020,IV,,Khối kiến thức theo nhóm ngành,container,8,1,10,
+HUS-TD-KHCNTP-2020,IV.1,IV,Các học phần bắt buộc,all,5,1,11,
+HUS-TD-KHCNTP-2020,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,12,Chọn 3 trong 15 tín chỉ
+HUS-TD-KHCNTP-2020,V,,Khối kiến thức ngành,container,79,1,13,
+HUS-TD-KHCNTP-2020,V.1,V,Các học phần bắt buộc,all,60,1,14,
+HUS-TD-KHCNTP-2020,V.2,V,Các học phần tự chọn,choose_credits,12,1,15,Chọn 12 trong 33 tín chỉ
+HUS-TD-KHCNTP-2020,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,16,"Khóa luận EVF2050, hoặc đồ án EVF2038 cùng 1 học phần (3 tín chỉ) chưa tích lũy ở khối V; dữ liệu chỉ ghép được phương án khóa luận"
+HUS-7859003QTD-2023,I,,Khối kiến thức chung,all,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7859003QTD-2023,II,,Khối kiến thức theo lĩnh vực,container,6,1,2,
+HUS-7859003QTD-2023,II.1,II,Các học phần bắt buộc,all,3,1,3,
+HUS-7859003QTD-2023,II.2,II,Các học phần tự chọn,choose_credits,3,1,4,Chọn 3 trong 12 tín chỉ
+HUS-7859003QTD-2023,III,,Khối kiến thức theo khối ngành,container,24,1,5,
+HUS-7859003QTD-2023,III.1,III,Các học phần bắt buộc,all,21,1,6,
+HUS-7859003QTD-2023,III.2,III,Các học phần tự chọn,choose_credits,3,1,7,Chọn 3 trong 21 tín chỉ
+HUS-7859003QTD-2023,IV,,Khối kiến thức theo nhóm ngành,container,9,1,8,
+HUS-7859003QTD-2023,IV.1,IV,Các học phần bắt buộc,all,6,1,9,
+HUS-7859003QTD-2023,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,10,Chọn 3 trong 12 tín chỉ
+HUS-7859003QTD-2023,V,,Khối kiến thức ngành,container,94,1,11,
+HUS-7859003QTD-2023,V.1,V,Các học phần bắt buộc,all,72,1,12,
+HUS-7859003QTD-2023,V.2,V,Các học phần tự chọn,choose_credits,12,1,13,Chọn 12 trong 66 tín chỉ
+HUS-7859003QTD-2023,V.3,V,Đồ án tốt nghiệp hoặc học phần thay thế,choose_credits,10,1,14,"Đồ án EVO2050, hoặc 10 tín chỉ học phần còn lại của khối V.2 chưa tích lũy"
+HUS-TD-QLPTDTBDS-2022,I,,Khối kiến thức chung,all,16,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh"
+HUS-TD-QLPTDTBDS-2022,II,,Khối kiến thức theo lĩnh vực,container,7,1,2,
+HUS-TD-QLPTDTBDS-2022,II.1,II,Các học phần bắt buộc,all,2,1,3,
+HUS-TD-QLPTDTBDS-2022,II.2,II,Các học phần tự chọn,choose_credits,5,1,4,Chọn 5 trong 15 tín chỉ
+HUS-TD-QLPTDTBDS-2022,III,,Khối kiến thức theo khối ngành,all,11,1,5,
+HUS-TD-QLPTDTBDS-2022,IV,,Khối kiến thức theo nhóm ngành,container,23,1,6,
+HUS-TD-QLPTDTBDS-2022,IV.1,IV,Các học phần bắt buộc,all,15,1,7,
+HUS-TD-QLPTDTBDS-2022,IV.2,IV,Các học phần tự chọn,choose_credits,8,1,8,Chọn 8 trong 12 tín chỉ
+HUS-TD-QLPTDTBDS-2022,V,,Khối kiến thức ngành,container,69,1,9,
+HUS-TD-QLPTDTBDS-2022,V.1,V,Các học phần bắt buộc,all,35,1,10,
+HUS-TD-QLPTDTBDS-2022,V.2,V,Các học phần tự chọn,choose_credits,15,1,11,Chọn 15 trong 21 tín chỉ
+HUS-TD-QLPTDTBDS-2022,V.3,V,Các học phần tự chọn theo hướng chuyên sâu,choose_credits,12,1,12,"Văn bản chia 4 hướng chuyên sâu (Quản lý tổng hợp đô thị và bất động sản; Quy hoạch phát triển đô thị; Kinh doanh và dịch vụ bất động sản; Công nghệ quản lý đô thị và bất động sản), chọn 12 tín chỉ trong một hướng; dữ liệu gộp thành một khối"
+HUS-TD-QLPTDTBDS-2022,V.4,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,13,"Khóa luận GEO4080, hoặc GEO3443, GEO3444 và GEO3445"
+HUS-7440112-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7440112-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7440112-2012,III,,Khối kiến thức theo khối ngành,container,28,1,3,
+HUS-7440112-2012,III.1,III,Các học phần bắt buộc,all,20,1,4,
+HUS-7440112-2012,III.2,III,Các học phần tự chọn,choose_credits,8,1,5,Chọn 8 trong 12 tín chỉ
+HUS-7440112-2012,IV,,Khối kiến thức theo nhóm ngành,container,40,1,6,
+HUS-7440112-2012,IV.1,IV,Các học phần bắt buộc,all,25,1,7,
+HUS-7440112-2012,IV.2,IV,Các học phần tự chọn,choose_credits,15,1,8,Chọn 15 trong 32 tín chỉ
+HUS-7440112-2012,V,,Khối kiến thức ngành và bổ trợ,container,26,1,9,
+HUS-7440112-2012,V.1,V,Các học phần bắt buộc,all,18,1,10,
+HUS-7440112-2012,V.2,V,Các học phần tự chọn,choose_credits,8,1,11,Chọn 8 trong 64 tín chỉ
+HUS-7440112-2012,VI,,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,12,"Khóa luận CHE4052, hoặc 7 tín chỉ trong các môn học thay thế"
+HUS-7510401-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7510401-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7510401-2012,III,,Khối kiến thức theo khối ngành,container,28,1,3,
+HUS-7510401-2012,III.1,III,Các học phần bắt buộc,all,20,1,4,
+HUS-7510401-2012,III.2,III,Các học phần tự chọn,choose_credits,8,1,5,Chọn 8 trong 12 tín chỉ
+HUS-7510401-2012,IV,,Khối kiến thức theo nhóm ngành,container,36,1,6,
+HUS-7510401-2012,IV.1,IV,Các học phần bắt buộc,all,25,1,7,
+HUS-7510401-2012,IV.2,IV,Các học phần tự chọn,choose_credits,11,1,8,Chọn 11 trong 27 tín chỉ
+HUS-7510401-2012,V,,Khối kiến thức ngành và bổ trợ,container,35,1,9,
+HUS-7510401-2012,V.1,V,Các học phần bắt buộc,all,20,1,10,
+HUS-7510401-2012,V.2,V,Các học phần tự chọn,choose_credits,15,1,11,Văn bản ghi 15/136; các học phần liệt kê cộng lại 135 tín chỉ
+HUS-7510401-2012,VI,,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,12,"Khóa luận CHE4052, hoặc 7 tín chỉ trong các môn thay thế; văn bản còn liệt kê CHE1075 và CHE1079 (đã thuộc khối IV.2 và V.2) làm môn thay thế"
+HUS-7720403-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7720403-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7720403-2012,III,,Khối kiến thức theo khối ngành,container,28,1,3,
+HUS-7720403-2012,III.1,III,Các học phần bắt buộc,all,20,1,4,
+HUS-7720403-2012,III.2,III,Các học phần tự chọn,choose_credits,8,1,5,Chọn 8 trong 12 tín chỉ
+HUS-7720403-2012,IV,,Khối kiến thức theo nhóm ngành,container,40,1,6,
+HUS-7720403-2012,IV.1,IV,Các học phần bắt buộc,all,25,1,7,
+HUS-7720403-2012,IV.2,IV,Các học phần tự chọn,choose_credits,15,1,8,Chọn 15 trong 34 tín chỉ
+HUS-7720403-2012,V,,Khối kiến thức ngành và bổ trợ,container,27,1,9,
+HUS-7720403-2012,V.1,V,Các học phần bắt buộc,all,15,1,10,
+HUS-7720403-2012,V.2,V,Các học phần tự chọn,choose_credits,12,1,11,Chọn 12 trong 71 tín chỉ
+HUS-7720403-2012,VI,,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,12,"Khóa luận CHE4052, hoặc 7 tín chỉ các môn chưa học trong khối V"
+HUS-7440301-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7440301-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7440301-2012,III,,Khối kiến thức theo khối ngành,all,27,1,3,
+HUS-7440301-2012,IV,,Khối kiến thức theo nhóm ngành,container,15,1,4,
+HUS-7440301-2012,IV.1,IV,Các học phần bắt buộc,all,12,1,5,
+HUS-7440301-2012,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,6,Chọn 3 trong 9 tín chỉ
+HUS-7440301-2012,V,,Khối kiến thức ngành và bổ trợ,container,51,1,7,
+HUS-7440301-2012,V.1,V,Các học phần bắt buộc,all,33,1,8,
+HUS-7440301-2012,V.2,V,Các môn học chuyên sâu,choose_credits,15,1,9,"Văn bản chia 7 hướng chuyên sâu (quản lý môi trường, môi trường đất, sinh thái môi trường, độc chất học môi trường, môi trường nước, mô hình hóa môi trường, môi trường biển), chọn một hướng 15 tín chỉ; dữ liệu gộp thành một khối"
+HUS-7440301-2012,V.3,V,Các môn học bổ trợ,choose_credits,3,1,10,Chọn 3 trong 19 tín chỉ
+HUS-7440301-2012,VI,,Khối kiến thức thực tập và tốt nghiệp,container,12,1,11,
+HUS-7440301-2012,VI.1,VI,Thực tập,all,5,1,12,Văn bản ghi 7 tín chỉ nhưng chỉ liệt kê EVS4070 (3) và EVS4071 (2); tổng chương trình 139 khớp với 5
+HUS-7440301-2012,VI.2,VI,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,13,"Khóa luận EVS4075, hoặc EVS4076, EVS4077 và EVS4078"
+HUS-7510406-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7510406-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7510406-2012,III,,Khối kiến thức theo khối ngành,all,27,1,3,
+HUS-7510406-2012,IV,,Khối kiến thức theo nhóm ngành,container,15,1,4,
+HUS-7510406-2012,IV.1,IV,Các học phần bắt buộc,all,12,1,5,
+HUS-7510406-2012,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,6,Chọn 3 trong 9 tín chỉ
+HUS-7510406-2012,V,,Khối kiến thức ngành và bổ trợ,container,48,1,7,
+HUS-7510406-2012,V.1,V,Các học phần bắt buộc,all,33,1,8,
+HUS-7510406-2012,V.2,V,Các môn học chuyên sâu,choose_credits,12,1,9,"Văn bản chia 5 hướng chuyên sâu (xử lý nước, xử lý khí, xử lý chất thải rắn, vật liệu môi trường, công nghệ xử lý đất ô nhiễm), chọn một hướng 12 tín chỉ; dữ liệu gộp thành một khối"
+HUS-7510406-2012,V.3,V,Các môn học bổ trợ,choose_credits,3,1,10,Văn bản ghi 3/36 và liệt kê GLO2087 hai lần
+HUS-7510406-2012,VI,,Khối kiến thức thực tập và tốt nghiệp,container,16,1,11,
+HUS-7510406-2012,VI.1,VI,Thực tập và niên luận,all,9,1,12,
+HUS-7510406-2012,VI.2,VI,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,13,"Khóa luận EVS4085, hoặc EVS4079, EVS4077 và EVS4081"
+HUS-7440228-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7440228-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7440228-2012,III,,Khối kiến thức theo khối ngành,all,23,1,3,
+HUS-7440228-2012,IV,,Khối kiến thức theo nhóm ngành,all,9,1,4,
+HUS-7440228-2012,V,,Khối kiến thức ngành và bổ trợ,container,54,1,5,"Bảng khung ghi 51; phần tóm tắt và tổng 136 tín chỉ cho 54 (42 bắt buộc, 9 tự chọn, 3 bổ trợ)"
+HUS-7440228-2012,V.1,V,Các học phần bắt buộc,all,42,1,6,
+HUS-7440228-2012,V.2,V,Các môn học tự chọn theo chuyên sâu,choose_credits,9,1,7,"Văn bản chia 2 hướng chuyên sâu (Vật lý biển; Tài nguyên và môi trường biển), chọn 9 tín chỉ trong một hướng; dữ liệu gộp thành một khối"
+HUS-7440228-2012,V.3,V,Các môn học bổ trợ,choose_credits,3,1,8,Chọn 3 trong 32 tín chỉ
+HUS-7440228-2012,VI,,Khối kiến thức thực tập và tốt nghiệp,container,16,1,9,
+HUS-7440228-2012,VI.1,VI,Thực tập và niên luận,all,9,1,10,
+HUS-7440228-2012,VI.2,VI,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,11,"Khóa luận HMO4074, hoặc HMO4084 cùng HMO4085 (chuyên sâu Vật lý biển) hay HMO4086 (chuyên sâu Tài nguyên và môi trường biển)"
+HUS-7850101-2012,I,,Khối kiến thức chung,all,28,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kĩ năng mềm"
+HUS-7850101-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7850101-2012,III,,Khối kiến thức theo khối ngành,container,22,1,3,
+HUS-7850101-2012,III.1,III,Các học phần bắt buộc,all,20,1,4,
+HUS-7850101-2012,III.2,III,Các học phần tự chọn,choose_credits,2,1,5,Chọn 2 trong 4 tín chỉ
+HUS-7850101-2012,IV,,Khối kiến thức theo nhóm ngành,container,17,1,6,
+HUS-7850101-2012,IV.1,IV,Các học phần bắt buộc,all,14,1,7,
+HUS-7850101-2012,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,8,Chọn 3 trong 9 tín chỉ
+HUS-7850101-2012,V,,Khối kiến thức ngành và bổ trợ,container,46,1,9,
+HUS-7850101-2012,V.1,V,Các học phần bắt buộc,all,30,1,10,
+HUS-7850101-2012,V.2,V,Các môn học chuyên sâu,choose_credits,12,1,11,"Văn bản chia 4 hướng chuyên sâu (quản lý tài nguyên địa chất; tài nguyên đất và nước; tài nguyên biển; tài nguyên sinh vật), chọn 12 tín chỉ trong một hướng; GLO3098 và GLO3145 thuộc nhiều hướng; dữ liệu gộp thành một khối"
+HUS-7850101-2012,V.3,V,Các môn học bổ trợ,all,4,1,12,
+HUS-7850101-2012,VI,,Khối kiến thức thực tập và tốt nghiệp,container,9,1,13,
+HUS-7850101-2012,VI.1,VI,Thực tập và niên luận,all,2,1,14,
+HUS-7850101-2012,VI.2,VI,Khóa luận tốt nghiệp hoặc các môn học thay thế,choose_credits,7,1,15,"Khóa luận GLO4059, hoặc GLO4060 và GLO4061"
+HUS-7510407-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7510407-2022,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-7510407-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 4 ngoại ngữ
+HUS-7510407-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7510407-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7510407-2022,III,,Khối kiến thức theo khối ngành,container,15,1,6,
+HUS-7510407-2022,III.1,III,Các học phần bắt buộc,all,12,1,7,
+HUS-7510407-2022,III.2,III,Các học phần tự chọn,choose_credits,3,1,8,Chọn 3 trong 15 tín chỉ
+HUS-7510407-2022,IV,,Khối kiến thức theo nhóm ngành,container,36,1,9,
+HUS-7510407-2022,IV.1,IV,Các học phần bắt buộc,all,33,1,10,
+HUS-7510407-2022,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,11,Chọn 3 trong 9 tín chỉ
+HUS-7510407-2022,V,,Khối kiến thức ngành,container,53,1,12,
+HUS-7510407-2022,V.1,V,Các học phần bắt buộc,all,37,1,13,
+HUS-7510407-2022,V.2,V,Các học phần tự chọn,choose_credits,9,1,14,Chọn 9 trong 27 tín chỉ
+HUS-7510407-2022,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,15,"Khóa luận PHY4082, hoặc PHY3816 và PHY3441"
+HUS-TD-KTDTTH-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-TD-KTDTTH-2022,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-TD-KTDTTH-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 4 ngoại ngữ
+HUS-TD-KTDTTH-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-TD-KTDTTH-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-TD-KTDTTH-2022,III,,Khối kiến thức theo khối ngành,container,15,1,6,
+HUS-TD-KTDTTH-2022,III.1,III,Các học phần bắt buộc,all,12,1,7,
+HUS-TD-KTDTTH-2022,III.2,III,Các học phần tự chọn,choose_credits,3,1,8,Chọn 3 trong 9 tín chỉ
+HUS-TD-KTDTTH-2022,IV,,Khối kiến thức theo nhóm ngành,container,36,1,9,
+HUS-TD-KTDTTH-2022,IV.1,IV,Các học phần bắt buộc,all,30,1,10,
+HUS-TD-KTDTTH-2022,IV.2,IV,Các học phần tự chọn,choose_credits,6,1,11,Chọn 6 trong 24 tín chỉ
+HUS-TD-KTDTTH-2022,V,,Khối kiến thức ngành,container,61,1,12,
+HUS-TD-KTDTTH-2022,V.1,V,Các học phần bắt buộc,all,33,1,13,
+HUS-TD-KTDTTH-2022,V.2,V,Các học phần tự chọn,choose_credits,21,1,14,Chọn 21 trong 111 tín chỉ
+HUS-TD-KTDTTH-2022,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,15,"Khóa luận PHY4091, hoặc 7 tín chỉ trong PHY3667, PHY3668, PHY1333 (văn bản ghi 7/11)"
+HUS-7420201-2023,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7420201-2023,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-7420201-2023,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-7420201-2023,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7420201-2023,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7420201-2023,III,,Khối kiến thức theo khối ngành,container,22,1,6,
+HUS-7420201-2023,III.1,III,Các học phần bắt buộc,all,18,1,7,
+HUS-7420201-2023,III.2,III,Các học phần tự chọn,choose_credits,4,1,8,Chọn 4 trong 8 tín chỉ
+HUS-7420201-2023,IV,,Khối kiến thức theo nhóm ngành,container,48,1,9,
+HUS-7420201-2023,IV.1,IV,Các học phần bắt buộc,all,33,1,10,Văn bản ghi 32 tín chỉ; 15 học phần liệt kê cộng lại 33
+HUS-7420201-2023,IV.2,IV,Các học phần tự chọn,choose_credits,15,1,11,Chọn 15 trong 30 tín chỉ
+HUS-7420201-2023,V,,Khối kiến thức ngành,container,37,1,12,
+HUS-7420201-2023,V.1,V,Các học phần bắt buộc,all,18,1,13,
+HUS-7420201-2023,V.2,V,Các học phần tự chọn,choose_credits,12,1,14,"Văn bản chia 3 nhóm chuyên sâu (Công nghệ di truyền - hóa sinh và vi sinh vật học; Công nghệ tế bào và sinh y; Đa dạng sinh học và bảo tồn định hướng ứng dụng), chọn 12 tín chỉ trong một nhóm; BIO1136 thuộc nhóm 2 và 3; dữ liệu gộp thành một khối"
+HUS-7420201-2023,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,15,"Khóa luận BIO4073, hoặc BIO1247, BIO3177 cùng 1 học phần chưa học của khối V.2"
+HUS-7429001QTD-2023,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7429001QTD-2023,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-7429001QTD-2023,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-7429001QTD-2023,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7429001QTD-2023,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7429001QTD-2023,III,,Khối kiến thức theo khối ngành,container,22,1,6,
+HUS-7429001QTD-2023,III.1,III,Các học phần bắt buộc,all,18,1,7,
+HUS-7429001QTD-2023,III.2,III,Các học phần tự chọn,choose_credits,4,1,8,Chọn 4 trong 8 tín chỉ
+HUS-7429001QTD-2023,IV,,Khối kiến thức theo nhóm ngành,container,31,1,9,
+HUS-7429001QTD-2023,IV.1,IV,Các học phần bắt buộc,all,17,1,10,
+HUS-7429001QTD-2023,IV.2,IV,Các học phần tự chọn,choose_credits,14,1,11,Chọn 14 trong 32 tín chỉ
+HUS-7429001QTD-2023,V,,Khối kiến thức ngành,container,50,1,12,
+HUS-7429001QTD-2023,V.1,V,Các học phần bắt buộc,all,31,1,13,Văn bản ghi 30 tín chỉ; 11 học phần liệt kê cộng lại 31
+HUS-7429001QTD-2023,V.2,V,Các học phần tự chọn,choose_credits,12,1,14,Chọn 12 trong 36 tín chỉ
+HUS-7429001QTD-2023,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,15,"Khóa luận BIO3389, hoặc BIO3387, BIO3388 cùng 1 học phần chưa học của khối V.2"
+HUS-TD-KHTTDKG-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-TD-KHTTDKG-2022,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-TD-KHTTDKG-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-TD-KHTTDKG-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-TD-KHTTDKG-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-TD-KHTTDKG-2022,III,,Khối kiến thức theo khối ngành,container,14,1,6,
+HUS-TD-KHTTDKG-2022,III.1,III,Các học phần bắt buộc,all,9,1,7,
+HUS-TD-KHTTDKG-2022,III.2,III,Các học phần tự chọn,choose_credits,5,1,8,Chọn 5 trong 11 tín chỉ
+HUS-TD-KHTTDKG-2022,IV,,Khối kiến thức theo nhóm ngành,container,29,1,9,
+HUS-TD-KHTTDKG-2022,IV.1,IV,Các học phần bắt buộc,all,27,1,10,
+HUS-TD-KHTTDKG-2022,IV.2,IV,Các học phần tự chọn,choose_credits,2,1,11,Chọn 2 trong 6 tín chỉ
+HUS-TD-KHTTDKG-2022,V,,Khối kiến thức ngành,container,63,1,12,
+HUS-TD-KHTTDKG-2022,V.1,V,Các học phần bắt buộc,all,24,1,13,
+HUS-TD-KHTTDKG-2022,V.2,V,Khối kiến thức thực tập,all,18,1,14,
+HUS-TD-KHTTDKG-2022,V.3,V,Các học phần tự chọn,container,12,1,15,
+HUS-TD-KHTTDKG-2022,V.3.1,V.3,Lựa chọn bổ sung 1 học phần kiến thức ngành,choose_credits,3,1,16,Chọn 3 trong 30 tín chỉ
+HUS-TD-KHTTDKG-2022,V.3.2,V.3,Lựa chọn 3 học phần kiến thức chuyên sâu,choose_credits,9,1,17,Chọn 9 trong 36 tín chỉ
+HUS-TD-KHTTDKG-2022,V.4,V,Niên luận,all,2,1,18,
+HUS-TD-KHTTDKG-2022,V.5,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,19,"Khóa luận GEO4075, hoặc GEO1159, GEO1195 và GEO3142"
+HUS-7440201-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7440201-2022,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-7440201-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-7440201-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7440201-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7440201-2022,III,,Khối kiến thức theo khối ngành,container,12,1,6,
+HUS-7440201-2022,III.1,III,Các học phần bắt buộc,all,9,1,7,
+HUS-7440201-2022,III.2,III,Các học phần tự chọn,choose_credits,3,1,8,Chọn 3 trong 18 tín chỉ
+HUS-7440201-2022,IV,,Khối kiến thức theo nhóm ngành,container,30,1,9,
+HUS-7440201-2022,IV.1,IV,Các học phần bắt buộc,all,27,1,10,
+HUS-7440201-2022,IV.2,IV,Các học phần tự chọn,choose_credits,3,1,11,Chọn 3 trong 9 tín chỉ
+HUS-7440201-2022,V,,Khối kiến thức ngành,container,64,1,12,
+HUS-7440201-2022,V.1,V,Các học phần bắt buộc,all,38,1,13,
+HUS-7440201-2022,V.2,V,Các học phần tự chọn,choose_credits,16,1,14,"Văn bản chia 3 hướng chuyên sâu (địa chất; ngọc học; công nghệ địa kỹ thuật - địa chất môi trường), chọn 16 tín chỉ trong một hướng; GLO3253, GLO2023, GLO3076, GLO2209 thuộc nhiều hướng; dữ liệu gộp thành một khối"
+HUS-7440201-2022,V.3,V,Thực tập tốt nghiệp,all,3,1,15,
+HUS-7440201-2022,V.4,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,16,"Khóa luận GLO4056, hoặc GLO4010 (bắt buộc) cùng 3 tín chỉ trong GLO4009, GLO3079, GLO3251"
+HUS-7420101-2019,I,,Khối kiến thức chung,container,16,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh"
+HUS-7420101-2019,I.1,I,Các học phần bắt buộc,all,11,1,2,
+HUS-7420101-2019,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 3 ngoại ngữ
+HUS-7420101-2019,II,,Khối kiến thức theo lĩnh vực,container,7,1,4,
+HUS-7420101-2019,II.1,II,Các học phần bắt buộc,all,2,1,5,
+HUS-7420101-2019,II.2,II,Các học phần tự chọn,choose_credits,5,1,6,Chọn 5 trong 15 tín chỉ
+HUS-7420101-2019,III,,Khối kiến thức theo khối ngành,container,28,1,7,
+HUS-7420101-2019,III.1,III,Các học phần bắt buộc,all,26,1,8,
+HUS-7420101-2019,III.2,III,Các học phần tự chọn,choose_credits,2,1,9,Chọn 2 trong 4 tín chỉ
+HUS-7420101-2019,IV,,Khối kiến thức theo nhóm ngành,container,43,1,10,
+HUS-7420101-2019,IV.1,IV,Các học phần bắt buộc,all,28,1,11,
+HUS-7420101-2019,IV.2,IV,Các học phần tự chọn,choose_credits,15,1,12,Chọn 15 trong 27 tín chỉ
+HUS-7420101-2019,V,,Khối kiến thức ngành,container,38,1,13,
+HUS-7420101-2019,V.1,V,Các học phần bắt buộc,all,22,1,14,
+HUS-7420101-2019,V.2,V,Các học phần tự chọn,choose_credits,9,1,15,"Văn bản chia 3 nhóm chuyên sâu (A: Sinh học phân tử và tế bào; B: Sinh học cơ thể; C: Sinh học quần thể), sinh viên chọn 9 tín chỉ trong một nhóm; dữ liệu gộp thành một khối"
+HUS-7420101-2019,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,16,"Khóa luận BIO4071, hoặc 7 tín chỉ trong các học phần thay thế"
+HUS-7420201-2019,I,,Khối kiến thức chung,container,16,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh"
+HUS-7420201-2019,I.1,I,Các học phần bắt buộc,all,11,1,2,
+HUS-7420201-2019,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 3 ngoại ngữ
+HUS-7420201-2019,II,,Khối kiến thức theo lĩnh vực,container,7,1,4,
+HUS-7420201-2019,II.1,II,Các học phần bắt buộc,all,2,1,5,
+HUS-7420201-2019,II.2,II,Các học phần tự chọn,choose_credits,5,1,6,Chọn 5 trong 15 tín chỉ
+HUS-7420201-2019,III,,Khối kiến thức theo khối ngành,container,28,1,7,
+HUS-7420201-2019,III.1,III,Các học phần bắt buộc,all,26,1,8,
+HUS-7420201-2019,III.2,III,Các học phần tự chọn,choose_credits,2,1,9,Chọn 2 trong 6 tín chỉ
+HUS-7420201-2019,IV,,Khối kiến thức theo nhóm ngành,container,43,1,10,
+HUS-7420201-2019,IV.1,IV,Các học phần bắt buộc,all,29,1,11,
+HUS-7420201-2019,IV.2,IV,Các học phần tự chọn,choose_credits,14,1,12,Chọn 14 trong 37 tín chỉ
+HUS-7420201-2019,V,,Khối kiến thức ngành,container,37,1,13,
+HUS-7420201-2019,V.1,V,Các học phần bắt buộc,all,21,1,14,
+HUS-7420201-2019,V.2,V,Các học phần tự chọn,choose_credits,9,1,15,"Văn bản chia 6 hướng chuyên sâu (Di truyền học và kỹ nghệ gen; Vi sinh vật học và công nghệ lên men; Hóa sinh học và công nghệ protein-enzym; Công nghệ tế bào; Sinh y; Đa dạng sinh học và sinh học bảo tồn), chọn 9 tín chỉ trong một hướng; BIO3309, BIO3320, BIO3703 thuộc nhiều hướng; dữ liệu gộp thành một khối"
+HUS-7420201-2019,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,16,"Khóa luận BIO4073, hoặc 7 tín chỉ trong các học phần thay thế"
+HUS-7460117-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7460117-2022,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-7460117-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-7460117-2022,I.3,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7460117-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7460117-2022,III,,Khối kiến thức theo khối ngành,all,3,1,6,
+HUS-7460117-2022,IV,,Khối kiến thức theo nhóm ngành,all,46,1,7,
+HUS-7460117-2022,V,,Khối kiến thức ngành,container,57,1,8,
+HUS-7460117-2022,V.1,V,Các học phần bắt buộc,all,35,1,9,
+HUS-7460117-2022,V.2,V,Các học phần tự chọn,choose_credits,15,1,10,"Văn bản chia 2 định hướng (Tin học; Tính toán khoa học), chọn 15 tín chỉ trong cùng một định hướng; MAT3323 thuộc cả hai; dữ liệu gộp thành một khối"
+HUS-7460117-2022,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,11,"Khóa luận MAT4082, hoặc cả hai học phần thay thế MAT4072 và MAT3371"
+HUS-7440222-2022,I,,Khối kiến thức chung,container,21,1,1,"Chưa tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ"
+HUS-7440222-2022,I.1,I,Các học phần bắt buộc,all,16,1,2,
+HUS-7440222-2022,I.2,I,Ngoại ngữ B1,choose_credits,5,1,3,Chọn 1 trong 7 ngoại ngữ
+HUS-7440222-2022,I.4,I,Kỹ năng bổ trợ,all,3,0,4,Không tính vào tổng tín chỉ
+HUS-7440222-2022,II,,Khối kiến thức theo lĩnh vực,choose_credits,5,1,5,Chọn 5 trong 13 tín chỉ
+HUS-7440222-2022,III,,Khối kiến thức theo khối ngành,all,18,1,6,
+HUS-7440222-2022,IV,,Khối kiến thức theo nhóm ngành,container,16,1,7,
+HUS-7440222-2022,IV.1,IV,Các học phần bắt buộc,all,12,1,8,
+HUS-7440222-2022,IV.2,IV,Các học phần tự chọn,choose_credits,4,1,9,Chọn 4 trong 12 tín chỉ
+HUS-7440222-2022,V,,Khối kiến thức ngành,container,69,1,10,
+HUS-7440222-2022,V.1,V,Các học phần bắt buộc,all,47,1,11,
+HUS-7440222-2022,V.2,V,Các học phần tự chọn,choose_credits,15,1,12,Chọn 15 trong 39 tín chỉ
+HUS-7440222-2022,V.3,V,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,13,"Khóa luận HMO1901, hoặc cả hai học phần thay thế HMO1130 và HMO1131"
+HUS-7420201-2012,I,,Khối kiến thức chung,all,28,1,1,"Không tính Giáo dục thể chất, Giáo dục quốc phòng - an ninh và Kỹ năng bổ trợ (văn bản không ghi mã học phần)"
+HUS-7420201-2012,II,,Khối kiến thức theo lĩnh vực,all,6,1,2,
+HUS-7420201-2012,III,,Khối kiến thức theo khối ngành,all,28,1,3,
+HUS-7420201-2012,IV,,Khối kiến thức theo nhóm ngành,container,34,1,4,
+HUS-7420201-2012,IV.1,IV,Bắt buộc,all,28,1,5,
+HUS-7420201-2012,IV.2,IV,Tự chọn,choose_credits,6,1,6,Chọn 6 trong 21 tín chỉ
+HUS-7420201-2012,V,,Khối kiến thức ngành,container,42,1,7,
+HUS-7420201-2012,V.1,V,Bắt buộc,all,21,1,8,
+HUS-7420201-2012,V.2,V,Tự chọn,container,12,1,9,
+HUS-7420201-2012,V.2.1,V.2,Các học phần chuyên sâu,choose_credits,9,1,10,"Văn bản chia 6 nhóm chuyên sâu (Di truyền học và kỹ nghệ gen; Vi sinh vật học và công nghệ lên men; Hóa sinh học và công nghệ protein-enzym; Công nghệ tế bào; Sinh y; Đa dạng sinh học và sinh học bảo tồn), sinh viên chọn 9 tín chỉ trong một nhóm; dữ liệu gộp thành một khối chọn 9 tín chỉ, mỗi học phần chỉ xuất hiện một lần"
+HUS-7420201-2012,V.2.2,V.2,Các học phần bổ trợ,choose_credits,3,1,11,Chọn 3 trong 18 tín chỉ
+HUS-7420201-2012,V.3,V,Thực tập và khóa luận tốt nghiệp,container,9,1,12,
+HUS-7420201-2012,V.3.1,V.3,Niên luận,all,2,1,13,
+HUS-7420201-2012,V.3.2,V.3,Khóa luận tốt nghiệp hoặc các học phần thay thế,choose_credits,7,1,14,"Khóa luận BIO4073, hoặc 7 tín chỉ trong các học phần thay thế"

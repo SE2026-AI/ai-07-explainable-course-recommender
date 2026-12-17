@@ -36,3 +36,9 @@ def repo_all():
 def curricula_codes():
     import pandas as pd
     return list(pd.read_csv("data/seed/curricula.csv")["code"]) + ["DEMO-7480201-2024"]
+
+
+def seed_curricula_count():
+    """Số khung trong data/seed, để test không viết cứng số khung đã nhập."""
+    import pandas as pd
+    return len(pd.read_csv("data/seed/curricula.csv"))

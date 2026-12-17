@@ -8,6 +8,7 @@ from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
+from conftest import seed_curricula_count
 from sqlalchemy import inspect, text
 
 from src.data.db.build import build, get_engine, temporary_database
@@ -67,7 +68,7 @@ def test_a_v1_database_is_stamped_then_upgraded_keeping_its_data():
         engine.dispose()
         curricula = _count(url, "curricula")
         assert migrate(url) == [f"đánh dấu {V1_REVISION}: database dựng ở lược đồ 3.0.0 (v1)", f"nâng {V1_REVISION} -> {HEAD}"]
-        assert _count(url, "curricula") == curricula == 2
+        assert _count(url, "curricula") == curricula == seed_curricula_count()
         assert _diff(url) == []
 
 
@@ -154,10 +155,11 @@ def test_transcript_score_migration_preserves_existing_rows_and_allows_full_floa
 def test_production_build_migrates_loads_seed_and_never_reloads_silently(capsys):
     with temporary_database() as url:
         counts, code = build_db._production(url, reload=False)
-        assert code == 0 and counts["curricula"] == 2 and counts.get("students", 0) == 0, "không nạp dữ liệu giả lập"
+        assert code == 0 and counts["curricula"] == seed_curricula_count()
+        assert counts.get("students", 0) == 0, "không nạp dữ liệu giả lập"
         assert current_revision(url) == HEAD
         counts, code = build_db._production(url, reload=False)
         assert (counts, code) == ({}, 1)
         assert "--reload-reference" in capsys.readouterr().err
         counts, code = build_db._production(url, reload=True)
-        assert code == 0 and counts["curricula"] == 2
+        assert code == 0 and counts["curricula"] == seed_curricula_count()

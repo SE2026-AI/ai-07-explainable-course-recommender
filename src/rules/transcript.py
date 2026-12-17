@@ -1,6 +1,7 @@
 """Build an in-memory student record from a manually entered transcript."""
 
 from collections.abc import Mapping
+from decimal import ROUND_HALF_UP, Decimal
 from numbers import Real
 from typing import Any
 
@@ -42,6 +43,17 @@ def _missing(value: Any) -> bool:
         return bool(pd.isna(value))
     except (TypeError, ValueError):
         return False
+
+
+def _gpa(numerator, denominator):
+    """Làm tròn 2 chữ số, nửa lên, như `ROUND(numeric, 2)` của view `v_student_progress`: `round()` của Python
+    làm tròn về số chẵn, nên GPA đúng bằng 2,125 thành 2,12 thay vì 2,13 như cơ sở dữ liệu.
+
+    Điểm hệ 4 có tối đa 2 chữ số thập phân (`NUMERIC(3, 2)`) và tín chỉ là số nguyên, nên tổng đúng có tối đa
+    2 chữ số thập phân. Làm tròn tổng dạng float về 6 chữ số trước khi chia để bỏ sai số nhị phân: nếu không,
+    tổng đúng 2,425 lưu thành 2,42499999... và bị làm tròn xuống."""
+    exact = Decimal(str(round(numerator, 6))) / Decimal(str(round(denominator, 6)))
+    return float(exact.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 def build_student(curriculum, courses, conversions, semesters_completed, results) -> dict:
@@ -201,7 +213,7 @@ def build_student(curriculum, courses, conversions, semesters_completed, results
         "latest_attempts": latest,
         "credits_earned": int(earned),
         "credits_outstanding": int(outstanding_credits),
-        "gpa": round(gpa_numerator / gpa_denominator, 2) if gpa_denominator and gpa_has_value else None,
+        "gpa": _gpa(gpa_numerator, gpa_denominator) if gpa_denominator and gpa_has_value else None,
         "blocks": [dict(block, earned_credits=int(block["earned_credits"]))
                    for block in blocks.values() if block["earned_credits"] > 0],
         "block_progress": {key: dict(block, earned_credits=int(block["earned_credits"]))

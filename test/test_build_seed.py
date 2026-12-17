@@ -55,7 +55,8 @@ def test_doi_goi_thi_doi_csv(repo, status):
     edit(repo, CODE, lambda p: p.update(status=status))
     assert [p.name for p in run(repo)] == ["curricula.csv"]
     lines = (repo / "seed" / "curricula.csv").read_text(encoding="utf-8-sig").splitlines()
-    assert lines[2].startswith(CODE) and lines[2].endswith(f",{status}")
+    [line] = [line for line in lines if line.startswith(f"{CODE},")]
+    assert line.endswith(f",{status}")
 
 
 def test_kiem_tra_khong_ghi(repo):
@@ -125,7 +126,8 @@ def test_luat_rules_10_duoc_goi(repo, monkeypatch):
     monkeypatch.setattr(build_seed, "validate_curriculum_package", fake)
     errors = errors_of(repo)
     assert any(e.endswith("blocks[0].required_credits: sai") for e in errors)
-    assert [c[0] for c in calls] == ["HUS-7480113QTD-2022", CODE]
-    assert calls[0][2] == {"MIM"}
+    index = json.loads((repo / "curricula" / "HUS" / "index.json").read_text(encoding="utf-8"))
+    assert [c[0] for c in calls] == index["curricula"] and calls[0][0] == CODE
+    assert "MIM" in calls[0][2]
     # Khung thứ hai thấy học phần khung đầu đã khai báo (dùng chung) là học phần đã có.
     assert "PHI1006" in calls[1][1] and "PHI1006" not in calls[0][1]

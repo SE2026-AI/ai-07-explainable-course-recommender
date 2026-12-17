@@ -7,7 +7,7 @@ import copy
 import json
 
 import pytest
-from conftest import SERVER
+from conftest import SERVER, seed_curricula_count
 from sqlalchemy import text
 
 from src.data.curriculum_store import (
@@ -281,6 +281,6 @@ def test_nap_lai_production_khong_lang_le_xoa_khung_admin(store, engine, capsys)
 
     profiles = scalar(engine, "SELECT count(*) FROM student_profiles")
     counts, exit_code = build_db._production(url, reload=True, discard_admin_changes=True)
-    assert exit_code == 0 and counts["curricula"] == 2
+    assert exit_code == 0 and counts["curricula"] == seed_curricula_count()
     assert build_db.reference_drift(engine, ["data/seed"]) == []
     assert scalar(engine, "SELECT count(*) FROM student_profiles") == profiles      # dữ liệu người dùng còn nguyên

@@ -1,23 +1,46 @@
 ﻿code,name
 an_toan_thong_tin,An toàn thông tin
+ban_do,Bản đồ và trắc địa
+bat_dong_san,Bất động sản
 cau_truc_du_lieu,Cấu trúc dữ liệu
 chuoi_thoi_gian,Chuỗi thời gian
 co_so_du_lieu,Cơ sở dữ liệu
+cong_nghe_hoa_hoc,Công nghệ hóa học
 cong_nghe_phan_mem,Công nghệ phần mềm
+cong_nghe_sinh_hoc,Công nghệ sinh học
 dai_so_tuyen_tinh,Đại số tuyến tính
+danh_gia_moi_truong,Đánh giá và quản lý môi trường
+dat_dai,Quản lý đất đai
+di_truyen_phan_tu,Di truyền và sinh học phân tử
+dia_chat,Địa chất
+dia_ly_kinh_te_xa_hoi,Địa lý kinh tế - xã hội
+dia_ly_tu_nhien,Địa lý tự nhiên
+dien_tu,Điện tử
 du_lieu_lon,Dữ liệu lớn
+duoc_hoc,Dược học
 giai_tich,Giải tích
 giai_tich_so,Giải tích số
+hai_duong,Hải dương học
+hat_nhan,Vật lý hạt nhân và bức xạ
 he_dieu_hanh,Hệ điều hành
 he_thong_nhung,Hệ thống nhúng
 he_thong_thong_tin_dia_ly,Hệ thống thông tin địa lý
 he_tri_thuc,Hệ tri thức
+hoa_hoc_co_so,Hóa học cơ sở
+hoa_huu_co,Hóa hữu cơ
+hoa_ly,Hóa lý
+hoa_phan_tich,Phân tích hóa học
+hoa_sinh,Hóa sinh
 hoc_may,Học máy
 hoc_sau,Học sâu
 iot,Internet vạn vật
 khai_pha_du_lieu,Khai phá dữ liệu
+khi_hau,Khí hậu
+khi_tuong,Khí tượng
 khoa_hoc_tu_nhien,Khoa học tự nhiên
+khoang_san,Khoáng sản và tài nguyên
 kien_truc_may_tinh,Kiến trúc máy tính
+kinh_te,Kinh tế
 ky_nang_mem,Kỹ năng mềm
 lap_trinh,Lập trình
 lap_trinh_di_dong,Lập trình di động
@@ -29,17 +52,28 @@ ly_thuyet_tro_choi,Lý thuyết trò chơi
 mang_may_tinh,Mạng máy tính
 mat_ma,Mật mã
 mo_hinh_hoa,Mô hình hóa
+moi_truong,Khoa học môi trường
 ngoai_ngu,Ngoại ngữ
 phan_tich_du_lieu,Phân tích dữ liệu
 phap_luat,Pháp luật
 phat_trien_game,Phát triển trò chơi
 phat_trien_web,Phát triển web
 phuong_phap_nghien_cuu,Phương pháp nghiên cứu
+quan_ly,Quản lý
+quang_hoc,Quang học
+quy_hoach,Quy hoạch
 robot,Robot
+sinh_hoc_co_so,Sinh học cơ sở
+sinh_thai,Sinh thái học
+suc_khoe_an_toan,Sức khỏe và an toàn
 thi_giac_may_tinh,Thị giác máy tính
+thi_nghiem,Thí nghiệm và thực hành
 thiet_ke_he_thong,Thiết kế hệ thống
 thong_ke_nang_cao,Thống kê nâng cao
 thuat_toan,Thuật toán
+thuc_dia,Khảo sát thực địa
+thuc_pham,Thực phẩm
+thuy_van,Thủy văn
 tieng_anh,Tiếng Anh
 tieng_anh_chuyen_nganh,Tiếng Anh chuyên ngành
 tim_kiem_thong_tin,Tìm kiếm thông tin
@@ -51,5 +85,12 @@ toi_uu_hoa,Tối ưu hóa
 tri_tue_nhan_tao,Trí tuệ nhân tạo
 truc_quan_hoa,Trực quan hóa dữ liệu
 van_hoa,Văn hóa
+vat_lieu,Vật liệu
+vat_ly_co_so,Vật lý cơ sở
+vat_ly_ly_thuyet,Vật lý lý thuyết
+vi_sinh,Vi sinh vật
+vien_tham,Viễn thám
 xac_suat_thong_ke,Xác suất thống kê
 xu_ly_ngon_ngu_tu_nhien,Xử lý ngôn ngữ tự nhiên
+xu_ly_o_nhiem,Xử lý ô nhiễm
+xu_ly_tin_hieu,Xử lý tín hiệu
