@@ -25,4 +25,6 @@ USER app
 
 EXPOSE 8000
 
-CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Không ghi access log: dòng log truy cập của uvicorn chứa IP và cả query string, ví dụ email trong
+# GET /v2/admin/users?email=... (hợp đồng v2 mục 2.5). Log của ứng dụng vẫn ghi, với email đã che.
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
+from argon2 import PasswordHasher, Type
 from fastapi import Depends
 from fastapi.testclient import TestClient
 from sqlalchemy import text
@@ -24,6 +26,7 @@ from src.api.services.auth import (
     hash_password,
     hash_token,
     mask_email,
+    needs_rehash,
     verify_dummy_password,
     verify_password,
 )
@@ -66,8 +69,11 @@ def auth_app(auth_repo):
 
 def test_password_hashing_and_token_helpers(monkeypatch: pytest.MonkeyPatch):
     hashed = hash_password("mat-khau-du-dai")
-    assert hashed.startswith("$argon2id$")
+    assert hashed.startswith("$argon2id$v=19$m=19456,t=2,p=1$"), "tham số tối thiểu OWASP cho argon2id"
     assert verify_password("mat-khau-du-dai", hashed) is True
+    # Hash dựng bằng tham số mặc định cũ (64 MiB, 3 vòng, 4 luồng) vẫn kiểm được.
+    old_hash = PasswordHasher(type=Type.ID).hash("mat-khau-du-dai")
+    assert verify_password("mat-khau-du-dai", old_hash) is True and needs_rehash(old_hash) is True
     assert verify_password("mat-khau-khac", hashed) is False
     assert verify_password("bat-ky", "khong-phai-hash") is False
     verify_dummy_password("bat-ky")
@@ -249,10 +255,12 @@ def test_create_admin_cli_creates_admin_who_can_login_and_access_admin(
 
     # --password phải bị ẩn khỏi docstring và --help; nhập ẩn bằng getpass là mặc định
     assert "--password" not in (create_admin_mod.__doc__ or "")
+    # Tiến trình con chạy UTF-8: trên Windows, stdout qua pipe mặc định là cp1252, in tiếng Việt sẽ lỗi.
     help_proc = subprocess.run(
         [sys.executable, "-m", "tools.create_admin", "--help"],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
         check=True,
     )
     assert "--password" not in help_proc.stdout

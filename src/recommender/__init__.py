@@ -48,7 +48,7 @@ DEFAULT_MIN_CREDITS = 10
 DEFAULT_MAX_CREDITS = 20
 
 __all__ = ["ALGORITHM", "ALGORITHM_VERSION", "DEFAULT_MAX_CREDITS", "DEFAULT_MIN_CREDITS", "DEFAULT_WEIGHTS",
-           "MIN_CREDITS_FLOOR", "recommend"]
+           "MIN_CREDITS_FLOOR", "credit_window", "default_max_credits", "recommend"]
 
 
 def _recommended_semester(course):
@@ -161,13 +161,21 @@ def _student_semester(student, term):
     return target_semester(student["year_of_study"], term["term_no"])
 
 
-def _credit_window(min_credits, max_credits, cap):
+def default_max_credits(min_credits, cap):
+    """`max_credits` mặc định khi người gọi không gửi (mục 6.11): `max(DEFAULT_MAX_CREDITS, min_credits)`, không vượt
+    `cap` (`max_credits_per_term` của khung). Chỉ tính, không kiểm: kế hoạch đã lưu dùng hàm này để luôn đọc được."""
+    return min(max(DEFAULT_MAX_CREDITS, min_credits), cap)
+
+
+def credit_window(min_credits, max_credits, cap):
     """`(min, max)` của khoảng tín chỉ (mục 6.11), hoặc `None` khi người gọi không gửi cả hai, tức chọn theo `k`.
 
     Gửi một đầu thì đầu kia lấy mặc định: `max_credits` mặc định là `max(DEFAULT_MAX_CREDITS, min_credits)` nhưng
     không vượt trần, vì khung DEMO chỉ cho 12 tín chỉ một kỳ. Sàn là `MIN_CREDITS_FLOOR`, trần là
     `max_credits_per_term` của khung; sai thì `ValueError` mở đầu bằng tên trường sai, để tầng API đưa vào
-    `details.fields`. Lỗi luôn chỉ vào trường người gọi đã gửi, không chỉ vào giá trị mặc định."""
+    `details.fields`. Lỗi luôn chỉ vào trường người gọi đã gửi, không chỉ vào giá trị mặc định.
+
+    Kiểm tra kế hoạch (mục 6.12 v1, 6.11 v2) dùng chung hàm này để kiểm khoảng tín chỉ người dùng gửi."""
     if min_credits is None and max_credits is None:
         return None
     low = DEFAULT_MIN_CREDITS if min_credits is None else min_credits
@@ -175,7 +183,7 @@ def _credit_window(min_credits, max_credits, cap):
         if value is not None and (isinstance(value, bool) or not isinstance(value, Integral)):
             raise ValueError(f"{name}: phải là số nguyên, nhận được {value!r}")
     low = int(low)
-    high = min(max(DEFAULT_MAX_CREDITS, low), cap) if max_credits is None else int(max_credits)
+    high = default_max_credits(low, cap) if max_credits is None else int(max_credits)
     if low < MIN_CREDITS_FLOOR:
         raise ValueError(f"min_credits: phải từ {MIN_CREDITS_FLOOR} tín chỉ trở lên, nhận được {low}")
     if low > cap:
@@ -288,7 +296,7 @@ def recommend(repo, student, k=5, weights=None, assumptions=None, term_code=None
     curriculum_code = student["curriculum_code"]
     courses = repo.curriculum_courses(curriculum_code)
     grading = repo.curriculum(curriculum_code)
-    window = _credit_window(min_credits, max_credits, int(grading["max_credits_per_term"]))
+    window = credit_window(min_credits, max_credits, int(grading["max_credits_per_term"]))
     if window is None and include:
         raise ValueError("include: chỉ dùng cùng min_credits và max_credits (mục 6.11)")
     if window is not None and swap:
@@ -356,15 +364,15 @@ def recommend(repo, student, k=5, weights=None, assumptions=None, term_code=None
     items, left_out = pick_within_credits(ranked, high, required, taken, open_courses, chosen, skipped)
     _require_included(left_out, chosen, high)
     total = sum(term_credits(item) for item in items)
-    credit_window = {"min_credits": low, "max_credits": high, "total_credits": total}
+    window_out = {"min_credits": low, "max_credits": high, "total_credits": total}
     to_graduate = credits_to_graduate(grading, student)
     if to_graduate is not None and to_graduate < low:
-        credit_window["credits_to_graduate"] = to_graduate
+        window_out["credits_to_graduate"] = to_graduate
     names = dict(zip(courses["course_code"], courses["course_name"], strict=True))
     return {"what_if": bool(assumptions or skip or include),
             "weights": weights,
             "target_semester": semester_no,
-            "credit_window": {**credit_window, "text": credit_window_text(credit_window)},
+            "credit_window": {**window_out, "text": credit_window_text(window_out)},
             "candidate_count": candidate_count,
             "items": items,
             "not_selected": _not_selected(left_out, blocks["block_name"].to_dict()),

@@ -10,6 +10,10 @@ Kết nối PostgreSQL lấy từ biến môi trường DATABASE_URL.
 
 Dữ liệu tham chiếu (trường, học kỳ, khung, học phần, khối, chủ đề, cấu hình) được cache trong bộ nhớ của từng
 `Repository`, xem `_cached`. Dữ liệu sinh viên không cache.
+
+Mọi `ORDER BY` trên cột mã dùng `COLLATE ucs_basic`: sắp theo mã Unicode như `sorted()` của Python, nên thứ tự
+không phụ thuộc locale của database (hợp đồng mục 1, nguyên tắc 7). Locale mặc định `en_US.utf8` chẳng hạn bỏ
+qua dấu `_`, sắp `cong_x` trước `co_so_x`.
 """
 import copy
 import functools
@@ -45,7 +49,7 @@ _LATEST_BEFORE_TERM = """
     FROM (SELECT r.student_id, r.course_id, c.code AS course_code, t.code AS term_code, r.attempt_no, r.score,
                  r.letter_grade, r.grade_point, r.status,
                  ROW_NUMBER() OVER (PARTITION BY r.student_id, r.course_id
-                                    ORDER BY t.code DESC, r.attempt_no DESC) AS recency
+                                    ORDER BY t.code COLLATE ucs_basic DESC, r.attempt_no DESC) AS recency
           FROM course_results r JOIN courses c ON c.id = r.course_id JOIN terms t ON t.id = r.term_id
           WHERE r.student_id = :s AND t.code < :t) ranked
     WHERE recency = 1"""
@@ -188,7 +192,7 @@ class Repository:
         """Danh sách trường. `is_demo` = 1 là trường giả lập chỉ dùng cho kiểm thử."""
         return self._q("""SELECT code AS university_code, name, name_en, short_name,
                                  CASE WHEN is_demo THEN 1 ELSE 0 END AS is_demo
-                          FROM universities ORDER BY code""")
+                          FROM universities ORDER BY code COLLATE ucs_basic""")
 
     @_cached
     def terms(self, university_code):
@@ -197,7 +201,7 @@ class Repository:
                                  a.code AS academic_year_code, a.start_year, t.start_date, t.end_date
                           FROM terms t JOIN universities u ON u.id = t.university_id
                           JOIN academic_years a ON a.id = t.academic_year_id
-                          WHERE u.code = :u ORDER BY t.code""", u=university_code)
+                          WHERE u.code = :u ORDER BY t.code COLLATE ucs_basic""", u=university_code)
 
     @_cached
     def term(self, university_code, term_code):
@@ -229,7 +233,7 @@ class Repository:
                           FROM curricula cu JOIN majors m ON m.id = cu.major_id
                           LEFT JOIN faculties f ON f.id = m.faculty_id
                           JOIN universities u ON u.id = m.university_id
-                          JOIN grading_schemes g ON g.id = cu.grading_scheme_id ORDER BY cu.code""")
+                          JOIN grading_schemes g ON g.id = cu.grading_scheme_id ORDER BY cu.code COLLATE ucs_basic""")
 
     def curriculum(self, curriculum_code):
         return self.curricula().set_index("curriculum_code").loc[curriculum_code]
@@ -260,12 +264,13 @@ class Repository:
         sk = self._q("""SELECT cs.course_id, s.code FROM course_skills cs JOIN skills s ON s.id = cs.skill_id
                         JOIN curriculum_courses cc ON cc.course_id = cs.course_id
                         JOIN curricula c ON c.id = cc.curriculum_id
-                        WHERE c.code = :c ORDER BY cs.course_id, s.code""", c=curriculum_code)
+                        WHERE c.code = :c ORDER BY cs.course_id, s.code COLLATE ucs_basic""", c=curriculum_code)
         tp = self._q("""SELECT ct.course_id, t.code, ct.is_primary FROM course_topics ct JOIN topics t ON t.id = ct.topic_id
                         JOIN curriculum_courses cc ON cc.course_id = ct.course_id
                         JOIN curricula c ON c.id = cc.curriculum_id
-                        WHERE c.code = :c ORDER BY ct.course_id, ct.is_primary DESC, t.code""", c=curriculum_code)
-        pr = self._q(_PREREQUISITES + " ORDER BY group_no, required_course_code", c=curriculum_code)
+                        WHERE c.code = :c
+                        ORDER BY ct.course_id, ct.is_primary DESC, t.code COLLATE ucs_basic""", c=curriculum_code)
+        pr = self._q(_PREREQUISITES + " ORDER BY group_no, required_course_code COLLATE ucs_basic", c=curriculum_code)
         df["skills"] = df["course_id"].map(_lists(sk, "course_id", "code")).apply(_as_list)
         df["topics"] = df["course_id"].map(_lists(tp, "course_id", "code")).apply(_as_list)
         chinh = tp[tp["is_primary"].astype(bool)].set_index("course_id")["code"]
@@ -286,7 +291,8 @@ class Repository:
         `curriculum_courses()`, nên gom cạnh theo nhóm luôn ra đúng cột đó."""
         nodes = self._q("""SELECT course_code, course_name, credits, block_code, recommended_semester
                            FROM v_curriculum_courses WHERE curriculum_code = :c ORDER BY sort_no""", c=curriculum_code)
-        edges = self._q(_PREREQUISITES + " ORDER BY course_code, group_no, required_course_code", c=curriculum_code)
+        edges = self._q(_PREREQUISITES + " ORDER BY course_code COLLATE ucs_basic, group_no,"
+                                         " required_course_code COLLATE ucs_basic", c=curriculum_code)
         return nodes, edges
 
     @_cached
@@ -317,7 +323,7 @@ class Repository:
         """Danh sách chủ đề học phần: `topic_code` và `topic_name`.
 
         `curriculum_courses()` chỉ trả về mã chủ đề; hàm này cho tên để hiện cho người dùng."""
-        return self._q("SELECT code AS topic_code, name AS topic_name FROM topics ORDER BY code")
+        return self._q("SELECT code AS topic_code, name AS topic_name FROM topics ORDER BY code COLLATE ucs_basic")
 
     # ---------------- Sinh viên ----------------
     def students(self, only_primary=True):
@@ -337,7 +343,7 @@ class Repository:
         sv = sv.merge(tien_do, on="student_id", how="left")
         sv["gpa"] = sv["gpa"].astype(float)
         it = self._q("""SELECT i.student_id, t.code FROM student_interests i JOIN topics t ON t.id = i.topic_id
-                        ORDER BY i.student_id, i.weight DESC, t.code""")
+                        ORDER BY i.student_id, i.weight DESC, t.code COLLATE ucs_basic""")
         sv["interests"] = sv["student_id"].map(_lists(it, "student_id", "code")).apply(_as_list)
         return _add_result_columns(sv, self._q("SELECT * FROM v_course_results WHERE recency = 1"))
 
@@ -362,7 +368,7 @@ class Repository:
         row = row.merge(self._q(_PROGRESS_BEFORE_TERM, s=sid, t=code), on="student_id", how="left")
         row["gpa"] = row["gpa"].astype(float)
         interests = self._q("""SELECT i.student_id, t.code FROM student_interests i JOIN topics t ON t.id = i.topic_id
-                               WHERE i.student_id = :s ORDER BY i.weight DESC, t.code""", s=sid)
+                               WHERE i.student_id = :s ORDER BY i.weight DESC, t.code COLLATE ucs_basic""", s=sid)
         row["interests"] = row["student_id"].map(_lists(interests, "student_id", "code")).apply(_as_list)
         return _add_result_columns(row, self._q(_LATEST_BEFORE_TERM, s=sid, t=code)).iloc[0]
 
@@ -373,7 +379,7 @@ class Repository:
         vừa `is_primary` vừa `status = 'active'` là `no_primary_program`."""
         return self._q("""SELECT student_code, curriculum_code, cohort_year, status, is_primary
                           FROM v_student_programs WHERE university_code = :u AND student_code = :s
-                          ORDER BY is_primary DESC, curriculum_code""", u=university_code, s=str(student_code))
+                          ORDER BY is_primary DESC, curriculum_code COLLATE ucs_basic""", u=university_code, s=str(student_code))
 
     def block_progress(self, student_id, term_code=None):
         """Tiến độ theo từng khối của CTĐT chính: cần bao nhiêu tín chỉ, đã đạt bao nhiêu.
@@ -406,13 +412,13 @@ class Repository:
         sql = """SELECT i.student_id, t.code AS topic_code, t.name AS topic_name, i.weight
                  FROM student_interests i JOIN topics t ON t.id = i.topic_id"""
         sql += " WHERE i.student_id = :s" if student_id else ""
-        df = self._q(sql + " ORDER BY i.student_id, i.weight DESC, t.code", s=student_id)
+        df = self._q(sql + " ORDER BY i.student_id, i.weight DESC, t.code COLLATE ucs_basic", s=student_id)
         df["weight"] = df["weight"].astype(float)
         return df
 
     def course_results(self, student_id=None):
         sql = "SELECT * FROM v_course_results" + (" WHERE student_id = :s" if student_id else "")
-        return self._q(sql + " ORDER BY student_id, term_code, course_code", s=student_id)
+        return self._q(sql + " ORDER BY student_id, term_code COLLATE ucs_basic, course_code COLLATE ucs_basic", s=student_id)
 
     def registrations(self, term_code=None):
         return self._q("""SELECT r.student_id, c.code AS course_code, t.code AS term_code, r.status, r.source
@@ -432,4 +438,5 @@ class Repository:
         return self._q("""SELECT s.code AS source_code, s.title AS source_title, s.document_number,
                                  i.entity_type, i.entity_key, i.issue_type, i.description, i.status
                           FROM data_issues i JOIN data_sources s ON s.id = i.source_id
-                          ORDER BY s.code, i.entity_type, i.entity_key, i.issue_type""")
+                          ORDER BY s.code COLLATE ucs_basic, i.entity_type COLLATE ucs_basic,
+                                   i.entity_key COLLATE ucs_basic, i.issue_type COLLATE ucs_basic""")

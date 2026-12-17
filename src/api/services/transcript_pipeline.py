@@ -163,12 +163,8 @@ def run_transcript_pipeline(
         body,
         build_student_fn=build_student_fn,
     )
+    # Với bảng điểm tự nhập, `last_attempt` do tầng luật ghi sẵn theo `semester` (RULES-5).
     status_details = src.rules.status.course_status_details(repo, student)
-    # `course_status_details` ghi `last_attempt` theo term_code; bảng điểm tự nhập chỉ có học kỳ (semester).
-    for code, attempt in (student.get("latest_attempts") or {}).items():
-        last_attempt = status_details.get(code, {}).get("last_attempt")
-        if last_attempt is not None:
-            last_attempt["semester"] = attempt["semester"]
     sorted_courses = courses_df.sort_values(by="course_code")
     names = dict(
         zip(sorted_courses["course_code"].astype(str), sorted_courses["course_name"].astype(str), strict=True)
@@ -266,13 +262,6 @@ def run_recommendation_pipeline(
         if api_err is None:
             raise
         raise api_err from exc
-
-    # `recommend()` ghi `last_attempt` theo term_code; bảng điểm tự nhập chỉ có học kỳ (semester).
-    attempts = student.get("latest_attempts") or {}
-    for item in rec.get("not_eligible", []):
-        last_attempt = item.get("last_attempt")
-        if last_attempt is not None and item.get("course_code") in attempts:
-            last_attempt["semester"] = attempts[item["course_code"]]["semester"]
 
     return TranscriptRecommendationsOut(
         university_code=uni,

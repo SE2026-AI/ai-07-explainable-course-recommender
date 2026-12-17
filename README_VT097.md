@@ -6,9 +6,10 @@
 - **Nhánh làm việc:** `feat/vt097-plan-undo` (tách từ baseline `main@30fd287`, ngày 06/11/2026)
 - **Trạng thái PR:** Chờ nhóm review (Không tự merge vào `main` khi chưa có review của thành viên khác).
 
-> **Cập nhật (API-7b, #92):** VT-097 của v1 đã được gỡ khỏi `main`. Router `src/api/routers/plan_undo.py`, hai route
-> `/v1/universities/{uni}/students/{student_code}/plan/remove` và `.../plan/undo`, load test `test/load_test_vt097.py`
-> và ba ca qua HTTP TC-10..TC-12 của `test/test_plan_undo.py` không còn nữa. Bỏ môn và hoàn tác nay là
+> **Cập nhật (API-7b, #92; #93):** VT-097 của v1 đã được gỡ khỏi `main`. Router `src/api/routers/plan_undo.py`, hai
+> route `/v1/universities/{uni}/students/{student_code}/plan/remove` và `.../plan/undo`, tầng luật
+> `src/rules/plan_undo.py`, `test/test_plan_undo.py` và load test `test/load_test_vt097.py` (thay bằng
+> `test/load_test_v2.py`) không còn nữa. Bỏ môn và hoàn tác nay là
 > `POST /v2/me/plans/{semester}/remove` và `.../undo` (hợp đồng v2 mục 6.12), với đủ 12 ca TC-01..TC-12 ở
 > `test/test_plan_undo_v2.py`. Phần dưới đây là bản ghi Bài tập cá nhân 3 tại commit `04ec086`: các lệnh ở mục 2 chỉ
 > chạy được trên commit đó. Trên `main`, chạy:

@@ -170,6 +170,31 @@ def test_curriculum_course_lists_are_deterministic(repo_all, curriculum):
             assert group == sorted(group), row.course_code
 
 
+def test_code_lists_follow_python_sorting_whatever_the_database_locale():
+    """Locale `en_US.utf8` (mặc định của image postgres, cũng là của CI) bỏ qua dấu `_` khi sắp, nên `ORDER BY code`
+    xếp `cong_x` trước `co_so_x`, ngược với `sorted()`. Repository sắp bằng `COLLATE ucs_basic` để không phụ thuộc
+    locale."""
+    from sqlalchemy import text
+
+    from src.data.db.build import scratch_build
+    from src.data.repository import Repository
+
+    codes = ["cong_x", "co_so_x", "MAT_Z"]
+    with scratch_build(["data/seed"]) as engine:
+        with engine.begin() as c:
+            course_id = c.execute(text("SELECT id FROM courses WHERE code = 'MAT2400'")).scalar()
+            for code in codes:
+                skill_id = c.execute(text("INSERT INTO skills (code, name) VALUES (:c, :n) RETURNING id"),
+                                     {"c": code, "n": f"Kỹ năng {code}"}).scalar()
+                c.execute(text("INSERT INTO course_skills (course_id, skill_id) VALUES (:i, :s)"),
+                          {"i": course_id, "s": skill_id})
+        courses = Repository(engine=engine).curriculum_courses("HUS-7480113QTD-2022").set_index("course_code")
+        skills = courses.loc["MAT2400", "skills"]
+        added = [skill for skill in skills if skill in codes]
+        assert added == sorted(codes)
+        assert skills == sorted(skills)
+
+
 def test_grade_conversions_of_hus_have_nine_levels_and_only_f_fails(repo_all):
     scale = repo_all.grade_conversions("HUS-7480113QTD-2022")
     assert list(scale.columns) == ["letter", "min_score", "max_score", "grade_point", "is_pass"]

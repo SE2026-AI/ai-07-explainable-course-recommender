@@ -39,7 +39,7 @@ from src.api.services.transcript_pipeline import (
     transcript_value_error,
 )
 from src.data.repository import Repository
-from src.data.user_data import UNIVERSITY_CODE, ProfileRequired, UserDataStore
+from src.data.user_data import UNIVERSITY_CODE, UserDataStore
 from src.explain import graduation_condition_text
 from src.rules.status import graduation_conditions
 from src.rules.transcript import normalize_transcript
@@ -96,7 +96,8 @@ def put_me_profile(
         )
 
     with user_store.transaction() as conn:
-        current = user_store.profile(user.id, conn=conn)
+        # Khóa dòng hồ sơ trước khi kiểm bảng điểm: `PUT /v2/me/transcript` cùng lúc phải chờ tới khi đổi khung xong.
+        current = user_store.profile(user.id, conn=conn, for_update=True)
         if current is not None and str(current["curriculum_code"]) != body.curriculum_code:
             saved_transcript = user_store.transcript(user.id, conn=conn)
             result_count = len(saved_transcript["results"]) if saved_transcript is not None else 0
@@ -149,35 +150,34 @@ def put_me_transcript(
     user_store: UserDataStore = Depends(get_user_store),  # noqa: B008
 ) -> SavedTranscriptOut:
     """PUT /v2/me/transcript (mục 6.8)."""
-    profile = user_store.profile(user.id)
-    if profile is None:
-        raise profile_required()
-
-    curriculum_code = str(profile["curriculum_code"])
-    curriculum = repo.curriculum(curriculum_code)
-    courses_df = repo.curriculum_courses(curriculum_code)
-    conversions = repo.grade_conversions(curriculum_code)
-
     raw_transcript = {
         "semesters_completed": body.semesters_completed,
         "results": [item.to_rule_dict() for item in body.results],
     }
-    try:
-        normalized = normalize_transcript(curriculum, courses_df, conversions, raw_transcript)
-    except ValueError as exc:
-        api_err = transcript_value_error(exc)
-        if api_err is None:
-            raise
-        raise api_err from exc
+    with user_store.transaction() as conn:
+        # Khóa dòng hồ sơ để khung dùng khi kiểm cũng là khung lúc ghi, dù tab khác đang đổi khung (mục 6.7).
+        profile = user_store.profile(user.id, conn=conn, for_update=True)
+        if profile is None:
+            raise profile_required()
 
-    try:
+        curriculum_code = str(profile["curriculum_code"])
+        curriculum = repo.curriculum(curriculum_code)
+        courses_df = repo.curriculum_courses(curriculum_code)
+        conversions = repo.grade_conversions(curriculum_code)
+        try:
+            normalized = normalize_transcript(curriculum, courses_df, conversions, raw_transcript)
+        except ValueError as exc:
+            api_err = transcript_value_error(exc)
+            if api_err is None:
+                raise
+            raise api_err from exc
+
         saved = user_store.save_transcript(
             user.id,
             normalized["semesters_completed"],
             normalized["results"],
+            conn=conn,
         )
-    except ProfileRequired as exc:
-        raise profile_required() from exc
     return SavedTranscriptOut(**saved)
 
 

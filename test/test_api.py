@@ -926,17 +926,8 @@ def test_prerequisite_graph_errors(api_client_all: TestClient):
     assert r2.json()["error"]["code"] == "curriculum_not_found"
 
 
-@pytest.mark.skipif(hasattr(Repository, "prerequisite_graph"), reason="DATA-2 đã merge")
-def test_prerequisite_graph_waits_for_data2(api_client_all: TestClient):
-    """Khi Repository.prerequisite_graph chưa có: 500 internal_error rõ ràng, không tự dựng đồ thị trong API."""
-    r = api_client_all.get("/v1/universities/HUS/curricula/HUS-7480113QTD-2022/prerequisite-graph")
-    assert r.status_code == 500
-    assert r.json()["error"]["code"] == "internal_error"
-
-
-@pytest.mark.skipif(not hasattr(Repository, "prerequisite_graph"), reason="chờ DATA-2")
 def test_prerequisite_graph_contract(api_client_all: TestClient):
-    """Kiểm tra các bất biến của prerequisite-graph (§6.9) khi DATA-2 đã merge."""
+    """Kiểm tra các bất biến của prerequisite-graph (§6.9)."""
     r = api_client_all.get("/v1/universities/HUS/curricula/HUS-7480113QTD-2022/prerequisite-graph")
     assert r.status_code == 200
     data = r.json()
