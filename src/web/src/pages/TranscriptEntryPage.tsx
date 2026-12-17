@@ -75,8 +75,11 @@ export function TranscriptEntry({
   const [list, retryList] = useApi((s) => client.curriculumCourses(uni, curriculum, s), [client, uni, curriculum]);
   const courses = useMemo(() => (list.state === "ok" ? list.data.courses : []), [list]);
 
-  const [draft, setDraft] = useState<Draft>(() => clampDraft(
-    persistence ? fromBody(persistence.initial)?.draft ?? {} : loadDraft(uni, curriculum), semesters));
+  // `stored` giữ nguyên kỳ học đã lưu; chỉ `draft` (bản hiển thị/gửi đi) bị kẹp theo số kỳ hiện tại,
+  // để đổi số kỳ xuống rồi lên lại hoặc về 0 không làm mất bản nháp.
+  const [stored, setStored] = useState<Draft>(() =>
+    persistence ? fromBody(persistence.initial)?.draft ?? {} : loadDraft(uni, curriculum));
+  const draft = useMemo(() => clampDraft(stored, semesters), [stored, semesters]);
   const [query, setQuery] = useState("");
   const [block, setBlock] = useState("");
   const [errors, setErrors] = useState<RowErrors>({});
@@ -85,8 +88,8 @@ export function TranscriptEntry({
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!persistence) saveDraft(uni, curriculum, semesters, draft);
-  }, [uni, curriculum, semesters, draft, persistence]);
+    if (!persistence) saveDraft(uni, curriculum, semesters, stored);
+  }, [uni, curriculum, semesters, stored, persistence]);
 
   const maxScore = detail.state === "ok" ? detail.data.max_score : undefined;
   const electives =
@@ -118,12 +121,12 @@ export function TranscriptEntry({
   const tickedCount = Object.keys(draft).length;
 
   function change(next: Draft) {
-    setDraft(next);
+    setStored(next);
     setErrors({});
     if (summary.state !== "idle") setSummary({ state: "idle" });
   }
   function toggle(c: CurriculumCourse, on: boolean) {
-    const next = { ...draft };
+    const next = { ...stored };
     if (on) {
       const planned = c.recommended_semester ?? semesters;
       next[c.course_code] = {
@@ -135,7 +138,7 @@ export function TranscriptEntry({
     change(next);
   }
   function edit(code: string, patch: Partial<DraftRow>) {
-    change({ ...draft, [code]: { ...draft[code], ...patch } });
+    change({ ...stored, [code]: { ...stored[code], ...patch } });
   }
 
   async function submit() {
@@ -297,7 +300,7 @@ export function TranscriptEntry({
               type="button"
               className="secondary"
               disabled={list.state !== "ok"}
-              onClick={() => change(prefill(draft, courses, semesters))}
+              onClick={() => change(prefill(stored, courses, semesters))}
             >
               Điền sẵn các môn kỳ 1..{semesters}
             </button>

@@ -136,6 +136,28 @@ describe("WEB-7: gợi ý cho bảng điểm tự nhập (§6.11)", () => {
     );
   });
 
+  it("môn đã tick mà chưa có điểm: vẫn gợi ý nhưng cảnh báo nêu mã môn và dẫn về bước 4", async () => {
+    localStorage.setItem(
+      `ai07.transcript.${UNI}.${CODE}`,
+      JSON.stringify({ semesters_completed: 2, results: [...DRAFT.results, { course_code: "HUS1024", semester: 1 }] }),
+    );
+    const spy = setup();
+    const warn = await screen.findByText(/nên các môn này chưa được tính/);
+    expect(warn).toHaveTextContent("HUS1024");
+    expect(screen.getByRole("link", { name: "Nhập điểm" })).toHaveAttribute(
+      "href",
+      `/bang-diem?uni=${UNI}&curriculum=${encodeURIComponent(CODE)}&ky=2`,
+    );
+    expect(await screen.findByTestId("credit-window")).toBeInTheDocument();
+    expect(spy.mock.calls[0][2].results).toHaveLength(2);
+  });
+
+  it("bản nháp đủ điểm thì không có cảnh báo", async () => {
+    setup();
+    await screen.findByTestId("credit-window");
+    expect(screen.queryByText(/nên các môn này chưa được tính/)).not.toBeInTheDocument();
+  });
+
   it("422 ở results[i] chỉ ra môn trong bảng điểm và dẫn về bước 4", async () => {
     setup({
       recommendTranscript: async () => {

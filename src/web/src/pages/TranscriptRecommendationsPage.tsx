@@ -9,7 +9,7 @@ import { Prerequisites } from "../components/Prerequisites";
 import { ReasonList, ScoreCheck, reasonLabel } from "../components/ReasonList";
 import { vn } from "../lib/format";
 import { StatusBadge } from "../lib/status";
-import { clampDraft, fieldTarget, loadDraft, toBody } from "../lib/transcriptDraft";
+import { clampDraft, fieldTarget, incompleteRows, loadDraft, toBody } from "../lib/transcriptDraft";
 import { useApi } from "../lib/useApi";
 import { choiceQuery, isComplete, readChoice } from "../lib/wizard";
 
@@ -60,14 +60,13 @@ function TranscriptRecs({
   semesters: number;
 }) {
   const [list, retryList] = useApi((s) => client.curriculumCourses(uni, curriculum, s), [client, uni, curriculum]);
-  // shortcut: dòng đã tick mà chưa có điểm bị toBody bỏ qua; bước 4 chặn trường hợp này trước khi dẫn sang đây.
-  const transcript = useMemo(
-    () =>
-      list.state === "ok"
-        ? toBody(clampDraft(loadDraft(uni, curriculum), semesters), list.data.courses, semesters)
-        : null,
-    [list, uni, curriculum, semesters],
-  );
+  // Bước 4 chặn dòng thiếu điểm, nhưng vào thẳng /goi-y (URL, nút Back, bản nháp cũ) vẫn gặp được.
+  // toBody bỏ qua các dòng đó nên vẫn gợi ý, kèm cảnh báo rõ môn nào bị bỏ và đường về sửa.
+  const { transcript, missing } = useMemo(() => {
+    if (list.state !== "ok") return { transcript: null, missing: [] as string[] };
+    const draft = clampDraft(loadDraft(uni, curriculum), semesters);
+    return { transcript: toBody(draft, list.data.courses, semesters), missing: incompleteRows(draft) };
+  }, [list, uni, curriculum, semesters]);
 
   const [opts, setOpts] = useState<Options>({ skip: [], include: [] });
   const [result, retry] = useApi(
@@ -133,6 +132,12 @@ function TranscriptRecs({
           </Link>
         </div>
         {list.state === "error" && <ErrorBanner error={list.error} onRetry={retryList} />}
+        {missing.length > 0 && (
+          <p className="banner warn" role="status">
+            Chưa có điểm cho <span className="mono">{missing.join(", ")}</span> nên các môn này chưa được tính vào
+            bảng điểm gợi ý. <Link to={`/bang-diem${query}`}>Nhập điểm</Link>
+          </p>
+        )}
       </section>
 
       <div className="split">
