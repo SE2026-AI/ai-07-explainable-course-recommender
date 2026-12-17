@@ -10,7 +10,7 @@
 set -uo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-setting() { sed -n "s/^$1=//p" "$here/.env" | tail -n 1; }
+setting() { [ -f "$here/.env" ] && sed -n "s/^$1=//p" "$here/.env" | tail -n 1; }
 url=${1:-https://$(setting SITE_ADDRESS)/v1/meta}
 
 if body=$(curl -fsS --max-time 15 "$url" 2>&1) && grep -q '"schema_version"' <<< "$body"; then
