@@ -7,8 +7,8 @@ Nhánh `feat/web-transcript-entry`, tách từ `feat/web-transcript-wizard` (WEB
 - `/bang-diem?uni=…&curriculum=…&ky=N` (`src/web/src/pages/TranscriptEntryPage.tsx`):
   - Danh sách môn lấy từ `GET .../curricula/{code}/courses`, nhóm theo `recommended_semester`. Môn không có kỳ dự kiến
     nằm ở nhóm "Chưa xếp kỳ" cuối trang. Có thể lọc theo khối và tìm theo mã hoặc tên.
-  - Nút "Điền sẵn các môn kỳ 1..N" tick các môn có kỳ dự kiến ≤ N, kỳ học bằng kỳ dự kiến, và giữ nguyên các môn đã tick.
-    Có thể bỏ tick từng môn, hoặc dùng "Bỏ tick tất cả".
+  - Nút "Điền các môn kỳ 1–N" chọn các môn có kỳ dự kiến ≤ N, kỳ học bằng kỳ dự kiến, và giữ nguyên các môn đã chọn.
+    Có thể bỏ chọn từng môn, hoặc dùng "Bỏ chọn tất cả".
   - Mỗi môn đã tick có ô điểm (0 tới `max_score` của khung, bước 0,1), hộp "Miễn" và ô chọn kỳ học 1..N.
   - Khối `choose_credits` hiện "đã chọn X / cần Y tín chỉ". X chỉ là tổng tín chỉ các môn đã tick, client không
     quyết định đạt hay trượt.

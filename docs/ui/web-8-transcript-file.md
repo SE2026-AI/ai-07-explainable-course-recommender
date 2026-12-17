@@ -19,6 +19,8 @@ Kiểm tra: `npm test` 103/103; `lint`, `check:api`, `build` qua.
 
 ## Tình trạng backend (18/11/2026)
 
+> Cập nhật 17/12/2026: API-4, API-5, API-6 và RULES-4 đã merge vào `main`; `check:api` so với `openapi.json` đầy đủ.
+
 - API-4 (`transcript`), API-5 (`recommendations`), API-6 (`plan-check`) đã có nhánh, đang trả stub; chưa có PR
   vào `main`. `RULES-4` (dựng sinh viên từ bảng điểm) đang ở PR #43.
 - Vì vậy chưa chạy `gen:api` được: `check:api` so với `docs/api/openapi.json` của `main`, chưa có ba endpoint.

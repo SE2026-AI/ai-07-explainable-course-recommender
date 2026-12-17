@@ -65,7 +65,7 @@ export interface TranscriptRecommendations {
     block_code: string;
     status: string;
     missing_prerequisites?: string[][] | null;
-    text?: string;
+    text?: string | null;
   }[];
   warnings?: TranscriptWarning[];
 }

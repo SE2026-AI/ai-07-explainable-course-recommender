@@ -15,7 +15,7 @@ export function DataIssuesPage({ client }: { client: ApiClient }) {
     <section className="panel">
       <div className="panel-head">
         <h2>Vấn đề dữ liệu</h2>
-        <p>Những chỗ văn bản gốc mâu thuẫn hoặc thiếu, được ghi lại thay vì tự suy đoán.</p>
+        <p>Những chỗ văn bản gốc của trường mâu thuẫn hoặc thiếu thông tin. Nhóm ghi lại ở đây thay vì tự suy đoán.</p>
       </div>
       {issues.state === "loading" && <p role="status">Đang tải…</p>}
       {issues.state === "error" && <ErrorBanner error={issues.error} onRetry={retry} />}

@@ -63,15 +63,15 @@ describe("WEB-9 account flow", () => {
     expect(screen.getByTestId("location")).toHaveTextContent("/dang-nhap?next=");
     await userEvent.type(screen.getByLabelText("Mật khẩu"), credentials.password);
     await userEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
-    await screen.findByRole("heading", { name: "Tiến trình học tập của tôi" });
+    await screen.findByRole("heading", { name: "Tiến trình học tập" });
     expect(screen.getByTestId("location")).toHaveTextContent("/cua-toi/tien-trinh?view=blocks");
   });
   it("does not delete without an explicit password form submit", async () => {
     const api = await prepared(); const remove = vi.spyOn(api, "deleteAccount"); at("/tai-khoan", api);
-    await userEvent.click(await screen.findByRole("button", { name: "Tôi muốn xóa tài khoản" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Xóa tài khoản…" }));
     expect(remove).not.toHaveBeenCalled();
     const form = screen.getByRole("form", { name: "Xác nhận xóa tài khoản" });
-    await userEvent.type(within(form).getByLabelText("Nhập mật khẩu để xác nhận xóa"), credentials.password);
+    await userEvent.type(within(form).getByLabelText("Nhập mật khẩu để xác nhận"), credentials.password);
     await userEvent.click(within(form).getByRole("button", { name: "Xóa vĩnh viễn tài khoản" }));
     await screen.findByLabelText("Email"); expect(remove).toHaveBeenCalledWith({ password: credentials.password });
   });
@@ -80,7 +80,7 @@ describe("WEB-9 account flow", () => {
     await userEvent.type(await screen.findByLabelText("Mật khẩu hiện tại"), credentials.password);
     await userEvent.type(screen.getByLabelText("Mật khẩu mới"), "new-fake-password-only");
     await userEvent.click(screen.getByRole("button", { name: "Đổi mật khẩu" }));
-    await screen.findByText("Đã đổi mật khẩu. Các phiên khác đã được đăng xuất.");
+    await screen.findByText("Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.");
     expect(change).toHaveBeenCalledOnce(); expect(localStorage.length).toBe(0);
     expect(screen.getByLabelText("Mật khẩu mới")).toHaveValue("");
   });
@@ -138,7 +138,7 @@ describe("WEB-10 saved transcript", () => {
   });
   it("progress renders GPA,blocks and supplementary-skills condition separately", async () => {
     const api = await prepared(); at("/cua-toi/tien-trinh", api);
-    await screen.findByRole("heading", { name: "Tiến trình học tập của tôi" });
+    await screen.findByRole("heading", { name: "Tiến trình học tập" });
     expect(screen.getByRole("progressbar", { name: "Tín chỉ tốt nghiệp đã hoàn thành" })).toHaveAttribute("aria-valuemax", "129");
     expect(screen.getByRole("heading", { name: "Điều kiện tốt nghiệp ngoài tổng tín chỉ" })).toBeInTheDocument();
     expect(screen.getByText(/Còn thiếu: HUS1012/)).toBeInTheDocument();

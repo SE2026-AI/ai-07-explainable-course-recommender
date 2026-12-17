@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { ApiError, type ApiClient } from "../api/client";
-import type { CurriculumCourse, CurriculumDetail } from "../api/schema";
+import type { CurriculumCourse, CurriculumDetail, TranscriptIn } from "../api/schema";
 import type { Transcript, TranscriptBody } from "../api/transcript";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { IconSearch } from "../components/Icons";
@@ -53,7 +53,7 @@ export function TranscriptEntryPage({ client }: { client: ApiClient }) {
 }
 
 export interface TranscriptPersistence {
-  initial: TranscriptBody;
+  initial: TranscriptIn;
   save(body: TranscriptBody): Promise<Transcript>;
   onSemestersChange(semesters: number): void;
 }
@@ -64,12 +64,15 @@ export function TranscriptEntry({
   curriculum,
   semesters,
   persistence,
+  semesterControl,
 }: {
   client: ApiClient;
   uni: string;
   curriculum: string;
   semesters: number;
   persistence?: TranscriptPersistence;
+  /** Ô sửa số kỳ của trang tài khoản; luồng dùng thử chọn số kỳ ở bước 3 nên để trống. */
+  semesterControl?: ReactNode;
 }) {
   const [detail, retryDetail] = useApi((s) => client.curriculum(uni, curriculum, s), [client, uni, curriculum]);
   const [list, retryList] = useApi((s) => client.curriculumCourses(uni, curriculum, s), [client, uni, curriculum]);
@@ -82,6 +85,7 @@ export function TranscriptEntry({
   const draft = useMemo(() => clampDraft(stored, semesters), [stored, semesters]);
   const [query, setQuery] = useState("");
   const [block, setBlock] = useState("");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<RowErrors>({});
   const [summary, setSummary] = useState<Summary>({ state: "idle" });
   const [fileError, setFileError] = useState("");
@@ -108,6 +112,7 @@ export function TranscriptEntry({
         (!q || c.course_code.toLowerCase().includes(q) || c.course_name.toLowerCase().includes(q)),
     );
   }, [courses, query, block]);
+  const filtering = query.trim() !== "" || block !== "";
   const groups = useMemo(() => {
     const byTerm = new Map<string, CurriculumCourse[]>();
     for (const c of visible) {
@@ -144,7 +149,7 @@ export function TranscriptEntry({
   async function submit() {
     const missing = incompleteRows(draft);
     if (missing.length) {
-      setErrors(Object.fromEntries(missing.map((code) => [code, { score: "Nhập điểm hoặc tick Miễn." }])));
+      setErrors(Object.fromEntries(missing.map((code) => [code, { score: "Nhập điểm hoặc đánh dấu Miễn." }])));
       setSummary({ state: "idle" });
       document.getElementById(`row-${missing[0]}`)?.scrollIntoView?.({ block: "center" });
       return;
@@ -224,36 +229,37 @@ export function TranscriptEntry({
 
   return (
     <div className="transcript">
-      <section className="panel">
+      <section className="panel transcript-head">
         <div className="panel-head">
           <div>
             <h2>{persistence ? "Bảng điểm của tôi" : "Bước 4 · Nhập bảng điểm"}</h2>
             <p>
-              {detail.state === "ok" ? detail.data.major_name : curriculum} · <span className="mono">{curriculum}</span>{" "}
-              · đã học {semesters} kỳ
+              {detail.state === "ok" ? detail.data.major_name : curriculum} · <span className="mono">{curriculum}</span>
+              {!semesterControl && ` · đã học ${semesters} kỳ`}
             </p>
           </div>
-          <Link to={back} className="button-link">
-            Sửa lựa chọn
-          </Link>
-        </div>
-        <div className="row transcript-file">
-          <label className="button-link">
-            Nhập file JSON
-            <input
-              type="file"
-              accept="application/json,.json"
-              className="sr-only"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) void importFile(file);
-              }}
-            />
-          </label>
-          <button type="button" className="secondary" disabled={list.state !== "ok"} onClick={exportFile}>
-            Xuất file JSON
-          </button>
+          <div className="head-actions">
+            {semesterControl}
+            <label className="button-link small">
+              Nhập file JSON
+              <input
+                type="file"
+                accept="application/json,.json"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (file) void importFile(file);
+                }}
+              />
+            </label>
+            <button type="button" className="secondary small" disabled={list.state !== "ok"} onClick={exportFile}>
+              Xuất file JSON
+            </button>
+            <Link to={back} className="button-link small">
+              {persistence ? "Đổi khung" : "Sửa lựa chọn"}
+            </Link>
+          </div>
         </div>
         {fileError && (
           <p className="banner error" role="alert">
@@ -264,12 +270,13 @@ export function TranscriptEntry({
         {list.state === "error" && <ErrorBanner error={list.error} onRetry={retryList} />}
         {semesters === 0 ? (
           <p className="banner info">
-            Bạn chưa học xong kỳ nào nên chưa có môn để nhập. Bấm "Xem tóm tắt" để xem lộ trình từ đầu.
+            Bạn chưa học xong kỳ nào nên chưa có môn để nhập. Bấm {persistence ? "Lưu bảng điểm" : "Xem tóm tắt"} để
+            xem lộ trình từ kỳ 1.
           </p>
         ) : (
           <p className="hint">
-            Tick các môn bạn đã học, nhập điểm lần học gần nhất (thang {maxScore !== undefined ? vn(maxScore, 1) : "…"})
-            hoặc tick "Miễn". Môn học ở kỳ hè ghi vào kỳ chính ngay trước đó.
+            Chọn môn đã học và nhập điểm lần học gần nhất (thang {maxScore !== undefined ? vn(maxScore, 1) : "…"}), hoặc
+            đánh dấu Miễn. Môn học kỳ hè tính vào kỳ chính liền trước.
           </p>
         )}
 
@@ -302,10 +309,10 @@ export function TranscriptEntry({
               disabled={list.state !== "ok"}
               onClick={() => change(prefill(stored, courses, semesters))}
             >
-              Điền sẵn các môn kỳ 1..{semesters}
+              {semesters === 1 ? "Điền các môn kỳ 1" : `Điền các môn kỳ 1–${semesters}`}
             </button>
             <button type="button" className="ghost" disabled={tickedCount === 0} onClick={() => change({})}>
-              Bỏ tick tất cả
+              Bỏ chọn tất cả
             </button>
           </div>
         )}
@@ -318,7 +325,7 @@ export function TranscriptEntry({
                 0,
               );
               return (
-                <li key={b.block_code}>
+                <li key={b.block_code} className={chosen >= b.required_credits ? "done" : undefined}>
                   <span>
                     <span className="mono">{b.block_code}</span> {b.block_name}
                   </span>
@@ -341,29 +348,47 @@ export function TranscriptEntry({
       )}
 
       {semesters > 0 &&
-        groups.map(([label, items]) => (
-          <section key={label} className="panel transcript-group" aria-label={label}>
-            <h3>{label === UNPLANNED ? label : `${label} dự kiến`}</h3>
-            <ul className="course-rows">
-              {items.map((c) => (
-                <CourseRow
-                  key={c.course_code}
-                  course={c}
-                  row={draft[c.course_code]}
-                  errors={errors[c.course_code]}
-                  semesters={semesters}
-                  maxScore={maxScore}
-                  onToggle={(on) => toggle(c, on)}
-                  onEdit={(patch) => edit(c.course_code, patch)}
-                />
-              ))}
-            </ul>
-          </section>
-        ))}
+        groups.map(([label, items]) => {
+          const ticked = items.filter((c) => draft[c.course_code]).length;
+          // Mở sẵn các kỳ đã học và nhóm có môn đã chọn; khi đang tìm hoặc lọc thì mở hết để không giấu kết quả.
+          const open = filtering || (openGroups[label] ?? (order(label) <= semesters || ticked > 0));
+          return (
+            <details
+              key={label}
+              className="panel transcript-group"
+              open={open}
+              onToggle={(e) => {
+                const now = e.currentTarget.open;
+                if (!filtering) setOpenGroups((g) => (g[label] === now ? g : { ...g, [label]: now }));
+              }}
+            >
+              <summary>
+                <h3>{label}</h3>
+                <span className={ticked ? "group-count has" : "group-count"}>
+                  {ticked}/{items.length} môn đã chọn
+                </span>
+              </summary>
+              <ul className="course-rows">
+                {items.map((c) => (
+                  <CourseRow
+                    key={c.course_code}
+                    course={c}
+                    row={draft[c.course_code]}
+                    errors={errors[c.course_code]}
+                    semesters={semesters}
+                    maxScore={maxScore}
+                    onToggle={(on) => toggle(c, on)}
+                    onEdit={(patch) => edit(c.course_code, patch)}
+                  />
+                ))}
+              </ul>
+            </details>
+          );
+        })}
 
       <div className="transcript-bar">
         <span>
-          Đã tick <strong>{tickedCount}</strong> môn · <strong>{tickedCredits}</strong> tín chỉ
+          Đã chọn <strong>{tickedCount}</strong> môn · <strong>{tickedCredits}</strong> tín chỉ
         </span>
         <button
           type="button"
@@ -377,7 +402,7 @@ export function TranscriptEntry({
 
       {Object.keys(errors).length > 0 && summary.state === "idle" && (
         <p className="banner error" role="alert">
-          Còn {Object.keys(errors).length} môn đã tick chưa có điểm. Nhập điểm hoặc tick "Miễn" ở các ô được đánh dấu.
+          Còn {Object.keys(errors).length} môn đã chọn nhưng chưa có điểm. Nhập điểm hoặc đánh dấu Miễn ở các dòng tô đỏ.
         </p>
       )}
       {summary.state === "error" && (
@@ -527,7 +552,7 @@ function TranscriptSummary({
     <section className="panel transcript-summary" aria-labelledby="summary-title">
       <div className="panel-head">
         <h2 id="summary-title">Tóm tắt bảng điểm</h2>
-        <p>Kỳ tới là kỳ {t.target_semester} của bạn.</p>
+        <p>Kỳ tới: kỳ {t.target_semester}</p>
         <Link to={next} className="button-link">
           {nextLabel ?? `Xem gợi ý cho kỳ ${t.target_semester}`}
         </Link>
@@ -565,17 +590,17 @@ function TranscriptSummary({
         </div>
       )}
 
-      <h3>Môn đang nợ</h3>
-      {outstanding_courses.length === 0 ? (
-        <p className="muted">Không có môn nào đang nợ.</p>
-      ) : (
-        <ul className="chips chips-warn">
-          {outstanding_courses.map((code) => (
-            <li key={code}>
-              <span className="mono">{code}</span> {names.get(code)}
-            </li>
-          ))}
-        </ul>
+      {outstanding_courses.length > 0 && (
+        <>
+          <h3>Môn đang nợ</h3>
+          <ul className="chips chips-warn">
+            {outstanding_courses.map((code) => (
+              <li key={code}>
+                <span className="mono">{code}</span> {names.get(code)}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       <h3>Tiến độ theo khối</h3>
@@ -594,8 +619,8 @@ function TranscriptSummary({
       </ul>
 
       {t.courses.length > 0 && (
-        <>
-          <h3>Nhận xét từng môn</h3>
+        <details className="fold-inline">
+          <summary>Nhận xét từng môn ({t.courses.length})</summary>
           <ul className="course-texts">
             {t.courses.map((c) => (
               <li key={c.course_code} className={`status-${c.status}`}>
@@ -603,7 +628,7 @@ function TranscriptSummary({
               </li>
             ))}
           </ul>
-        </>
+        </details>
       )}
     </section>
   );

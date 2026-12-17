@@ -6,7 +6,10 @@ import type { AccountClient } from "./api/v2/types";
 import { ErrorBanner } from "./components/ErrorBanner";
 import { useApi } from "./lib/useApi";
 import { AccountNav, AccountProvider, RequireAccount } from "./lib/account";
+import { StudyArea } from "./components/AccountTabs";
 import { AccountPage, LoginPage, MyProgressPage, MyTranscriptPage } from "./pages/AccountPages";
+import { MyRecommendationsPage, MyPlanPage } from "./pages/MyPlanPages";
+import { AdminPage } from "./pages/AdminPage";
 import { DataPolicyPage } from "./pages/DataPolicyPage";
 import { CatalogPage } from "./pages/CatalogPage";
 import { DataIssuesPage } from "./pages/DataIssuesPage";
@@ -29,7 +32,7 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
   return (
     <AccountProvider api={accountClient}><div className="app-shell">
       <a className="skip-link" href="#main">
-        Bỏ qua thanh điều hướng
+        Chuyển đến nội dung chính
       </a>
       <header className="top">
         <div className="top-inner">
@@ -59,12 +62,15 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
           </p>
         )}
         <Routes>
+          <Route path="/quan-tri" element={<RequireAccount><AdminPage /></RequireAccount>} />
           <Route path="/chinh-sach-du-lieu" element={<DataPolicyPage />} />
+          <Route path="/cua-toi/goi-y" element={<RequireAccount><StudyArea><MyRecommendationsPage /></StudyArea></RequireAccount>} />
+          <Route path="/cua-toi/ke-hoach" element={<RequireAccount><StudyArea><MyPlanPage client={client} /></StudyArea></RequireAccount>} />
           <Route path="/dang-nhap" element={<LoginPage />} />
           <Route path="/dang-ky" element={<LoginPage register />} />
           <Route path="/tai-khoan" element={<RequireAccount><AccountPage client={client} /></RequireAccount>} />
-          <Route path="/cua-toi" element={<RequireAccount><MyTranscriptPage client={client} /></RequireAccount>} />
-          <Route path="/cua-toi/tien-trinh" element={<RequireAccount><MyProgressPage /></RequireAccount>} />
+          <Route path="/cua-toi" element={<RequireAccount><StudyArea><MyTranscriptPage client={client} /></StudyArea></RequireAccount>} />
+          <Route path="/cua-toi/tien-trinh" element={<RequireAccount><StudyArea><MyProgressPage client={client} /></StudyArea></RequireAccount>} />
           <Route path="/" element={<TranscriptWizardPage client={client} />} />
           <Route path="/bang-diem" element={<TranscriptEntryPage client={client} />} />
           <Route path="/goi-y" element={<TranscriptRecommendationsPage client={client} />} />
@@ -86,16 +92,17 @@ export default function App({ client = defaultClient, accountClient = defaultAcc
             element={
               <section className="panel">
                 <h2>Không tìm thấy trang</h2>
+                <p>Đường dẫn này không tồn tại hoặc đã được đổi.</p>
                 <Link to="/">Về trang chủ</Link>
               </section>
             }
           />
         </Routes>
-        {!import.meta.env.PROD && accountClient.mode === "mock" && <p className="banner info account-mock-note">Tài khoản v2 đang dùng mock: chỉ nhập thông tin giả, không dùng mật khẩu thật. Mock không kiểm tra mật khẩu khi đăng nhập và không lưu dữ liệu sau khi tải lại trang. Tiến trình là phản hồi mẫu, không phải kết quả tính từ bảng điểm vừa lưu.</p>}
+        {!import.meta.env.PROD && accountClient.mode === "mock" && <p className="banner info account-mock-note">Tài khoản v2 đang dùng mock: chỉ nhập thông tin giả, không dùng mật khẩu thật. Mock không kiểm tra mật khẩu khi đăng nhập và không lưu dữ liệu sau khi tải lại trang. Tiến trình, gợi ý và kiểm tra kế hoạch là phản hồi mẫu, không phải kết quả tính từ bảng điểm vừa lưu.</p>}
       </main>
       <footer className="foot">
         <div className="foot-inner">
-          <span>AI-07 · Không phải hệ thống chính thức của trường. Chỉ hỗ trợ lập kế hoạch học tập.</span>
+          <span>AI-07 · Công cụ hỗ trợ lập kế hoạch học tập, không phải hệ thống chính thức của trường.</span>
           <Link to="/chinh-sach-du-lieu">Chính sách dữ liệu</Link>
           {/* §6.1: hiện algorithm_version để truy được nguyên nhân khi kết quả gợi ý thay đổi. */}
           {meta.state === "ok" && (

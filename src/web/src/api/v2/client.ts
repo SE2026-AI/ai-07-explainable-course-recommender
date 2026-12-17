@@ -38,6 +38,17 @@ export function createLiveAccountClient(baseUrl = "/v2"): AccountClient {
     transcript: (signal) => call("GET", "/me/transcript", undefined, signal),
     saveTranscript: (body) => call("PUT", "/me/transcript", body),
     progress: (signal) => call("GET", "/me/progress", undefined, signal),
+    recommendations: (body, signal) => call("POST", "/me/recommendations", body, signal),
+    plans: (signal) => call("GET", "/me/plans", undefined, signal),
+    plan: (semester, signal) => call("GET", `/me/plans/${semester}`, undefined, signal),
+    savePlan: (semester, body) => call("PUT", `/me/plans/${semester}`, body),
+    removeCourses: (semester, codes) => call("POST", `/me/plans/${semester}/remove`, { course_codes: codes }),
+    undoPlan: (semester, token) => call("POST", `/me/plans/${semester}/undo`, token ? { undo_token: token } : {}),
+    adminUsers: (email) => call("GET", `/admin/users?${new URLSearchParams({ email })}`),
+    resetPassword: (id, newPassword) => call("POST", `/admin/users/${encodeURIComponent(id)}/reset-password`, { new_password: newPassword }),
+    adminCurricula: (signal) => call("GET", "/admin/curricula", undefined, signal),
+    importCurriculum: (body, code) => call(code ? "PUT" : "POST", code ? `/admin/curricula/${encodeURIComponent(code)}` : "/admin/curricula", body),
+    curriculumStatus: (code, action) => call("POST", `/admin/curricula/${encodeURIComponent(code)}/${action}`, {}),
     onUnauthenticated: (notify) => { listeners.add(notify); return () => { listeners.delete(notify); }; },
   };
 }
