@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": [
+      "Bash(git push *main)",
+      "Bash(git push *--force*)",
+      "Bash(git push * -f*)",
+      "Bash(gh pr merge*)",
+      "Bash(docker compose *down*-v*)",
+      "Bash(python -m tools.build_db*--drop-user-data*)",
+      "Bash(python -m tools.build_db*--production*)",
+      "Bash(python -m tools.migrate*)",
+      "PowerShell(git push *main)",
+      "PowerShell(git push *--force*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(docker compose *down*-v*)",
+      "PowerShell(python -m tools.build_db*--drop-user-data*)",
+      "PowerShell(python -m tools.build_db*--production*)",
+      "PowerShell(python -m tools.migrate*)"
+    ]
+  }
+}

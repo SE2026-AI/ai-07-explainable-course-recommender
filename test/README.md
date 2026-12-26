@@ -66,6 +66,7 @@ Hai fixture dựng sẵn trong `conftest.py`:
 | File | Kiểm |
 | --- | --- |
 | `test_smoke.py` | Gói `src` import được |
+| `test_qc.py` | `tools/qc.py` chọn đúng kiểm tra, bắt file ngoài phạm vi và khóa bí mật; **không cần database** |
 | `test_schema.py` | Lược đồ biên dịch được; các ràng buộc thật sự chặn dữ liệu sai |
 | `test_reference_data.py` | Dữ liệu chương trình đào tạo đúng văn bản và tự nhất quán |
 | `test_student_data.py` | Dữ liệu sinh viên hợp lệ theo quy chế |

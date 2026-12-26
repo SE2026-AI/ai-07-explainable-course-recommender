@@ -21,6 +21,7 @@ database luôn lấy từ `DATABASE_URL`.
 | `export_schema.py` | `src/data/db/` | `data/schema/schema_postgresql.sql` | Không |
 | `export_excel.py` | database đang trỏ tới | `data/xem_du_lieu.xlsx` | Không |
 | `import_curricula.py` | một file gói CTĐT | file gói (khi `--export`) | Có: thêm hoặc thay một khung `draft`, giữ mọi thứ khác |
+| `qc.py` | thay đổi so với `origin/main` | – | Không: chạy lint, test, build của phần đã đổi, dùng trong `AGENTS.md` |
 
 ---
 

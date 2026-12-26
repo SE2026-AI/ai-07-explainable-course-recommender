@@ -11,5 +11,7 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+# Contract và checkpoint của agent (AGENTS.md)
+.agent/
 # File sinh ra từ database – tạo lại bằng: python -m tools.export_excel
 data/xem_du_lieu.xlsx
